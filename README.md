@@ -243,6 +243,19 @@ totals. Pages are read by primary key and the suggestions JSON only for the rows
 adds the indexes the slate filters need); a slate that still fails is written up in `data/desk/export_errors.txt`,
 the others land, and the run fails so the email still goes out.
 
+The app's Record screen shows that same record all time, one row a sport and the total (record, win rate, P&L and
+return on the money risked), then the numbers behind the sport you pick: the win rate against the share the prices
+paid needed, the plays since Nov 12, the model against Kalshi's line, the splits (before go-live, under and over the
+40c floor, overs and unders, the spot lane, the end of the third, the last ten) and every play that made them, with
+shadow plays and misreads graded, shown and set aside. It reads the whole results table (until Nov 29 it read the
+newest 400 rows and called that the record, when 1,899 games had been graded). Supabase returns at most 1,000 rows
+a request and cuts a longer select to that without a word, so `everyRow()` in `app/lib/record.js` asks for the
+exact count and pages past the cap: a few light columns for every graded half, the whole row only for a half that
+had a play, and every auto order for the fill model's box. "Every half" lists the rest a page at a time. The rules are the scorecard's own (the lead play per window, the end
+of the third as its own window, a play won if it made money, the 10-point misread mark, the Nov 12 tiers), and
+`tests/record.py` holds the screen's numbers to `scripts/readout.py` on the same rows. The screen is current to the
+last graded game; `scorecard.md` to the last export.
+
 ## Kalshi portfolio sync (optional, 10 minutes)
 1. kalshi.com > profile > API Keys > Create New API Key. Ed25519 (the default) or RSA both work. Save the
    private key file; Kalshi shows it once.
@@ -589,4 +602,4 @@ return TDs, red zone, fourth downs, late and garbage-time points, kickoff time, 
 `scripts/study_tails.py` the tail study that reads them (claude/tail-study-oct24.md). `supabase/` the tables, in order. `scripts/save_run.py` commits a run's state and log rows
 without ever committing a conflict. `scripts/export_desk.py` the nightly Supabase export to `data/desk/`. `tests/` parity check against the ledger artifact, the read-only proof, the
 mirror check, the worker and held-position checks, the Oct 17 fixes (`fixes.py`), the NBA path (`nba.py`, on
-`fixtures_nba/`), the college basketball path (`cbb.py`, on `fixtures_cbb/`), reverse middles and held positions at the half (`reverse.py`), the football model blocks and game tables (`football.py`), what moves the worker branch (`release.py`), and an offline run on fixtures.
+`fixtures_nba/`), the college basketball path (`cbb.py`, on `fixtures_cbb/`), reverse middles and held positions at the half (`reverse.py`), the football model blocks and game tables (`football.py`), what moves the worker branch (`release.py`), the Record screen's all-time record against the scorecard (`record.py`), and an offline run on fixtures.
