@@ -485,7 +485,7 @@ export default function Record() {
         })}
       </ul>
       {ready && only === 'all' && every.key === sport && !every.done && everyRows.length > 0 && (
-        <button className="morebtn" onClick={() => loadEvery(sport, everyRows.length)} disabled={every.busy}>{every.busy ? 'Loading' : `Show ${Math.min(PAGE, left)} older`}{!every.busy && left > PAGE ? ` (${count(left)} left)` : ''}</button>
+        <button className="morebtn" onClick={() => loadEvery(sport, everyRows.length)} disabled={every.busy}>{every.busy ? 'Loading' : left > 0 ? `Show ${Math.min(PAGE, left)} older` : 'Show older'}{!every.busy && left > PAGE ? ` (${count(left)} left)` : ''}</button>
       )}
     </main>
   );
