@@ -364,6 +364,30 @@ h2 { font: 600 19px/1.2 var(--cond); color: var(--dim); margin: 26px 0 10px; }
 .pos-row .detail { text-align: right; }
 
 /* Record */
+/* The all-time table: one row a sport and the total, the record first. The row you pick is the scope of everything
+   under it, the same choice as the sport toggle. Money is green or red only where it counts in the record. */
+.alltime { background: var(--field); border-radius: 12px; padding: 12px 8px 8px; margin: 10px 0 4px; }
+.athead { display: flex; justify-content: space-between; align-items: baseline; padding: 0 6px 6px; }
+.athead h2 { font: 700 20px var(--cond); color: var(--chalk); margin: 0; }
+.athead span { font-size: 13px; color: var(--dim); }
+.strow { display: grid; grid-template-columns: 0.9fr 1.1fr 0.85fr 1.25fr 1.05fr; gap: 10px; align-items: center; width: 100%; padding: 0 6px; text-align: right; font-variant-numeric: tabular-nums; }
+.sthead { font-size: 12px; color: var(--dim); padding-bottom: 2px; }
+button.strow { min-height: 42px; border-radius: 8px; font: 600 18px var(--cond); color: var(--chalk); }
+button.strow .sp { text-align: left; font-weight: 700; color: var(--dim); }
+button.strow b { font: 700 22px/1 var(--cond); }
+button.strow .neg { color: var(--loss-text); }
+button.strow.on { background: var(--field-2); }
+button.strow.on .sp { color: var(--chalk); }
+button.strow.total { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+.alltime .sub { margin: 8px 6px 2px; font-size: 13px; }
+h2.scope { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; margin: 18px 0 0; font: 700 22px/1.2 var(--cond); color: var(--chalk); }
+h2.scope small { font: 500 13px var(--body); color: var(--dim); white-space: nowrap; }
+.board.rec + .progress { margin-top: 10px; }
+.mstats.splits { margin: 12px 0 6px; }
+.mstats.splits dd { font-size: 18px; }
+.mstats.splits dd.neg { color: var(--loss-text); }
+.mstats.splits .out dd { color: var(--dim); }
+.mstats.halves { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .board.rec b { font-size: 26px; }
 .board.rec small { font-size: 12px; color: var(--dim); }
 .board.rec small.pos { color: var(--win); }
@@ -391,6 +415,15 @@ h2 { font: 600 19px/1.2 var(--cond); color: var(--dim); margin: 26px 0 10px; }
 .call.loss b { background: var(--loss); color: var(--chalk); }
 .call em { font-style: normal; font-weight: 700; margin-left: auto; }
 .call.none { color: var(--dim); font-weight: 500; }
+/* A play that was graded and set aside (a shadow play, a misread): the same verdict outlined instead of filled, its
+   money in the dim color, so the filled chips and the colored dollars on this screen add up to the record. */
+.call.aside b { background: transparent; border: 1px solid var(--line); color: var(--dim); padding: 1px 5px; }
+.call.aside.win b { background: transparent; border-color: var(--win); color: var(--win); }
+.call.aside.loss b { background: transparent; border-color: var(--loss); color: var(--loss-text); }
+.call.aside em { color: var(--dim); }
+.rec.aside { border-left-color: var(--line); }
+.morebtn { display: block; width: 100%; min-height: 44px; margin: 8px 0 4px; border-radius: 10px; background: var(--field); color: var(--chalk); font: 600 17px var(--cond); }
+.morebtn:disabled { opacity: 0.6; }
 .recmore { padding: 0 14px 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
 .recmore p { margin: 10px 0 0; }
 .recmore .alt { color: var(--dim); }

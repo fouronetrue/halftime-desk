@@ -1,24 +1,55 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
-import { etTime, fillPnl, gradeSheet, money } from '@/lib/desk';
+import { etTime, fillPnl, money } from '@/lib/desk';
+import { GO_LIVE, REVIEW_N, FLOOR_C, SPORTS as LEAGUES, windowsOf, recordOf, halvesOf, slateCounts, everyRow } from '@/lib/record';
 
-// Record: every halftime the desk graded, newest first, and how the P&L got where it is. Plays are graded at
-// the sizes the push suggested (the first single is the play, the rest are backups; a middle is graded on its
-// own). "You" is what your Kalshi positions on that game's total market actually settled for, after fees.
-const GATE = 250;
-const SPORTS = [['all', 'All'], ['nfl', 'NFL'], ['cfb', 'CFB'], ['nba', 'NBA'], ['cbb', 'CBB']];
+// Record: the desk's record since the first graded half. One row a sport and the total, then the numbers behind the
+// sport you pick, then every play that made them. Everything above the list is all time: every results row is read
+// (a few light columns for every half, the full row for a half with a play), not the newest few hundred.
+// The rules are the nightly scorecard's (lib/record.js): the play is what the push led with, at the size it
+// suggested (the first single; the middle when the push led with one); a shadow play and a misread are graded and
+// shown, and set aside from the record. "You" is what your Kalshi positions on a graded game's total market
+// settled for, after fees.
+const SPORTS = [['all', 'All'], ...LEAGUES];
+const NAMES = { all: 'All sports', nfl: 'NFL', cfb: 'College football', nba: 'NBA', cbb: 'College basketball' };
+const TAG = { nfl: 'NFL', cfb: 'CFB', nba: 'NBA', cbb: 'CBB' };
+const PAGE = 100;   // halves a page under "Every half"
+// every graded half, light: what the all-time numbers need and nothing else (the sheets stay on the server, but for
+// the two lines of each resting middle)
+const LIGHT = 'id,game_id,sport,date_et,fair,mkt,final_total,rest_mid_pnl,q3_score,q3_rest_mid_pnl,flickers,flickers_q3,'
+  + 'rest_a:sheet->rest_mid->a_line,rest_b:sheet->rest_mid->b_line,q3_rest_a:sheet_q3->rest_mid->a_line,q3_rest_b:sheet_q3->rest_mid->b_line';
+const ORDER_COLS = 'client_order_id,created_at,game_id,sport,mode,status,kind,stage,side,strike,price_c,count,cost,reason,pair,filled_count,fill_price_c,touched_at,touch_phase,touch_s,pnl,final_total';
 
-const num = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
-const signed = (v) => `${v >= 0 ? '+' : '-'}$${Math.abs(v).toFixed(Math.abs(v) >= 100 ? 0 : 2)}`;
+const signed = (v) => `${v >= 0 ? '+' : '-'}$${Math.abs(v) >= 100 ? Math.round(Math.abs(v)).toLocaleString('en-US') : Math.abs(v).toFixed(2)}`;
+// whole dollars for the table and the splits, where the cents are noise
+const bucks = (v) => { const n = Math.round(Math.abs(v)); return n === 0 ? '$0' : `${v > 0 ? '+' : '-'}$${n.toLocaleString('en-US')}`; };
+const pct = (x) => (x === null ? 'n/a' : `${Math.round(100 * x)}%`);
+const roi = (x) => { if (x === null) return 'n/a'; const n = Math.round(100 * Math.abs(x)); return n === 0 ? '0%' : `${x > 0 ? '+' : '-'}${n}%`; };
+const tone = (v) => (Math.round(v) > 0 ? 'pos' : Math.round(v) < 0 ? 'neg' : '');   // the color of a whole-dollar figure: an amount that rounds to $0 has none
+const count = (n) => Number(n).toLocaleString('en-US');
+const md = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+const line = (t) => `${t.w}-${t.l}, ${bucks(t.pnl)}`;
 
-function grade(r) {
-  const T = num(r.final_total);
-  const g = gradeSheet(r.sheet || {}, T);
-  const fair = num(r.fair), mkt = num(r.mkt);
-  const closer = fair === null || mkt === null || T === null ? null : Math.abs(T - fair) < Math.abs(T - mkt) ? 'model' : Math.abs(T - fair) > Math.abs(T - mkt) ? 'market' : 'tie';
-  return { singles: g?.options || [], mid: g?.mid || null, rev: g?.rev || null, rest: g?.rest || null, play: g?.play || null, lead: g?.lead, T, fair, mkt, closer, played: Boolean(g?.play) };
+// The last load, kept while the app stays open: the tab reopens with the numbers on screen and refreshes behind them.
+let kept = null;
+
+// What your settled Kalshi positions made on each graded game's total, after fees: game id -> dollars.
+async function loadYou() {
+  const ps = await everyRow((n) => supabase.from('positions').select('ticker,event_ticker,realized_pnl,fees_paid', n ? { count: 'exact' } : undefined)
+    .eq('settlement_status', 'settled').order('ticker'));
+  const byEvent = {};
+  for (const p of ps) {
+    if (!/TOTAL$/.test(String(p.event_ticker || '').split('-')[0])) continue;
+    byEvent[p.event_ticker] = (byEvent[p.event_ticker] || 0) + Number(p.realized_pnl || 0) - Number(p.fees_paid || 0);
+  }
+  const events = Object.keys(byEvent), chunks = [];
+  for (let i = 0; i < events.length; i += 100) chunks.push(events.slice(i, i + 100));
+  const got = await Promise.all(chunks.map((c) => supabase.from('games').select('id,kalshi_total_event').in('kalshi_total_event', c)));
+  const out = {};
+  for (const { data } of got) for (const g of data || []) out[g.id] = Math.round(byEvent[g.kalshi_total_event] * 100) / 100;
+  return out;
 }
 
 function Spark({ points }) {
@@ -37,78 +68,150 @@ function Spark({ points }) {
   );
 }
 
+// One window's calls on a game's card: the single the push led with, then the middle and the reverse middle when
+// the sheet had one. A filled verdict counts in the record; an outlined one (shadow, misread) was graded and set aside.
+function Calls({ w }) {
+  const g = w.g;
+  if (!g) return null;
+  const single = g.lead === 'single' ? g.options[0] : null;
+  const aside = w.shadow || w.misread ? ' aside' : '';
+  const pre = w.shadow ? 'SHADOW ' : '';
+  const at = w.stage === 'q3' ? 'End of 3rd: ' : '';
+  return (
+    <>
+      {single && (
+        <span className={`call ${single.win ? 'win' : 'loss'}${aside}`}>
+          <b>{pre}{single.lane ? 'SPOT ' : ''}{single.win ? 'WIN' : 'LOSS'}</b> {at}{single.kind === 'over' ? 'Over' : 'Under'} {Number(single.line)} at {single.price_c}c, {single.contracts} shares
+          <em className={single.pnl >= 0 ? 'pos' : 'neg'}>{signed(single.pnl)}</em>
+        </span>
+      )}
+      {g.mid && (
+        <span className={`call ${g.mid.hit ? 'win' : 'loss'}${aside}`}>
+          <b>{pre}{g.mid.hit ? 'HIT' : 'MISS'}</b> {at}Middle O{Number(g.mid.a_line)} at {g.mid.a_price}c + U{Number(g.mid.b_line)} at {g.mid.b_price}c, {g.mid.pairs} pairs{g.lead === 'mid' ? ' (the play)' : ''}
+          <em className={(g.mid.pnl || 0) >= 0 ? 'pos' : 'neg'}>{signed(g.mid.pnl || 0)}</em>
+        </span>
+      )}
+      {g.rev && (
+        <span className={`call ${g.rev.hole ? 'loss' : 'win'}${aside}`}>
+          <b>{pre}{g.rev.hole ? 'HOLE' : 'WIN'}</b> {at}Reverse U{Number(g.rev.a_line)} at {g.rev.a_price}c + O{Number(g.rev.b_line)} at {g.rev.b_price}c, {g.rev.pairs} pairs{g.lead === 'rev' ? ' (the play)' : ''}
+          <em className={(g.rev.pnl || 0) >= 0 ? 'pos' : 'neg'}>{signed(g.rev.pnl || 0)}</em>
+        </span>
+      )}
+      {w.play && w.misread && <span className="call none">Misread (fair {w.fair}, Kalshi {w.mkt}). Set aside.</span>}
+    </>
+  );
+}
+
+// The rest of one window, inside an opened card: the backups, the resting what-if, and why a play was set aside.
+function More({ w }) {
+  const g = w.g;
+  if (!g) return null;
+  return (
+    <>
+      {w.stage === 'q3' && <p className="alt">End of 3rd, {w.score}: model fair {w.fair ?? 'n/a'}, Kalshi {w.mkt ?? 'n/a'}.</p>}
+      {g.options.filter((s) => !s.play).map((s, i) => (
+        <p key={i} className="alt">{g.lead === 'mid' ? 'Single' : 'Backup'} {s.kind === 'over' ? 'over' : 'under'} {Number(s.line)} at {s.price_c}c would have {s.win ? 'won' : 'lost'} {signed(s.pnl)}.</p>
+      ))}
+      {g.rest && <p className="alt">Resting middle O{Number(g.rest.a_line)} at {g.rest.a_price}c + U{Number(g.rest.b_line)} at {g.rest.b_price}c, {g.rest.pairs} pairs: {g.rest.hit ? 'final inside the window' : 'missed'}, {signed(g.rest.pnl || 0)} if both sides had filled.</p>}
+      {w.play && w.shadow && <p className="alt">Shadow play: graded at the size the push gave it, never bought, kept out of the record.</p>}
+      {w.play && w.misread && <p className="alt">Misread: the fair line sat {Math.abs(w.fair - w.mkt)} points from Kalshi's. A true read never does; 10 or more is the mark of a wrong break score. Graded here, kept out of the record.</p>}
+    </>
+  );
+}
+
 export default function Record() {
-  const [rows, setRows] = useState(null);
-  const [you, setYou] = useState({});
+  const [d, setD] = useState(kept);           // { light, plays, orders, control, you, err, ordersErr, controlErr }
   const [sport, setSport] = useState('all');
   const [only, setOnly] = useState('plays');
   const [open, setOpen] = useState(null);
-  const [orders, setOrders] = useState([]);
-  const [control, setControl] = useState(null);
+  const [every, setEvery] = useState({ key: null, rows: [], done: false, busy: false, err: null });
   const [flipping, setFlipping] = useState(false);
 
   useEffect(() => {
+    let gone = false;
+    const put = (patch) => { kept = { ...(kept || {}), ...patch }; if (!gone) setD(kept); };
+    const quiet = (p) => p.catch(() => null);
+    // the record: every graded half (light), and every half that had a play (whole, with its sheets)
     (async () => {
-      const { data } = await supabase.from('results').select('*').order('settled_at', { ascending: false }).limit(400);
-      const list = data || [];
-      setRows(list);
-      // the auto orders (trade.py): shadow rows say what would have been posted and whether the ladder reached the
-      // price; live rows carry Kalshi's answer. The control row is the kill switch.
-      const [{ data: os }, { data: cs }] = await Promise.all([
-        supabase.from('orders').select('*').order('created_at', { ascending: false }).limit(2000),
-        supabase.from('control').select('*').eq('id', 'trade'),
-      ]);
-      setOrders(os || []);
-      setControl(cs && cs.length ? cs[0] : null);
-      const ids = list.map((r) => r.game_id);
-      if (!ids.length) return;
-      // your settled Kalshi positions on each game's total market, after fees
-      const [{ data: gs }, { data: ps }] = await Promise.all([
-        supabase.from('games').select('id,kalshi_total_event').in('id', ids),
-        supabase.from('positions').select('event_ticker,realized_pnl,fees_paid').eq('settlement_status', 'settled'),
-      ]);
-      const byEvent = {};
-      for (const p of ps || []) byEvent[p.event_ticker] = (byEvent[p.event_ticker] || 0) + Number(p.realized_pnl || 0) - Number(p.fees_paid || 0);
-      const out = {};
-      for (const g of gs || []) if (g.kalshi_total_event && byEvent[g.kalshi_total_event] !== undefined) out[g.id] = Math.round(byEvent[g.kalshi_total_event] * 100) / 100;
-      setYou(out);
+      try {
+        const [light, plays] = await Promise.all([
+          everyRow((n) => supabase.from('results').select(LIGHT, n ? { count: 'exact' } : undefined).order('id')),
+          everyRow((n) => supabase.from('results').select('*', n ? { count: 'exact' } : undefined).or('n_plays.gt.0,q3_n_plays.gt.0').order('id')),
+        ]);
+        put({ light, plays, err: null });
+      } catch (e) {
+        put({ err: e?.message || String(e) });
+      }
     })();
+    // the auto orders (trade.py): shadow rows say what would have been posted and whether the ladder reached the
+    // price; live rows carry Kalshi's answer. The control row is the kill switch.
+    (async () => {
+      try {
+        const os = await everyRow((n) => supabase.from('orders').select(ORDER_COLS, n ? { count: 'exact' } : undefined).order('client_order_id'));
+        put({ orders: os.sort((a, b) => (a.created_at < b.created_at ? 1 : a.created_at > b.created_at ? -1 : 0)), ordersErr: null });
+      } catch (e) {
+        put({ ordersErr: e?.message || String(e) });
+      }
+    })();
+    // on its own read, so the switch is on screen whether or not the orders ever arrive
+    quiet((async () => {
+      const { data, error } = await supabase.from('control').select('*').eq('id', 'trade');
+      put(error ? { controlErr: error.message } : { control: data && data.length ? data[0] : null, controlErr: null });
+    })());
+    quiet((async () => put({ you: await loadYou() }))());
+    return () => { gone = true; };
   }, []);
 
-  const graded = useMemo(() => (rows || []).map((r) => ({ r, g: grade(r) })), [rows]);
-  const inSport = graded.filter(({ r }) => sport === 'all' || r.sport === sport);
-  const shown = only === 'plays' ? inSport.filter(({ g }) => g.played) : inSport;
+  // "Every half": the whole table is thousands of rows, so the list reads it a page at a time, newest slate first
+  const loadEvery = useCallback(async (key, from) => {
+    setEvery((e) => ({ ...(e.key === key ? e : { key, rows: [], done: false, err: null }), busy: true }));
+    let q = supabase.from('results').select('*');
+    if (key !== 'all') q = q.eq('sport', key);
+    const { data, error } = await q.order('date_et', { ascending: false }).order('settled_at', { ascending: false }).order('id', { ascending: false }).range(from, from + PAGE - 1);
+    setEvery((e) => {
+      if (e.key !== key) return e;   // the sport changed while this page was on its way
+      const have = new Set(e.rows.map((r) => r.game_id));
+      const fresh = (data || []).filter((r) => !have.has(r.game_id));
+      return { key, rows: from ? [...e.rows, ...fresh] : (data || []), done: !data || data.length < PAGE, busy: false, err: error ? error.message : null };
+    });
+  }, []);
+  useEffect(() => {
+    if (only === 'all' && every.key !== sport) loadEvery(sport, 0);
+  }, [only, sport, every.key, loadEvery]);
 
-  // the scorecard, over the sport filter
-  const plays = inSport.filter(({ g }) => g.play && !g.play.shadow);
-  const wins = plays.filter(({ g }) => g.play.win).length;
-  const cost = plays.reduce((s, { g }) => s + Number(g.play.cost || 0), 0);
-  const pnl = plays.reduce((s, { g }) => s + Number(g.play.pnl || 0), 0);
-  // shadow plays: pushed silently in a sport's shadow week, graded, never bought
-  const shadows = inSport.filter(({ g }) => g.play && g.play.shadow);
-  const shadowWins = shadows.filter(({ g }) => g.play.win).length;
-  const shadowPnl = shadows.reduce((s, { g }) => s + Number(g.play.pnl || 0), 0);
-  const mids = inSport.filter(({ g }) => g.mid);
-  const midHits = mids.filter(({ g }) => g.mid.hit).length;
-  const midPnl = mids.reduce((s, { g }) => s + (g.mid.pnl || 0), 0);
-  const both = inSport.filter(({ g }) => g.closer);
-  const closer = both.filter(({ g }) => g.closer === 'model').length;
-  // The bets that came and went: every line that cleared the edge in any priced row of the half but was not the
+  const light = d?.light, plays = d?.plays, you = d?.you || {}, control = d?.control || null;
+  const orders = useMemo(() => d?.orders || [], [d?.orders]);
+
+  // every graded window of the halves that had a play, and from them the record of each sport
+  const windows = useMemo(() => (plays || []).flatMap(windowsOf), [plays]);
+  const table = useMemo(() => Object.fromEntries(SPORTS.map(([k]) => [k, recordOf(windows, k)])), [windows]);
+  const R = table[sport];
+  const H = useMemo(() => halvesOf(light || [], sport), [light, sport]);
+  const All = useMemo(() => halvesOf(light || [], 'all'), [light]);
+  const graded = useMemo(() => slateCounts(light || [], sport), [light, sport]);
+  // the record's plays by slate, for the day lines
+  const dayPlays = useMemo(() => {
+    const out = {};
+    for (const w of windows) {
+      if (!w.play || w.shadow || w.misread || (sport !== 'all' && w.sport !== sport)) continue;
+      const t = (out[w.date] ||= { n: 0, pnl: 0 });
+      t.n += 1; t.pnl += w.play.pnl;
+    }
+    return out;
+  }, [windows, sport]);
+
+  // The bets that came and went: every line that cleared the edge in any priced row of a break but was not the
   // push, graded at its best moment. Split by how long it held, since a one-look flicker is usually a thin ask.
-  const extra = inSport.flatMap(({ r }) => (r.flickers || []).filter((f) => !f.pushed).map((f) => ({ ...f, game: r.game })));
-  const held = extra.filter((f) => (f.secs || 0) >= 60), quick = extra.filter((f) => (f.secs || 0) < 60);
-  const rec = (xs) => ({ n: xs.length, w: xs.filter((f) => f.win).length, pnl: xs.reduce((s, f) => s + Number(f.pnl || 0), 0), cost: xs.reduce((s, f) => s + Number(f.cost || 0), 0) });
-  const fx = { all: rec(extra), held: rec(held), quick: rec(quick) };
-  const withFlickers = inSport.filter(({ r }) => Array.isArray(r.flickers)).length;
-  const rests = inSport.filter(({ g }) => g.rest && g.rest.pnl !== null);
-  const restPnl = rests.reduce((s, { g }) => s + g.rest.pnl, 0);
-  const restHits = rests.filter(({ g }) => g.rest.hit).length;
-  const youTotal = inSport.reduce((s, { r }) => s + (you[r.game_id] || 0), 0);
-  const youCount = inSport.filter(({ r }) => you[r.game_id] !== undefined).length;
-  const curve = [...plays].reverse().reduce((acc, { g }) => { acc.push((acc[acc.length - 1] || 0) + Number(g.play.pnl || 0)); return acc; }, []);
+  const fx = useMemo(() => {
+    const rows = (light || []).filter((r) => sport === 'all' || r.sport === sport);
+    const extra = rows.flatMap((r) => [...(Array.isArray(r.flickers) ? r.flickers : []), ...(Array.isArray(r.flickers_q3) ? r.flickers_q3 : [])].filter((f) => !f.pushed));
+    const rec = (xs) => ({ n: xs.length, w: xs.filter((f) => f.win).length, pnl: xs.reduce((s, f) => s + Number(f.pnl || 0), 0), cost: xs.reduce((s, f) => s + Number(f.cost || 0), 0) });
+    return { games: rows.filter((r) => Array.isArray(r.flickers)).length, all: rec(extra), held: rec(extra.filter((f) => (f.secs || 0) >= 60)), quick: rec(extra.filter((f) => (f.secs || 0) < 60)) };
+  }, [light, sport]);
 
-  // Auto orders over the sport filter: planned, filled (shadow: the ladder reached the price; live: Kalshi filled),
-  // at the break vs in play, both legs of a middle, P&L of the graded fills.
+  const youTotal = (light || []).reduce((s, r) => s + ((sport === 'all' || r.sport === sport) && you[r.game_id] !== undefined ? you[r.game_id] : 0), 0);
+  const youCount = (light || []).filter((r) => (sport === 'all' || r.sport === sport) && you[r.game_id] !== undefined).length;
+
   // The pilot: the worker's own orders at Kalshi (mode live), kept apart from the shadow fill model below.
   const pilot = useMemo(() => {
     const os = orders.filter((o) => o.mode === 'live' && (sport === 'all' || o.sport === sport) && !['skipped', 'rejected'].includes(o.status));
@@ -120,6 +223,8 @@ export default function Record() {
              graded: graded.length, pnl: graded.reduce((s, o) => s + Number(o.pnl), 0), unknown: os.filter((o) => o.status === 'unconfirmed').length };
   }, [orders, sport]);
 
+  // Auto orders over the sport filter, all time: planned, filled (shadow: the ladder reached the price; live: Kalshi
+  // filled), at the break vs in play, both legs of a middle, P&L of the graded fills.
   const auto = useMemo(() => {
     const os = orders.filter((o) => o.mode !== 'live' && (sport === 'all' || o.sport === sport));
     const isFilled = (o) => ['touched', 'filled', 'partial'].includes(o.status);
@@ -157,10 +262,29 @@ export default function Record() {
     setFlipping(true);
     const { error } = await supabase.from('control').update({ kill: next, updated_at: new Date().toISOString(), note: next ? 'killed from the app' : 'cleared from the app' }).eq('id', 'trade');
     setFlipping(false);
-    if (!error) setControl({ ...control, kill: next });
+    if (!error) { kept = { ...(kept || {}), control: { ...control, kill: next } }; setD(kept); }
   }
 
-  if (rows === null) return <main />;
+  // Nothing to show until the record is in. If it could not be read, the screen still comes up with the reason,
+  // and with the auto orders box under it: the kill switch never waits on the record.
+  const ready = Boolean(light && plays);
+  if (!ready && !d?.err) return <main />;
+
+  // the list: every half that had a play (all of them, newest first), or every half a page at a time
+  const newest = (a, b) => (a.date_et < b.date_et ? 1 : a.date_et > b.date_et ? -1 : a.settled_at < b.settled_at ? 1 : a.settled_at > b.settled_at ? -1 : 0);
+  const playRows = (plays || []).filter((r) => sport === 'all' || r.sport === sport).filter((r) => windowsOf(r).some((w) => w.play)).sort(newest);
+  const everyRows = every.key === sport ? every.rows : [];
+  const shown = only === 'plays' ? playRows : everyRows;
+  const left = Math.max(0, H.n - everyRows.length);
+  const splits = [
+    ['Before ' + md(GO_LIVE), R.before], [`Under ${FLOOR_C}c`, R.cheap], [`${FLOOR_C}c and up`, R.priced], ['Overs', R.overs], ['Unders', R.unders],
+    ['Spot lane', R.lane], ['End of 3rd', R.q3], ...(R.plays.n > 10 ? [['Last 10', R.last10]] : []),
+  ].filter(([, t]) => t.n > 0);
+  const aside = [
+    table.all.misreads.n ? `${table.all.misreads.n} misread${table.all.misreads.n === 1 ? '' : 's'}` : null,
+    table.all.shadow.n ? `${table.all.shadow.n} shadow play${table.all.shadow.n === 1 ? '' : 's'}` : null,
+  ].filter(Boolean);
+  const decided = H.vs.model + H.vs.market;
   let lastDate = null;
   return (
     <main>
@@ -170,30 +294,71 @@ export default function Record() {
           {SPORTS.map(([k, l]) => <button key={k} role="tab" aria-selected={sport === k} className={sport === k ? 'on' : ''} onClick={() => setSport(k)}>{l}</button>)}
         </div>
       </header>
-      <div className="progress" role="img" aria-label={`${inSport.length} of ${GATE} halftimes graded`}>
-        <div className="fill" style={{ width: `${Math.min(100, (100 * inSport.length) / GATE)}%` }} />
-      </div>
-      <p className="gaugetext"><b>{inSport.length}</b> of {GATE} halftimes graded toward the Nov 27 verdict.</p>
+      {d.err && <p className="err">Could not {ready ? 'refresh' : 'load'} the record: {d.err}</p>}
 
-      {inSport.length > 0 && (
+      {ready && (light.length === 0 ? <p className="empty">Nothing graded yet. The first rows land when a priced game goes final.</p> : (
         <>
+          <section className="alltime" aria-label="All-time record by sport">
+            <div className="athead"><h2>All time</h2><span>{md(All.first)} to {md(All.last)}</span></div>
+            <div className="strow sthead" aria-hidden="true"><span /><span>Record</span><span>Win</span><span>P&amp;L</span><span>ROI</span></div>
+            {[...LEAGUES, ['all', 'All']].map(([k, l]) => {
+              const t = table[k].plays;
+              return (
+                <button key={k} className={`strow${sport === k ? ' on' : ''}${k === 'all' ? ' total' : ''}`} onClick={() => setSport(k)} aria-pressed={sport === k}
+                  aria-label={`${NAMES[k]}: ${t.w} won, ${t.l} lost, ${bucks(t.pnl)}${t.n ? `, ${roi(t.roi)} on the money risked` : ''}. Show ${NAMES[k]}.`}>
+                  <span className="sp">{l}</span>
+                  <b>{t.w}-{t.l}</b>
+                  <span>{t.n ? pct(t.pct) : ''}</span>
+                  <span className={tone(t.pnl)}>{bucks(t.pnl)}</span>
+                  <span className={tone(t.pnl)}>{t.n ? roi(t.roi) : ''}</span>
+                </button>
+              );
+            })}
+            <p className="sub">The play each push led with, at the size it suggested.{aside.length ? ` Graded and set aside: ${aside.join(' and ')}.` : ''}</p>
+          </section>
+
+          <h2 className="scope">{NAMES[sport]}<small>{H.n ? `${count(H.n)} hal${H.n === 1 ? 'f' : 'ves'} graded since ${md(H.first)}` : 'nothing graded yet'}</small></h2>
           <div className="board rec">
-            <div><span>Plays</span><b>{wins}-{plays.length - wins}</b><small className={pnl >= 0 ? 'pos' : 'neg'}>{signed(pnl)} on {money(cost)}{cost ? `, ${((100 * pnl) / cost).toFixed(1)}%` : ''}</small></div>
-            {shadows.length > 0 && <div><span>Shadow plays</span><b>{shadowWins}-{shadows.length - shadowWins}</b><small className={shadowPnl >= 0 ? 'pos' : 'neg'}>{signed(shadowPnl)} graded, never bought</small></div>}
-            <div><span>Middles called</span><b>{midHits} of {mids.length}</b><small className={midPnl >= 0 ? 'pos' : 'neg'}>{mids.length ? signed(midPnl) : 'none yet'}</small></div>
-            <div><span>Model closer</span><b>{both.length ? `${closer} of ${both.length}` : 'n/a'}</b><small>than Kalshi, at the final</small></div>
+            <div><span>Win rate</span><b>{R.plays.n ? pct(R.plays.pct) : 'n/a'}</b><small>{R.plays.n ? (R.plays.needs !== null ? `needs ${pct(R.plays.needs)} at the prices paid` : `${R.plays.w} of ${R.plays.n}`) : 'no play in the record yet'}</small></div>
+            <div><span>Since {md(GO_LIVE)}</span><b>{R.since.w}-{R.since.l}</b><small className={tone(R.since.pnl)}>{R.since.n ? `${bucks(R.since.pnl)} on $${count(Math.round(R.since.cost))}` : 'no plays yet'}</small></div>
+            <div><span>Model closer</span><b>{decided ? pct(H.vs.model / decided) : 'n/a'}</b><small>{decided ? `${count(H.vs.model)} to Kalshi's ${count(H.vs.market)}, ${count(H.vs.ties)} tie${H.vs.ties === 1 ? '' : 's'}` : 'no market line yet'}</small></div>
           </div>
-          {curve.length > 1 && <p className="sparkcap">Plays P&amp;L, one point per play, oldest to newest</p>}
-          <Spark points={curve} />
-          <p className="sub">
-            Resting middles: {restHits} of {rests.length} finals landed inside the window. That is {signed(restPnl)} only if every pair had filled both legs, which is a ceiling, not a result.
-            {auto.pairs > 0 ? ` In the fill model ${auto.both} of ${auto.pairs} pairs filled both legs, ${auto.bothBreak} of them inside the break.` : ''}
-            {youCount ? ` Your Kalshi totals on these games, after fees: ${signed(youTotal)} across ${youCount}.` : ''}
-          </p>
-          {withFlickers > 0 && (
+          {sport === 'all' && (
+            <>
+              <div className="progress" role="img" aria-label={`${R.onPrice.n} of ${REVIEW_N} plays on price graded since ${md(GO_LIVE)}`}>
+                <div className="fill" style={{ width: `${Math.min(100, (100 * R.onPrice.n) / REVIEW_N)}%` }} />
+              </div>
+              <p className="gaugetext"><b>{R.onPrice.n}</b> of {REVIEW_N} plays on price graded since {md(GO_LIVE)}, the mark for the stake review{R.onPrice.n >= REVIEW_N ? ': it is due' : ''}.</p>
+            </>
+          )}
+          {(splits.length > 0 || R.mids.n > 0 || R.shadow.n > 0 || R.misreads.n > 0) && (
+            <dl className="mstats splits">
+              {splits.map(([label, t]) => <div key={label}><dt>{label}</dt><dd className={tone(t.pnl)}>{line(t)}</dd></div>)}
+              {R.mids.n > 0 && <div><dt>Middles called</dt><dd className={tone(R.mids.pnl)}>{R.mids.hits} of {R.mids.n}, {bucks(R.mids.pnl)}</dd></div>}
+              {R.shadow.n > 0 && <div className="out"><dt>Shadow plays</dt><dd>{line(R.shadow)}</dd></div>}
+              {R.misreads.n > 0 && <div className="out"><dt>Misreads</dt><dd>{line(R.misreads)}</dd></div>}
+            </dl>
+          )}
+          {R.curve.length > 1 && <p className="sparkcap">Plays P&amp;L, one point per play, oldest to newest</p>}
+          <Spark points={R.curve} />
+          {H.vs.n > 0 && (
+            <dl className="mstats splits halves">
+              <div><dt>Model miss</dt><dd>{H.vs.missModel.toFixed(1)} pts</dd></div>
+              <div><dt>Kalshi miss</dt><dd>{H.vs.missMarket.toFixed(1)} pts</dd></div>
+              <div><dt>Over Kalshi's line</dt><dd>{pct(H.vs.overs / H.vs.n)}, {H.vs.diff >= 0 ? '+' : '-'}{Math.abs(H.vs.diff).toFixed(1)} pts</dd></div>
+            </dl>
+          )}
+          {H.rest.n > 0 && (
+            <p className="sub">
+              Resting middles: {count(H.rest.hits)} of {count(H.rest.n)} finals landed inside the window. That is {signed(H.rest.pnl)} only if every pair had filled both legs, which is a ceiling, not a result.
+              {auto.pairs > 0 ? ` In the fill model ${count(auto.both)} of ${count(auto.pairs)} pairs filled both legs, ${count(auto.bothBreak)} of them inside the break.` : ''}
+            </p>
+          )}
+          {youCount > 0 && <p className="sub">Your Kalshi totals on these games, after fees: <b className={tone(youTotal)}>{signed(youTotal)}</b> across {count(youCount)}.</p>}
+          {fx.all.n > 0 && (
             <div className="flick">
               <h3>Came and went</h3>
-              <p className="sub">Lines that cleared the edge at some moment of the half but were not the push ({withFlickers} games tracked). Graded at the best price each showed, at the size the engine gave it then.</p>
+              <p className="sub">Lines that cleared the edge at some moment of the half but were not the push ({count(fx.games)} games tracked). Graded at the best price each showed, at the size the engine gave it then.</p>
               <dl className="mstats">
                 <div><dt>All of them</dt><dd className={fx.all.pnl >= 0 ? 'pos' : 'neg'}>{fx.all.n ? `${fx.all.w}-${fx.all.n - fx.all.w}, ${signed(fx.all.pnl)}` : 'none'}</dd></div>
                 <div><dt>Held a minute or more</dt><dd className={fx.held.pnl >= 0 ? 'pos' : 'neg'}>{fx.held.n ? `${fx.held.w}-${fx.held.n - fx.held.w}, ${signed(fx.held.pnl)}` : 'none'}</dd></div>
@@ -203,7 +368,7 @@ export default function Record() {
             </div>
           )}
         </>
-      )}
+      ))}
 
       {pilot.n > 0 && (
         <div className="flick auto">
@@ -217,90 +382,81 @@ export default function Record() {
         </div>
       )}
 
-      {(auto.n > 0 || control) && (
+      {(auto.n > 0 || control || d.controlErr) && (
         <div className="flick auto">
           <h3>Auto orders (shadow)</h3>
-          <p className="sub">
-            What the worker would have posted at each break, nothing sent. A resting order counts as filled when the ladder reached its price.
-            {' '}{auto.n} orders on {auto.games} games: {auto.rests} resting, {auto.takes} at the ask.
-          </p>
-          <dl className="mstats">
-            <div><dt>Filled</dt><dd>{auto.filled} of {auto.n}</dd></div>
-            <div><dt>At the break / in play</dt><dd>{auto.atBreak} / {auto.inPlay}</dd></div>
-            <div><dt>Middles both legs</dt><dd>{auto.both} of {auto.pairs}</dd></div>
-          </dl>
-          {auto.graded > 0 && <p className="sub">Graded fills: {auto.graded}, <b className={auto.pnl >= 0 ? 'pos' : 'neg'}>{signed(auto.pnl)}</b> on {money(auto.cost)}, fees in.
-            {auto.brk.n + auto.play.n > 0 ? ` Resting fills at the break: ${signed(auto.brk.pnl)} on ${money(auto.brk.cost)} (${auto.brk.n}). In play: ${signed(auto.play.pnl)} on ${money(auto.play.cost)} (${auto.play.n}).` : ''}</p>}
+          {d.orders ? (
+            <>
+              <p className="sub">
+                What the worker would have posted at each break, nothing sent. A resting order counts as filled when the ladder reached its price.
+                {' '}{count(auto.n)} orders on {count(auto.games)} games: {count(auto.rests)} resting, {count(auto.takes)} at the ask.
+              </p>
+              <dl className="mstats">
+                <div><dt>Filled</dt><dd>{count(auto.filled)} of {count(auto.n)}</dd></div>
+                <div><dt>At the break / in play</dt><dd>{count(auto.atBreak)} / {count(auto.inPlay)}</dd></div>
+                <div><dt>Middles both legs</dt><dd>{count(auto.both)} of {count(auto.pairs)}</dd></div>
+              </dl>
+            </>
+          ) : <p className={d.ordersErr ? 'sub err' : 'sub'}>{d.ordersErr ? `Could not read the orders: ${d.ordersErr}` : 'Reading the orders.'}</p>}
+          {auto.graded > 0 && <p className="sub">Graded fills: {count(auto.graded)}, <b className={auto.pnl >= 0 ? 'pos' : 'neg'}>{signed(auto.pnl)}</b> on {money(auto.cost)}, fees in.
+            {auto.brk.n + auto.play.n > 0 ? ` Resting fills at the break: ${signed(auto.brk.pnl)} on ${money(auto.brk.cost)} (${count(auto.brk.n)}). In play: ${signed(auto.play.pnl)} on ${money(auto.play.cost)} (${count(auto.play.n)}).` : ''}</p>}
           {control && (
             <p className="sub kill">
               Kill switch: <b className={control.kill ? 'neg' : 'pos'}>{control.kill ? 'ON, nothing is sent' : 'off'}</b>.{' '}
               <button className="killbtn" onClick={flipKill} disabled={flipping}>{control.kill ? 'Turn off' : 'Turn on'}</button>
             </p>
           )}
+          {d.controlErr && <p className="sub err">The kill switch could not be read{control ? ' again' : ''}: {d.controlErr}. Reopen the tab to try again.</p>}
         </div>
       )}
 
-      <div className="seg" role="tablist" aria-label="Which games">
-        {[['plays', 'Plays only'], ['all', 'Every half']].map(([k, l]) => <button key={k} role="tab" aria-selected={only === k} className={only === k ? 'on' : ''} onClick={() => setOnly(k)}>{l}</button>)}
-      </div>
-      {rows.length === 0 && <p className="empty">Nothing graded yet. The first rows land when a priced game goes final.</p>}
-      {rows.length > 0 && shown.length === 0 && <p className="empty">No plays graded{sport === 'all' ? '' : ` in ${sport === 'nfl' ? 'the NFL' : 'college'}`} yet.</p>}
+      {ready && light.length > 0 && (
+        <div className="seg" role="tablist" aria-label="Which games">
+          {[['plays', 'Plays only'], ['all', 'Every half']].map(([k, l]) => <button key={k} role="tab" aria-selected={only === k} className={only === k ? 'on' : ''} onClick={() => setOnly(k)}>{l}</button>)}
+        </div>
+      )}
+      {ready && light.length > 0 && only === 'plays' && shown.length === 0 && <p className="empty">No plays graded{sport === 'all' ? '' : ` in ${sport === 'nfl' || sport === 'nba' ? 'the ' : ''}${NAMES[sport].replace('College', 'college')}`} yet.</p>}
+      {ready && only === 'all' && every.err && <p className="err">Could not load the halves: {every.err}</p>}
       <ul className="reclist">
-        {shown.map(({ r, g }) => {
+        {(ready ? shown : []).map((r) => {
+          const ws = windowsOf(r);
+          const half = ws[0];
           const date = r.date_et;
           const head = date !== lastDate;
           lastDate = date;
-          const day = head ? inSport.filter((x) => x.r.date_et === date) : [];
-          const dayPnl = day.reduce((s, x) => s + (x.g.play && !x.g.play.shadow ? x.g.play.pnl : 0), 0);
-          const dayPlays = day.filter((x) => x.g.played && !x.g.play.shadow).length;
-          const play = g.lead === 'single' ? g.singles[0] : null;
+          const day = dayPlays[date];
+          const played = ws.some((w) => w.play);
+          const counted = ws.some((w) => w.play && !w.shadow && !w.misread);
+          const quiet = !ws.some((w) => w.play || (w.g && (w.g.mid || w.g.rev)));
           const yours = you[r.game_id];
+          const errModel = half.T === null || half.fair === null ? null : Math.abs(half.T - half.fair), errMkt = half.T === null || half.mkt === null ? null : Math.abs(half.T - half.mkt);
+          const closer = errModel === null || errMkt === null ? 'no market line' : errModel < errMkt ? 'model closer' : errModel > errMkt ? 'Kalshi closer' : 'tie';
+          const flickers = [...(r.flickers || []), ...(r.flickers_q3 || [])].filter((f) => !f.pushed);
           return (
             <li key={r.game_id} className="recwrap">
               {head && (
                 <h2 className="recday">
                   <span>{new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>
-                  <span className="dayline">{day.length} graded, {dayPlays} play{dayPlays === 1 ? '' : 's'}{dayPlays ? <>, <b className={dayPnl >= 0 ? 'pos' : 'neg'}>{signed(dayPnl)}</b></> : null}</span>
+                  <span className="dayline">{count(graded[date] || 0)} graded, {day ? day.n : 0} play{day && day.n === 1 ? '' : 's'}{day ? <>, <b className={day.pnl >= 0 ? 'pos' : 'neg'}>{signed(day.pnl)}</b></> : null}</span>
                 </h2>
               )}
-              <div className={`rec ${g.played ? 'played' : 'quiet'}`}>
+              <div className={`rec ${played ? 'played' : 'quiet'}${played && !counted ? ' aside' : ''}`}>
                 <button className="rechead" onClick={() => setOpen(open === r.game_id ? null : r.game_id)} aria-expanded={open === r.game_id}>
-                  <span className="game">{r.game}<small>{r.sport === 'nfl' ? 'NFL' : r.sport === 'nba' ? 'NBA' : r.sport === 'cbb' ? 'CBB' : 'CFB'}</small></span>
-                  <span className="recscore">Half {r.half}. Final {r.final}, {g.T} points.</span>
-                  {play ? (
-                    <span className={`call ${play.win ? 'win' : 'loss'}`}>
-                      <b>{g.shadow ? 'SHADOW ' : ''}{play.lane ? 'SPOT ' : ''}{play.win ? 'WIN' : 'LOSS'}</b> {play.kind === 'over' ? 'Over' : 'Under'} {Number(play.line)} at {play.price_c}c, {play.contracts} shares
-                      <em className={play.pnl >= 0 ? 'pos' : 'neg'}>{signed(play.pnl)}</em>
-                    </span>
-                  ) : g.mid || g.rev ? null : (
-                    <span className="call none">No play. Fair {g.fair}, Kalshi {g.mkt ?? 'n/a'}.</span>
-                  )}
-                  {g.mid && (
-                    <span className={`call ${g.mid.hit ? 'win' : 'loss'}`}>
-                      <b>{g.mid.hit ? 'HIT' : 'MISS'}</b> Middle O{Number(g.mid.a_line)} at {g.mid.a_price}c + U{Number(g.mid.b_line)} at {g.mid.b_price}c, {g.mid.pairs} pairs{g.lead === 'mid' ? ' (the play)' : ''}
-                      <em className={(g.mid.pnl || 0) >= 0 ? 'pos' : 'neg'}>{signed(g.mid.pnl || 0)}</em>
-                    </span>
-                  )}
-                  {g.rev && (
-                    <span className={`call ${g.rev.hole ? 'loss' : 'win'}`}>
-                      <b>{g.rev.hole ? 'HOLE' : 'WIN'}</b> Reverse U{Number(g.rev.a_line)} at {g.rev.a_price}c + O{Number(g.rev.b_line)} at {g.rev.b_price}c, {g.rev.pairs} pairs{g.lead === 'rev' ? ' (the play)' : ''}
-                      <em className={(g.rev.pnl || 0) >= 0 ? 'pos' : 'neg'}>{signed(g.rev.pnl || 0)}</em>
-                    </span>
-                  )}
+                  <span className="game">{r.game}<small>{TAG[r.sport] || ''}</small></span>
+                  <span className="recscore">{r.half ? `Half ${r.half}. ` : ''}Final {r.final}, {half.T} points.</span>
+                  {ws.map((w) => <Calls key={w.id} w={w} />)}
+                  {quiet && <span className="call none">No play. Fair {half.fair ?? 'n/a'}, Kalshi {half.mkt ?? 'n/a'}.</span>}
                 </button>
                 {open === r.game_id && (
                   <div className="recmore">
-                    <p>Pregame o/u {Number(r.total)}{r.home_spread !== null && r.home_spread !== undefined ? `, home ${Number(r.home_spread) > 0 ? '+' : ''}${Number(r.home_spread)}` : ''}. Model fair {g.fair}, Kalshi {g.mkt ?? 'n/a'}, final {g.T}: {g.closer === 'model' ? 'model closer' : g.closer === 'market' ? 'Kalshi closer' : g.closer === 'tie' ? 'tie' : 'no market line'}.</p>
-                    {g.singles.filter((s) => !s.play).map((s, i) => (
-                      <p key={i} className="alt">{g.lead === 'mid' ? 'Single' : 'Backup'} {s.kind === 'over' ? 'over' : 'under'} {Number(s.line)} at {s.price_c}c would have {s.win ? 'won' : 'lost'} {signed(s.pnl)}.</p>
-                    ))}
+                    <p>Pregame o/u {Number(r.total)}{r.home_spread !== null && r.home_spread !== undefined ? `, home ${Number(r.home_spread) > 0 ? '+' : ''}${Number(r.home_spread)}` : ''}. Model fair {half.fair ?? 'n/a'}, Kalshi {half.mkt ?? 'n/a'}, final {half.T}: {closer}.</p>
+                    {ws.map((w) => <More key={w.id} w={w} />)}
                     {r.sheet?.rebuilt && <p className="alt">Graded from the prices the push was priced at (sent before sheets were kept).</p>}
-                    {g.rest && <p className="alt">Resting middle O{Number(g.rest.a_line)} at {g.rest.a_price}c + U{Number(g.rest.b_line)} at {g.rest.b_price}c, {g.rest.pairs} pairs: {g.rest.hit ? 'final inside the window' : 'missed'}, {signed(g.rest.pnl || 0)} if both sides had filled.</p>}
                     {yours !== undefined && <p className="alt">You on this total, after fees: <b className={yours >= 0 ? 'pos' : 'neg'}>{signed(yours)}</b>.</p>}
-                    {(r.flickers || []).filter((f) => !f.pushed).length > 0 && (
+                    {flickers.length > 0 && (
                       <>
                         <p className="alt"><b className="chalk">Came and went</b> (cleared at some moment, not the push):</p>
-                        {(r.flickers || []).filter((f) => !f.pushed).map((f, i) => (
+                        {flickers.map((f, i) => (
                           <p key={`f${i}`} className={`alt flickline ${f.win ? 'win' : 'loss'}`}>
                             <b>{f.win ? (f.kind === 'single' ? 'would have won' : 'would have hit') : (f.kind === 'single' ? 'would have lost' : 'would have missed')}</b>{' '}
                             {f.kind === 'single' ? `${f.side === 'over' ? 'Over' : 'Under'} ${f.line} at ${f.price_c}c, ${f.contracts} shares` : f.kind === 'mid' ? `Middle O${f.a_line} at ${f.a_price}c + U${f.b_line} at ${f.b_price}c, ${f.pairs} pairs` : `Reverse U${f.a_line} at ${f.a_price}c + O${f.b_line} at ${f.b_price}c, ${f.pairs} pairs`}: {signed(f.pnl)}. Clear {f.secs >= 60 ? `${Math.round(f.secs / 60)} min` : f.n > 1 ? `${f.secs}s` : 'one look'}{f.n > 1 ? ` (${f.n} looks)` : ''}, best edge {f.best_edge_c}c, first {etTime(f.first)}.
@@ -328,6 +484,9 @@ export default function Record() {
           );
         })}
       </ul>
+      {ready && only === 'all' && every.key === sport && !every.done && everyRows.length > 0 && (
+        <button className="morebtn" onClick={() => loadEvery(sport, everyRows.length)} disabled={every.busy}>{every.busy ? 'Loading' : `Show ${Math.min(PAGE, left)} older`}{!every.busy && left > PAGE ? ` (${count(left)} left)` : ''}</button>
+      )}
     </main>
   );
 }
