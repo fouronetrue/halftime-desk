@@ -7,11 +7,15 @@ same results rows, and the screen held to reading all of them.
    when it is smaller, and when no count comes back; an error stops it.
 3. The record. The rows are graded the way the watcher writes them (watch.grade_sheet into the results columns, the
    sheets beside them): singles won and lost, under and over the 40c floor, before and since go-live; a middle-led
-   play that hit and one that missed; a reverse-led play; spot-lane plays; a shadow play; a misread at the half and
-   one at the end of the third; a clean end-of-third play; a scratched push; reads with a resting middle; a middle
-   that missed and still paid (a win, by the money). The app's
-   record of each sport and of all of them equals the scorecard's: plays, won, risked and P&L, with the misreads and
-   without, the shadow line apart, before and since go-live, the plays on price the stake review counts, the lane.
+   play that hit and one that missed; a reverse-led play; spot-lane plays; shadow plays (a single, a middle, and
+   one priced off a wrong half score); a misread at the half and one at the end of the third; a clean end-of-third
+   play; a scratched push; reads with a resting middle; a middle that missed and still paid (a win, by the money).
+   The app's record is every play off a true read, the shadow plays in it. (Nick, Nov 29: the screen had kept the
+   shadow plays out of each sport's row, and a 9-3 college basketball record read 2-2.) It is checked against the
+   scorecard's own windows and its own misread rule: the live plays equal the scorecard's "all, without the
+   misreads" line, the shadow plays sit on top of them, a misread is in neither whether it was live or shadow (the
+   scorecard never sorts a shadow play for a misread; the app does), and the kinds add up: since go-live, before it
+   and shadow make the record, and the record and the misreads make every play pushed. Tiers and splits included.
 4. Every graded half: the model against Kalshi's line (closer, ties, both misses, finals against the line) and the
    resting what-if equal the scorecard's tables.
 The node half runs when node is on the box, like the fee and calculator parity checks."""
@@ -37,6 +41,8 @@ LIGHT, ORDER_COLS = const('LIGHT'), const('ORDER_COLS')
 # 1. the screen reads the whole table, and only columns that exist
 assert '.limit(' not in PAGE, 'a limit on the Record page caps the record at the newest rows'
 assert PAGE.count('everyRow(') >= 4, 'results (light and plays), orders and positions each go through everyRow()'
+# each sport's row is the record, shadow plays in it: the live line alone left a sport's shadow plays off its row
+assert 'const t = table[k].record;' in PAGE and 'table[k].live' not in PAGE, "the all-time table's rows are the record, not the live plays alone"
 
 
 def columns(table):
@@ -121,7 +127,11 @@ DB = [
          q3=('88-91', 172.5, 231.0, dict(singles=[S('under', 216.5, 17, 734)]))),                                                                           # a misread at the end of the third, lost
     game(6, 'nba', 'DEN @ OKC', '2026-10-26', '48-44', 221.5, -6.5, 219.5, 220.5, 214, rest=pair(217.5, 50, 223.5, 52, 60),
          q3=('84-80', 211.5, 210.5, dict(singles=[S('over', 210.5, 48, 100)], rest=pair(208.5, 55, 215.5, 51, 50)))),                                       # a clean end-of-third play, won
-    game(7, 'cbb', 'UNI @ DRKE', '2026-11-05', '30-41', 138.5, -4.5, 139.5, 141.0, 133, singles=[S('under', 141.5, 21, 324)], shadow=True),                  # the shadow week
+    # the shadow week: a single and a middle off true reads (in the record), and a single off a wrong half score
+    # (LEM @ CREI as it was pushed on Nov 5: the half read 8-47 and was 17-54, so the fair line sat 16.5 from Kalshi's)
+    game(7, 'cbb', 'UNI @ DRKE', '2026-11-05', '30-41', 138.5, -4.5, 139.5, 141.0, 133, singles=[S('under', 141.5, 21, 324)], shadow=True),
+    game(21, 'cbb', 'LEM @ CREI', '2026-11-05', '8-47', 155.5, -29.0, 135.5, 152.0, 138, singles=[S('under', 141.5, 21, 87)], shadow=True),                  # a shadow misread, won
+    game(22, 'cbb', 'ARMY @ NHVN', '2026-11-10', '19-24', 134.5, 1.5, 112.5, 112.0, 118, mid=pair(98.5, 79, 123.5, 69, 29), lead='mid', shadow=True),        # a shadow middle-led play, hit
     # live, from Nov 12 (the go-live slate itself counts as since)
     game(20, 'cbb', 'WOF @ TENN', '2026-11-12', '30-41', 150.5, -17.5, 152.5, 151.5, 144, singles=[S('under', 150.5, 55, 20)]),
     game(8, 'cbb', 'CMU @ NKU', '2026-11-14', '33-30', 142.5, -5.5, 138.5, 139.5, 134, singles=[S('under', 140.5, 64, 16)]),
@@ -139,7 +149,7 @@ DB = [
 ]
 rows = ro.dedupe(DB, [])
 wins = ro.windows(rows)
-assert len(rows) == 20 and len(wins) == 22, (len(rows), len(wins))
+assert len(rows) == 22 and len(wins) == 24, (len(rows), len(wins))
 sport_of = lambda w: w['sport'].split()[0]
 
 
@@ -147,28 +157,36 @@ def tal(ws):
     return dict(n=len(ws), w=sum(1 for w in ws if w['pnl'] > 0), cost=round(sum(w['cost'] for w in ws), 2), pnl=round(sum(w['pnl'] for w in ws), 2))
 
 
-def scorecard(sport):
-    """What scripts/readout.py counts for a sport ('all': every sport), by its own rules."""
+def expected(sport):
+    """The app's record for a sport ('all': every sport), from the scorecard's own windows and its own misread rule
+    (scripts/readout.py): every play off a true read, live or shadow, with the misreads beside it."""
     mine = [w for w in wins if w['cost'] and (sport == 'all' or sport_of(w) == sport)]
-    live = [w for w in mine if not w['shadow']]
-    rec = [w for w in live if not ro.misread(w)]
-    assert all(ro.tier_of(w) for w in rec) and not any(ro.tier_of(w) for w in mine if w not in rec), 'the record is the plays that sit in a tier'
-    return dict(plays=tal(rec), withMisreads=tal(live), misreads=tal([w for w in live if ro.misread(w)]), shadow=tal([w for w in mine if w['shadow']]),
-                since=tal([w for w in rec if w['date'] >= ro.GO_LIVE]), before=tal([w for w in rec if w['date'] < ro.GO_LIVE]),
-                onPrice=tal([w for w in rec if w['date'] >= ro.GO_LIVE and ro.tier_of(w) == 'price']), lane=tal([w for w in rec if ro.tier_of(w) != 'price']),
+    rec = [w for w in mine if not ro.misread(w)]
+    live = [w for w in rec if not w['shadow']]
+    assert all(ro.tier_of(w) for w in live) and not any(ro.tier_of(w) for w in mine if w not in live), 'the live record is the plays that sit in a tier'
+    return dict(record=tal(rec), live=tal(live), shadow=tal([w for w in rec if w['shadow']]), misreads=tal([w for w in mine if ro.misread(w)]), pushed=tal(mine),
+                since=tal([w for w in live if w['date'] >= ro.GO_LIVE]), before=tal([w for w in live if w['date'] < ro.GO_LIVE]),
+                onPrice=tal([w for w in live if w['date'] >= ro.GO_LIVE and ro.tier_of(w) == 'price']), lane=tal([w for w in live if ro.tier_of(w) != 'price']),
                 q3=tal([w for w in rec if w['stage'] == 'q3']))
 
 
 SCOPES = ['nfl', 'cfb', 'nba', 'cbb', 'all']
-want = {k: scorecard(k) for k in SCOPES}
+want = {k: expected(k) for k in SCOPES}
 # the rows mean what the comments say, by the scorecard's own table
 tbl = ro.play_table(wins)
 a = want['all']
-assert (a['withMisreads']['n'], a['withMisreads']['w'], a['misreads']['n'], a['shadow']['n'], a['lane']['n'], a['q3']['n']) == (16, 11, 2, 1, 2, 1), a
-assert f"| all | all | 16 | 11 | ${a['withMisreads']['cost']:,.0f} | ${a['withMisreads']['pnl']:+,.0f} |" in tbl, tbl
-assert f"| all, without the misreads | all | 14 | 10 | ${a['plays']['cost']:,.0f} | ${a['plays']['pnl']:+,.0f} |" in tbl, tbl
-assert any(ln.startswith('Misreads: 2 plays') and 'CFB WMU @ CMU Oct 17' in ln and 'NBA MIA @ CHA Oct 24 (end of 3rd)' in ln for ln in tbl), tbl
-assert a['onPrice']['n'] == 8 and a['since']['n'] == 10 and a['before']['n'] == 4 and want['nba']['plays'] == tal([w for w in wins if w['game'] == 'DEN @ OKC' and w['stage'] == 'q3']), a
+card = tal([w for w in wins if w['cost'] and not w['shadow']])   # the scorecard's "all" line: the live plays, misreads in
+assert (card['n'], card['w']) == (16, 11) and f"| all | all | 16 | 11 | ${card['cost']:,.0f} | ${card['pnl']:+,.0f} |" in tbl, tbl
+assert f"| all, without the misreads | all | 14 | 10 | ${a['live']['cost']:,.0f} | ${a['live']['pnl']:+,.0f} |" in tbl, tbl   # the app's live line is the scorecard's bottom line
+assert any(ln.startswith('Misreads: 2 plays') and 'CFB WMU @ CMU Oct 17' in ln and 'NBA MIA @ CHA Oct 24 (end of 3rd)' in ln and 'LEM @ CREI' not in ln for ln in tbl), tbl
+# the scorecard's shadow lines hold all three shadow plays, the one off a wrong score among them; the app's record
+# takes the two true reads and counts the third with the misreads
+shadow_lines = [ln.split('|') for ln in tbl if '| CBB SHADOW |' in ln]
+assert sum(int(c[3]) for c in shadow_lines) == 3 and (a['shadow']['n'], a['shadow']['w']) == (2, 2), (shadow_lines, a['shadow'])
+assert (a['record']['n'], a['record']['w'], a['misreads']['n'], a['misreads']['w'], a['pushed']['n'], a['lane']['n'], a['q3']['n']) == (16, 12, 3, 2, 19, 2, 1), a
+c_ = want['cbb']   # college basketball, the sport with a shadow week: three live plays, two shadow plays, one misread
+assert (c_['record']['n'], c_['record']['w'], c_['live']['n'], c_['live']['w'], c_['shadow']['n'], c_['misreads']['n'], c_['pushed']['n']) == (5, 4, 3, 2, 2, 1, 6), c_
+assert a['onPrice']['n'] == 8 and a['since']['n'] == 10 and a['before']['n'] == 4 and want['nba']['record'] == tal([w for w in wins if w['game'] == 'DEN @ OKC' and w['stage'] == 'q3']), a
 
 
 # the splits only the screen shows, from the sheets: the lead single's side and price, the middles, the price each play needs
@@ -182,8 +200,8 @@ def lead_plays(sport):
             if not sh or (stage == 'q3' and not r.get('q3_score')):
                 continue
             gr = watch.grade_sheet(sh, r['final_total'])
-            if not gr['cost'] or gr['shadow'] or (r.get(mk) is not None and abs(r[fk] - r[mk]) >= ro.MISREAD_GAP):
-                continue
+            if not gr['cost'] or (r.get(mk) is not None and abs(r[fk] - r[mk]) >= ro.MISREAD_GAP):
+                continue   # no play, or a misread: a shadow play off a true read stays
             first = gr['options'][0] if gr['lead'] == 'single' else None
             n = sh['mid']['pairs'] if gr['lead'] == 'mid' else sh['rev']['pairs'] if gr['lead'] == 'rev' else 0
             up = (first['contracts'] - gr['cost']) if first else (2 * n - gr['cost']) if gr['lead'] == 'mid' else n - gr['cost']
@@ -200,19 +218,19 @@ def split(ps):
 FLOOR = watch.load_json(watch.CONFIG_PATH, {})['single_min_price_c']
 for k in SCOPES:
     ps = lead_plays(k)
-    assert split(ps) == want[k]['plays'], (k, split(ps), want[k]['plays'])
+    assert split(ps) == want[k]['record'], (k, split(ps), want[k]['record'])
     singles = [p for p in ps if p['side']]
     run, curve = 0.0, []
     for p in ps:
         run = round(run + p['pnl'], 2)
         curve.append(run)
-    mids = [(r, watch.grade_sheet(r['sheet'], r['final_total'])) for r in DB if (k == 'all' or r['sport'] == k) and r['sheet'].get('mid') and not r['sheet'].get('shadow')
+    mids = [(r, watch.grade_sheet(r['sheet'], r['final_total'])) for r in DB if (k == 'all' or r['sport'] == k) and r['sheet'].get('mid')
             and not (r['mkt'] is not None and abs(r['fair'] - r['mkt']) >= ro.MISREAD_GAP)]
     want[k].update(cheap=split([p for p in singles if p['price'] < FLOOR]), priced=split([p for p in singles if p['price'] >= FLOOR]),
                    overs=split([p for p in singles if p['side'] == 'over']), unders=split([p for p in singles if p['side'] == 'under']), last10=split(ps[-10:]),
                    mids=dict(n=len(mids), hits=sum(1 for _, g in mids if g['mid_hit']), pnl=round(sum(g['mid_pnl'] for _, g in mids), 2)),
                    curve=curve, needs=(sum(p['needs'] for p in ps) / len(ps)) if ps else None, first=ps[0]['date'] if ps else None)
-assert want['all']['mids'] == dict(n=4, hits=1, pnl=want['all']['mids']['pnl']) and want['all']['cheap']['n'] == 2 and want['all']['priced']['n'] == 8, want['all']
+assert want['all']['mids'] == dict(n=5, hits=2, pnl=want['all']['mids']['pnl']) and want['all']['cheap']['n'] == 3 and want['all']['priced']['n'] == 8, want['all']   # the shadow middle and the shadow 21c single are in
 
 
 # 4. every graded half, by the scorecard's own tables
@@ -236,7 +254,7 @@ for k in SCOPES[:-1]:
 rest = ro.rest_lines(wins)
 assert any(ln.startswith('| NBA | half | 3 | 1 | ') for ln in rest) and any(ln.startswith('| NBA | end of 3rd | 1 | 1 | ') for ln in rest), rest
 assert want_h['nba']['rest']['n'] == 4 and want_h['nba']['rest']['hits'] == 2, want_h['nba']['rest']
-assert want_h['all']['vs']['n'] == 19 and want_h['all']['vs']['ties'] == 1 and want_h['all']['q3'] == 2, want_h['all']
+assert want_h['all']['vs']['n'] == 21 and want_h['all']['vs']['ties'] == 1 and want_h['all']['q3'] == 2, want_h['all']
 
 
 def pick(row, select):
@@ -268,8 +286,8 @@ const slim = (t) => ({ n: t.n, w: t.w, cost: t.cost, pnl: t.pnl });
 const out = { consts: { MISREAD_GAP, GO_LIVE, REVIEW_N, FLOOR_C, sports: SPORTS.map((s) => s[0]) }, windows: wins.length, record: {}, halves: {}, slates: slateCounts(light, 'all'), cbbSlates: slateCounts(light, 'cbb') };
 for (const k of [...SPORTS.map((s) => s[0]), 'all']) {
   const r = recordOf(wins, k);
-  out.record[k] = { needs: r.plays.needs, pct: r.plays.pct, roi: r.plays.roi, mids: r.mids, curve: r.curve, first: r.first };
-  for (const key of ['plays', 'withMisreads', 'misreads', 'shadow', 'since', 'before', 'onPrice', 'lane', 'q3', 'cheap', 'priced', 'overs', 'unders', 'last10']) out.record[k][key] = slim(r[key]);
+  out.record[k] = { needs: r.record.needs, pct: r.record.pct, roi: r.record.roi, mids: r.mids, curve: r.curve, first: r.first };
+  for (const key of ['record', 'live', 'shadow', 'misreads', 'pushed', 'since', 'before', 'onPrice', 'lane', 'q3', 'cheap', 'priced', 'overs', 'unders', 'last10']) out.record[k][key] = slim(r[key]);
   out.halves[k] = halvesOf(light, k);
 }
 out.labels = wins.filter((w) => w.play).map((w) => [w.game, w.stage, w.play.kind, w.play.label, w.play.win, w.shadow, w.misread, w.play.lane]);
@@ -323,19 +341,25 @@ assert c['sports'] == SCOPES[:-1] and got['windows'] == len(wins)
 close = lambda x, y: (x is None and y is None) or (x is not None and y is not None and abs(x - y) < 1e-9)
 for k in SCOPES:
     g, w = got['record'][k], want[k]
-    for key in ('plays', 'withMisreads', 'misreads', 'shadow', 'since', 'before', 'onPrice', 'lane', 'q3', 'cheap', 'priced', 'overs', 'unders', 'last10'):
+    for key in ('record', 'live', 'shadow', 'misreads', 'pushed', 'since', 'before', 'onPrice', 'lane', 'q3', 'cheap', 'priced', 'overs', 'unders', 'last10'):
         assert g[key] == w[key], (k, key, g[key], w[key])
     assert g['mids'] == w['mids'] and g['curve'] == w['curve'] and g['first'] == w['first'] and close(g['needs'], w['needs']), (k, g, w)
-    p = w['plays']
+    p = w['record']
     assert close(g['pct'], p['w'] / p['n'] if p['n'] else None) and close(g['roi'], p['pnl'] / p['cost'] if p['cost'] else None), (k, g['pct'], g['roi'])
+    # the kinds add up, so no play is in two rows of the screen and none is in no row
+    for f in ('n', 'w'):
+        assert g['since'][f] + g['before'][f] + g['shadow'][f] == g['record'][f] and g['record'][f] + g['misreads'][f] == g['pushed'][f], (k, f, g)
+    for f in ('cost', 'pnl'):
+        assert abs(g['since'][f] + g['before'][f] + g['shadow'][f] - g['record'][f]) < 0.021 and abs(g['record'][f] + g['misreads'][f] - g['pushed'][f]) < 0.021, (k, f, g)
 labels = {(game_, stage): rest_ for game_, stage, *rest_ in got['labels']}
 assert labels[('FRES @ SDSU', 'half')] == ['mid', 'HIT', True, False, False, None] and labels[('UTAH @ COLO', 'half')] == ['mid', 'MISS', False, False, False, None], labels
 assert labels[('ND @ SYR', 'half')] == ['rev', 'WIN', True, False, False, None] and labels[('BUF @ LAR', 'half')] == ['single', 'WIN', True, False, False, LANE], labels
 assert labels[('UNI @ DRKE', 'half')][3:5] == [True, False] and labels[('WMU @ CMU', 'half')][3:5] == [False, True] and labels[('MIA @ CHA', 'q3')][3:5] == [False, True], labels
 assert labels[('SAC @ HAW', 'half')] == ['mid', 'MISS', True, False, False, None], labels   # the window missed, the pair still paid: a win in the record, as on the scorecard
-assert ('GT @ UGA', 'half') not in labels and ('MIA @ CHA', 'half') not in labels and len(labels) == 17, sorted(labels)   # the scratched push and the reads named no play
-print(f"record: the app's record equals the scorecard's on every sport ({a['plays']['w']}-{a['plays']['n'] - a['plays']['w']} here, "
-      f"{a['misreads']['n']} misreads and {a['shadow']['n']} shadow play set aside), tiers and splits included")
+assert labels[('ARMY @ NHVN', 'half')] == ['mid', 'HIT', True, True, False, None] and labels[('LEM @ CREI', 'half')] == ['single', 'WIN', True, True, True, None], labels   # shadow and in; shadow and a misread
+assert ('GT @ UGA', 'half') not in labels and ('MIA @ CHA', 'half') not in labels and len(labels) == 19, sorted(labels)   # the scratched push and the reads named no play
+print(f"record: the app's record holds on every sport ({a['record']['w']}-{a['record']['n'] - a['record']['w']} here: the scorecard's live line and "
+      f"{a['shadow']['n']} shadow plays, {a['misreads']['n']} misreads apart), the kinds add up, tiers and splits included")
 
 # 4. every half
 for k in SCOPES:

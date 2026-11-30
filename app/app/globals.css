@@ -379,6 +379,10 @@ button.strow .neg { color: var(--loss-text); }
 button.strow.on { background: var(--field-2); }
 button.strow.on .sp { color: var(--chalk); }
 button.strow.total { border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+/* Under the total: the misreads, in the same columns and dim. They are graded, and they are in no row above. */
+.strow.apart { min-height: 32px; font: 600 16px var(--cond); color: var(--dim); }
+.strow.apart .sp { text-align: left; white-space: nowrap; min-width: 0; }   /* the long label spills into the gap; it never widens its column, so the numbers stay under the rows above */
+.strow.apart b { font: 700 18px/1 var(--cond); }
 .alltime .sub { margin: 8px 6px 2px; font-size: 13px; }
 h2.scope { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; margin: 18px 0 0; font: 700 22px/1.2 var(--cond); color: var(--chalk); }
 h2.scope small { font: 500 13px var(--body); color: var(--dim); white-space: nowrap; }
@@ -415,8 +419,8 @@ h2.scope small { font: 500 13px var(--body); color: var(--dim); white-space: now
 .call.loss b { background: var(--loss); color: var(--chalk); }
 .call em { font-style: normal; font-weight: 700; margin-left: auto; }
 .call.none { color: var(--dim); font-weight: 500; }
-/* A play that was graded and set aside (a shadow play, a misread): the same verdict outlined instead of filled, its
-   money in the dim color, so the filled chips and the colored dollars on this screen add up to the record. */
+/* A misread, graded and counted apart: the same verdict outlined instead of filled, its money in the dim color, so
+   the filled chips and the colored dollars on this screen add up to the record. A shadow play counts, so it is filled. */
 .call.aside b { background: transparent; border: 1px solid var(--line); color: var(--dim); padding: 1px 5px; }
 .call.aside.win b { background: transparent; border-color: var(--win); color: var(--win); }
 .call.aside.loss b { background: transparent; border-color: var(--loss); color: var(--loss-text); }

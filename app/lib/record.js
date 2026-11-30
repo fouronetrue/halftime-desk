@@ -1,11 +1,15 @@
-// The Record screen's arithmetic, kept apart from the screen so the tests can run it under node. It follows the
-// nightly scorecard (scripts/readout.py) rule for rule, on the same results rows, and tests/record.py holds the two
-// to each other:
+// The Record screen's arithmetic, kept apart from the screen so the tests can run it under node. It grades the same
+// results rows as the nightly scorecard (scripts/readout.py), and tests/record.py holds the two to each other:
 //   a window is one graded break: the half on every row, and the end of the third on a row that has one (NBA);
 //   a play is what the window's push led with, at the size the push suggested, and it won if it made money;
-//   a shadow play (a sport in its shadow week) was graded and never bought, so it is counted apart;
-//   a misread is a play from a window whose fair line sat 10 or more points from Kalshi's (a quarter's score priced
-//   as a break, fixed Oct 25), also counted apart. The record is every other play.
+//   a misread is a play from a window whose fair line sat 10 or more points from Kalshi's, the mark of a wrong
+//   break score (a quarter's score priced as a break, fixed Oct 25; LEM @ CREI on Nov 5, a half read at 8-47 that
+//   was 17-54, the kind of read the Nov 7 score guards now hold). It is graded and counted apart;
+//   a shadow play (a sport in its shadow week) was pushed silently and never bought.
+// The record is every play off a true read, the shadow plays among them. The screen answers "what has the desk
+// called", and a shadow call is one: Nick counts them (Nov 29), and a record without them read as plays gone
+// missing. The scorecard asks a narrower question, what the live plays made, so it keeps the shadow plays out of
+// its totals and never sorts them for misreads. `live` below is its bottom line ("all, without the misreads").
 import { gradeSheet } from './desk.js';
 
 export const MISREAD_GAP = 10;          // scripts/readout.py MISREAD_GAP
@@ -58,25 +62,28 @@ export function tally(ws) {
            needs: priced.length ? priced.reduce((s, x) => s + x.play.needs, 0) / priced.length : null };
 }
 
-// The record of one sport ('all' for every sport) from graded windows: the record itself, what was set aside, and
-// the splits the screen shows.
+// The record of one sport ('all' for every sport) from graded windows: the record itself, the kinds of play that
+// make it up, the misreads beside it, and the splits the screen shows.
 export function recordOf(windows, sport = 'all') {
   const plays = windows.filter((x) => x.play).filter(mine(sport));
-  const live = plays.filter((x) => !x.shadow);
-  const rec = live.filter((x) => !x.misread).sort(oldestFirst);
+  const rec = plays.filter((x) => !x.misread).sort(oldestFirst);   // every play off a true read
+  const live = rec.filter((x) => !x.shadow);
   const singles = rec.filter((x) => x.play.kind === 'single');
-  const since = rec.filter((x) => x.date >= GO_LIVE);
-  const mids = windows.filter(mine(sport)).filter((x) => x.g && x.g.mid && !x.shadow && !x.misread);
+  const since = live.filter((x) => x.date >= GO_LIVE);
+  const mids = windows.filter(mine(sport)).filter((x) => x.g && x.g.mid && !x.misread);
   let run = 0;
   return {
-    plays: tally(rec),
-    withMisreads: tally(live),                                   // the scorecard's "all" line
-    misreads: tally(live.filter((x) => x.misread)),
-    shadow: tally(plays.filter((x) => x.shadow)),
-    since: tally(since),
-    before: tally(rec.filter((x) => x.date < GO_LIVE)),
+    record: tally(rec),
+    // the record by kind of play: since, before and shadow add up to it
+    since: tally(since),                                         // live, from go-live on
+    before: tally(live.filter((x) => x.date < GO_LIVE)),         // live, the test weeks
+    shadow: tally(rec.filter((x) => x.shadow)),                  // pushed silently, never bought
+    live: tally(live),                                           // since and before: the scorecard's "all, without the misreads"
+    // beside the record: the plays off a wrong score, live or shadow, and the two together (every play pushed)
+    misreads: tally(plays.filter((x) => x.misread)),
+    pushed: tally(plays),
     onPrice: tally(since.filter((x) => !x.play.lane)),           // the tier the stake review counts
-    lane: tally(rec.filter((x) => x.play.lane)),
+    lane: tally(live.filter((x) => x.play.lane)),
     cheap: tally(singles.filter((x) => x.play.price_c < FLOOR_C)),
     priced: tally(singles.filter((x) => x.play.price_c >= FLOOR_C)),
     overs: tally(singles.filter((x) => x.play.side === 'over')),

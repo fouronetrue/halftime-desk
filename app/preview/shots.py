@@ -173,8 +173,9 @@ T['results'] = [
     result('g9', 'cfb', 'FRES @ SDSU', sat, '10-14', 51.5, 2.5, 48.5, 49.5, 'FRES 24, SDSU 24', 48,
            [], m=dict(a_line=45.5, a_price=55, b_line=50.5, b_price=52, pairs=120, cost=129.9), settled_min=1950),
     result('g7', 'cfb', 'TULN @ RICE', sat, '21-17', 63.5, 6.5, 66.5, 60.5, 'TULN 28, RICE 24', 52, [S('over', 62.5, 48, 187)], settled_min=2100),
-    # what the record sets aside or splits out: a spot-lane play, a shadow play (college basketball's shadow week), an
-    # end-of-third misread (the fair line 50 points off Kalshi's), and two plays from the test weeks before go-live
+    # what the record splits out or counts apart: a spot-lane play, a shadow play (college basketball's shadow week, in
+    # the record), an end-of-third misread (the fair line 50 points off Kalshi's), a shadow play off a wrong half score
+    # (a misread too), and two plays from the test weeks before go-live
     result('g11', 'nfl', 'PIT @ CLE', yday, '10-14', 41.5, -3.0, 45.5, 44.5, 'PIT 20, CLE 27', 47, [S('over', 44.5, 46, 24, lane='home_fav_trailing')], settled_min=700),
     result('g12', 'cbb', 'DUQ @ DAY', yday, '31-38', 139.5, -8.5, 141.5, 143.0, 'DUQ 64, DAY 71', 135, [S('under', 141.5, 57, 40)], settled_min=800, shadow=True),
     result('g13', 'nba', 'DEN @ OKC', sat, '58-61', 229.5, -4.5, 232.5, 232.0, 'DEN 110, OKC 118', 228, [],
@@ -182,6 +183,7 @@ T['results'] = [
            q3=('64-70', 182.5, 232.5, [S('under', 215.5, 17, 529)])),
     result('g14', 'cfb', 'WSU @ ORST', '2026-10-17', '10-27', 52.5, -18.5, 61.5, 63.5, 'WSU 30, ORST 48', 78, [S('under', 61.5, 36, 220)], settled_min=62000),
     result('g15', 'nfl', 'NYG @ PHI', '2026-10-18', '6-13', 44.5, -6.5, 40.5, 41.5, 'NYG 13, PHI 23', 36, [S('under', 40.5, 52, 95)], settled_min=60500),
+    result('g16', 'cbb', 'LEM @ CREI', '2026-11-05', '8-47', 155.5, -29.0, 135.5, 152.0, 'LEM 55, CREI 83', 138, [S('under', 141.5, 21, 87)], settled_min=34500, shadow=True),
 ]
 # the auto orders box and its kill switch
 def order(i, gid, sport, side, strike, price, n, pair, status, phase=None, secs=None, pnl=None, final=None, mode='shadow', kind='rest'):
@@ -370,7 +372,7 @@ def main(only=None):
                 page.wait_for_timeout(300)
                 page.set_viewport_size({'width': 390, 'height': 2400}); page.wait_for_timeout(300)
                 page.screenshot(path=os.path.join(OUT, 'record-open.png'))
-                # a row of the all-time table picks the sport: the NBA's record, with its misread set aside
+                # a row of the all-time table picks the sport: the NBA's record, its misread counted apart
                 page.locator('button.strow', has_text='NBA').click()
                 page.wait_for_timeout(300)
                 page.screenshot(path=os.path.join(OUT, 'record-nba.png'))

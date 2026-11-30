@@ -8,10 +8,10 @@ import { GO_LIVE, REVIEW_N, FLOOR_C, SPORTS as LEAGUES, windowsOf, recordOf, hal
 // Record: the desk's record since the first graded half. One row a sport and the total, then the numbers behind the
 // sport you pick, then every play that made them. Everything above the list is all time: every results row is read
 // (a few light columns for every half, the full row for a half with a play), not the newest few hundred.
-// The rules are the nightly scorecard's (lib/record.js): the play is what the push led with, at the size it
-// suggested (the first single; the middle when the push led with one); a shadow play and a misread are graded and
-// shown, and set aside from the record. "You" is what your Kalshi positions on a graded game's total market
-// settled for, after fees.
+// The rules are lib/record.js's: the play is what the push led with, at the size it suggested (the first single;
+// the middle when the push led with one). Every play off a true read is in the record, the shadow plays too. A
+// misread (a play priced off a wrong break score) is graded and shown, and counted on its own row, never in a
+// sport's. "You" is what your Kalshi positions on a graded game's total market settled for, after fees.
 const SPORTS = [['all', 'All'], ...LEAGUES];
 const NAMES = { all: 'All sports', nfl: 'NFL', cfb: 'College football', nba: 'NBA', cbb: 'College basketball' };
 const TAG = { nfl: 'NFL', cfb: 'CFB', nba: 'NBA', cbb: 'CBB' };
@@ -69,12 +69,13 @@ function Spark({ points }) {
 }
 
 // One window's calls on a game's card: the single the push led with, then the middle and the reverse middle when
-// the sheet had one. A filled verdict counts in the record; an outlined one (shadow, misread) was graded and set aside.
+// the sheet had one. A filled verdict counts in the record (a shadow play is tagged and counts); an outlined one is
+// a misread, graded and counted apart.
 function Calls({ w }) {
   const g = w.g;
   if (!g) return null;
   const single = g.lead === 'single' ? g.options[0] : null;
-  const aside = w.shadow || w.misread ? ' aside' : '';
+  const aside = w.misread ? ' aside' : '';
   const pre = w.shadow ? 'SHADOW ' : '';
   const at = w.stage === 'q3' ? 'End of 3rd: ' : '';
   return (
@@ -97,12 +98,12 @@ function Calls({ w }) {
           <em className={(g.rev.pnl || 0) >= 0 ? 'pos' : 'neg'}>{signed(g.rev.pnl || 0)}</em>
         </span>
       )}
-      {w.play && w.misread && <span className="call none">Misread (fair {w.fair}, Kalshi {w.mkt}). Set aside.</span>}
+      {w.play && w.misread && <span className="call none">Misread (fair {w.fair}, Kalshi {w.mkt}). Counted apart.</span>}
     </>
   );
 }
 
-// The rest of one window, inside an opened card: the backups, the resting what-if, and why a play was set aside.
+// The rest of one window, inside an opened card: the backups, the resting what-if, and what kind of play it was.
 function More({ w }) {
   const g = w.g;
   if (!g) return null;
@@ -113,8 +114,8 @@ function More({ w }) {
         <p key={i} className="alt">{g.lead === 'mid' ? 'Single' : 'Backup'} {s.kind === 'over' ? 'over' : 'under'} {Number(s.line)} at {s.price_c}c would have {s.win ? 'won' : 'lost'} {signed(s.pnl)}.</p>
       ))}
       {g.rest && <p className="alt">Resting middle O{Number(g.rest.a_line)} at {g.rest.a_price}c + U{Number(g.rest.b_line)} at {g.rest.b_price}c, {g.rest.pairs} pairs: {g.rest.hit ? 'final inside the window' : 'missed'}, {signed(g.rest.pnl || 0)} if both sides had filled.</p>}
-      {w.play && w.shadow && <p className="alt">Shadow play: graded at the size the push gave it, never bought, kept out of the record.</p>}
-      {w.play && w.misread && <p className="alt">Misread: the fair line sat {Math.abs(w.fair - w.mkt)} points from Kalshi's. A true read never does; 10 or more is the mark of a wrong break score. Graded here, kept out of the record.</p>}
+      {w.play && w.shadow && <p className="alt">Shadow play: a silent push from the sport's shadow week, graded at the size it gave. No money was on it.{w.misread ? '' : ' It counts in the record.'}</p>}
+      {w.play && w.misread && <p className="alt">Misread: the fair line sat {Math.abs(w.fair - w.mkt)} points from Kalshi's. A true read never does; 10 or more is the mark of a wrong break score. Graded here and counted with the misreads, not in the sport's record.</p>}
     </>
   );
 }
@@ -189,13 +190,14 @@ export default function Record() {
   const H = useMemo(() => halvesOf(light || [], sport), [light, sport]);
   const All = useMemo(() => halvesOf(light || [], 'all'), [light]);
   const graded = useMemo(() => slateCounts(light || [], sport), [light, sport]);
-  // the record's plays by slate, for the day lines
+  // the record's plays by slate, and the misreads beside them, for the day lines
   const dayPlays = useMemo(() => {
     const out = {};
     for (const w of windows) {
-      if (!w.play || w.shadow || w.misread || (sport !== 'all' && w.sport !== sport)) continue;
-      const t = (out[w.date] ||= { n: 0, pnl: 0 });
-      t.n += 1; t.pnl += w.play.pnl;
+      if (!w.play || (sport !== 'all' && w.sport !== sport)) continue;
+      const t = (out[w.date] ||= { n: 0, pnl: 0, mis: 0 });
+      if (w.misread) t.mis += 1;
+      else { t.n += 1; t.pnl += w.play.pnl; }
     }
     return out;
   }, [windows, sport]);
@@ -276,14 +278,15 @@ export default function Record() {
   const everyRows = every.key === sport ? every.rows : [];
   const shown = only === 'plays' ? playRows : everyRows;
   const left = Math.max(0, H.n - everyRows.length);
+  // the record by kind of play first (with the tile's "since", these add up to the record), then by price and side
   const splits = [
-    ['Before ' + md(GO_LIVE), R.before], [`Under ${FLOOR_C}c`, R.cheap], [`${FLOOR_C}c and up`, R.priced], ['Overs', R.overs], ['Unders', R.unders],
-    ['Spot lane', R.lane], ['End of 3rd', R.q3], ...(R.plays.n > 10 ? [['Last 10', R.last10]] : []),
+    [`${R.shadow.n ? 'Live before' : 'Before'} ${md(GO_LIVE)}`, R.before], ['Shadow plays', R.shadow],
+    [`Under ${FLOOR_C}c`, R.cheap], [`${FLOOR_C}c and up`, R.priced], ['Overs', R.overs], ['Unders', R.unders],
+    ['Spot lane', R.lane], ['End of 3rd', R.q3], ...(R.record.n > 10 ? [['Last 10', R.last10]] : []),
   ].filter(([, t]) => t.n > 0);
-  const aside = [
-    table.all.misreads.n ? `${table.all.misreads.n} misread${table.all.misreads.n === 1 ? '' : 's'}` : null,
-    table.all.shadow.n ? `${table.all.shadow.n} shadow play${table.all.shadow.n === 1 ? '' : 's'}` : null,
-  ].filter(Boolean);
+  // the misreads: in no sport's row, so the table names them on a row of their own and says where they came from
+  const M = table.all.misreads, P = table.all.pushed;
+  const misreadsBy = LEAGUES.filter(([k]) => table[k].misreads.n > 0).map(([k, l]) => `${l} ${table[k].misreads.n}`).join(', ');
   const decided = H.vs.model + H.vs.market;
   let lastDate = null;
   return (
@@ -302,7 +305,7 @@ export default function Record() {
             <div className="athead"><h2>All time</h2><span>{md(All.first)} to {md(All.last)}</span></div>
             <div className="strow sthead" aria-hidden="true"><span /><span>Record</span><span>Win</span><span>P&amp;L</span><span>ROI</span></div>
             {[...LEAGUES, ['all', 'All']].map(([k, l]) => {
-              const t = table[k].plays;
+              const t = table[k].record;
               return (
                 <button key={k} className={`strow${sport === k ? ' on' : ''}${k === 'all' ? ' total' : ''}`} onClick={() => setSport(k)} aria-pressed={sport === k}
                   aria-label={`${NAMES[k]}: ${t.w} won, ${t.l} lost, ${bucks(t.pnl)}${t.n ? `, ${roi(t.roi)} on the money risked` : ''}. Show ${NAMES[k]}.`}>
@@ -314,12 +317,20 @@ export default function Record() {
                 </button>
               );
             })}
-            <p className="sub">The play each push led with, at the size it suggested.{aside.length ? ` Graded and set aside: ${aside.join(' and ')}.` : ''}</p>
+            {M.n > 0 && (
+              <div className="strow apart">
+                <span className="sp">Misreads</span><b>{M.w}-{M.l}</b><span /><span>{bucks(M.pnl)}</span><span />
+              </div>
+            )}
+            <p className="sub">
+              Every play the desk called{table.all.shadow.n > 0 ? ', shadow plays too' : ''}, at the size the push suggested.
+              {M.n > 0 ? ` Misreads are plays priced off a wrong score (${misreadsBy}): they sit on their own row, not in a sport's. With them: ${P.w}-${P.l}, ${bucks(P.pnl)}.` : ''}
+            </p>
           </section>
 
           <h2 className="scope">{NAMES[sport]}<small>{H.n ? `${count(H.n)} hal${H.n === 1 ? 'f' : 'ves'} graded since ${md(H.first)}` : 'nothing graded yet'}</small></h2>
           <div className="board rec">
-            <div><span>Win rate</span><b>{R.plays.n ? pct(R.plays.pct) : 'n/a'}</b><small>{R.plays.n ? (R.plays.needs !== null ? `needs ${pct(R.plays.needs)} at the prices paid` : `${R.plays.w} of ${R.plays.n}`) : 'no play in the record yet'}</small></div>
+            <div><span>Win rate</span><b>{R.record.n ? pct(R.record.pct) : 'n/a'}</b><small>{R.record.n ? (R.record.needs !== null ? `needs ${pct(R.record.needs)} at the prices paid` : `${R.record.w} of ${R.record.n}`) : 'no play in the record yet'}</small></div>
             <div><span>Since {md(GO_LIVE)}</span><b>{R.since.w}-{R.since.l}</b><small className={tone(R.since.pnl)}>{R.since.n ? `${bucks(R.since.pnl)} on $${count(Math.round(R.since.cost))}` : 'no plays yet'}</small></div>
             <div><span>Model closer</span><b>{decided ? pct(H.vs.model / decided) : 'n/a'}</b><small>{decided ? `${count(H.vs.model)} to Kalshi's ${count(H.vs.market)}, ${count(H.vs.ties)} tie${H.vs.ties === 1 ? '' : 's'}` : 'no market line yet'}</small></div>
           </div>
@@ -331,12 +342,11 @@ export default function Record() {
               <p className="gaugetext"><b>{R.onPrice.n}</b> of {REVIEW_N} plays on price graded since {md(GO_LIVE)}, the mark for the stake review{R.onPrice.n >= REVIEW_N ? ': it is due' : ''}.</p>
             </>
           )}
-          {(splits.length > 0 || R.mids.n > 0 || R.shadow.n > 0 || R.misreads.n > 0) && (
+          {(splits.length > 0 || R.mids.n > 0 || R.misreads.n > 0) && (
             <dl className="mstats splits">
               {splits.map(([label, t]) => <div key={label}><dt>{label}</dt><dd className={tone(t.pnl)}>{line(t)}</dd></div>)}
               {R.mids.n > 0 && <div><dt>Middles called</dt><dd className={tone(R.mids.pnl)}>{R.mids.hits} of {R.mids.n}, {bucks(R.mids.pnl)}</dd></div>}
-              {R.shadow.n > 0 && <div className="out"><dt>Shadow plays</dt><dd>{line(R.shadow)}</dd></div>}
-              {R.misreads.n > 0 && <div className="out"><dt>Misreads</dt><dd>{line(R.misreads)}</dd></div>}
+              {R.misreads.n > 0 && <div className="out"><dt>Misreads, apart</dt><dd>{line(R.misreads)}</dd></div>}
             </dl>
           )}
           {R.curve.length > 1 && <p className="sparkcap">Plays P&amp;L, one point per play, oldest to newest</p>}
@@ -426,7 +436,7 @@ export default function Record() {
           lastDate = date;
           const day = dayPlays[date];
           const played = ws.some((w) => w.play);
-          const counted = ws.some((w) => w.play && !w.shadow && !w.misread);
+          const counted = ws.some((w) => w.play && !w.misread);
           const quiet = !ws.some((w) => w.play || (w.g && (w.g.mid || w.g.rev)));
           const yours = you[r.game_id];
           const errModel = half.T === null || half.fair === null ? null : Math.abs(half.T - half.fair), errMkt = half.T === null || half.mkt === null ? null : Math.abs(half.T - half.mkt);
@@ -437,7 +447,7 @@ export default function Record() {
               {head && (
                 <h2 className="recday">
                   <span>{new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>
-                  <span className="dayline">{count(graded[date] || 0)} graded, {day ? day.n : 0} play{day && day.n === 1 ? '' : 's'}{day ? <>, <b className={day.pnl >= 0 ? 'pos' : 'neg'}>{signed(day.pnl)}</b></> : null}</span>
+                  <span className="dayline">{count(graded[date] || 0)} graded, {day ? day.n : 0} play{day && day.n === 1 ? '' : 's'}{day && day.n ? <>, <b className={day.pnl >= 0 ? 'pos' : 'neg'}>{signed(day.pnl)}</b></> : null}{day && day.mis ? `, ${day.mis} misread${day.mis === 1 ? '' : 's'}` : ''}</span>
                 </h2>
               )}
               <div className={`rec ${played ? 'played' : 'quiet'}${played && !counted ? ' aside' : ''}`}>
