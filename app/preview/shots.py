@@ -1,7 +1,8 @@
 """Phone-width screenshots of every screen, against mock data, with no Supabase and no sign-in.
 
 Starts `next dev` on a spare port with fake Supabase settings, seeds a fake session in the browser, answers every
-PostgREST request from the mock tables below (filters, order, limit and the JSON-path aliases the screens use),
+PostgREST request from the mock tables below (filters, order, limit and offset, Supabase's 1,000-row cap, the exact
+count a client can ask for, and the JSON-path aliases the screens use),
 and saves one PNG per route to app/preview/out/. For look-and-feel sessions: run it, look at the PNGs, change
 the app, run it again. Needs Playwright with Chromium (pip install playwright; playwright install chromium).
 
@@ -122,8 +123,11 @@ T['positions'] = [
 T['portfolio_snapshots'] = [dict(taken_at=ago(1), balance=4100.57, portfolio_value=536.72)]
 
 
-def result(gid, sport, gm, date, half, total, spread, fair, mkt, final, ft, singles, m=None, rest=None, settled_min=200):
+def result(gid, sport, gm, date, half, total, spread, fair, mkt, final, ft, singles, m=None, rest=None, settled_min=200, shadow=False, q3=None):
+    """One graded game. q3 = (score, fair, mkt, singles) adds the end-of-third window (NBA) on the same row."""
     sh = dict(at=ago(settled_min + 120), total=total, spread=spread, h1a=int(half.split('-')[0]), h1h=int(half.split('-')[1]), mu=20.0, sd=10.0, fair=fair, mkt=mkt, singles=singles, mid=m, rest_mid=rest)
+    if shadow:
+        sh['shadow'] = True
     first = singles[0] if singles else None
     win = first and (ft > first['line'] if first['kind'] == 'over' else ft < first['line'])
     pnl = (first['contracts'] - first['cost'] if win else -first['cost']) if first else 0
@@ -135,12 +139,23 @@ def result(gid, sport, gm, date, half, total, spread, fair, mkt, final, ft, sing
     if rest:
         hit = rest['a_line'] < ft < rest['b_line']
         rp = round((2 * rest['pairs'] - rest['cost']) if hit else (rest['pairs'] - rest['cost']), 2)
-    return dict(settled_at=ago(settled_min), sport=sport, game=gm, date_et=date, half=half, total=total, home_spread=spread, fair=fair, mkt=mkt, final=final, final_total=ft, flickers=FL.get(gid),
-                model_err=abs(ft - fair), mkt_err=abs(ft - mkt) if mkt is not None else None, n_plays=len(singles) + (1 if m else 0),
-                plays_cost=round(first['cost'], 2) if first else 0, plays_pnl=round(pnl, 2), mid_pnl=mp, plays='', rest_mid='', rest_mid_pnl=rp, game_id=gid, sheet=sh)
+    row = dict(id=len(RID) + 1, settled_at=ago(settled_min), sport=sport, game=gm, date_et=date, half=half, total=total, home_spread=spread, fair=fair, mkt=mkt, final=final, final_total=ft, flickers=FL.get(gid),
+               model_err=abs(ft - fair), mkt_err=abs(ft - mkt) if mkt is not None else None, n_plays=len(singles) + (1 if m else 0),
+               plays_cost=round(first['cost'], 2) if first else 0, plays_pnl=round(pnl, 2), mid_pnl=mp, plays='', rest_mid='', rest_mid_pnl=rp, game_id=gid, sheet=sh,
+               q3_score=None, q3_fair=None, q3_mkt=None, q3_n_plays=None, q3_plays_cost=None, q3_plays_pnl=None, q3_rest_mid_pnl=None, sheet_q3=None, flickers_q3=None)
+    RID.append(gid)
+    if q3:
+        score, f3, m3, s3 = q3
+        lead = s3[0] if s3 else None
+        w3 = lead and (ft > lead['line'] if lead['kind'] == 'over' else ft < lead['line'])
+        row.update(q3_score=score, q3_fair=f3, q3_mkt=m3, q3_n_plays=len(s3), q3_plays_cost=round(lead['cost'], 2) if lead else 0,
+                   q3_plays_pnl=round((lead['contracts'] - lead['cost']) if w3 else -lead['cost'], 2) if lead else 0, flickers_q3=[],
+                   sheet_q3=dict(at=ago(settled_min + 40), total=total, spread=spread, h1a=int(score.split('-')[0]), h1h=int(score.split('-')[1]), fair=f3, mkt=m3, singles=s3, mid=None, rest_mid=None))
+    return row
 
 
-S = lambda kind, line, c, n: dict(kind=kind, line=line, price_c=c, contracts=n, cost=round(n * c / 100 + 0.07 * n * c / 100 * (1 - c / 100), 2))
+S = lambda kind, line, c, n, **kw: dict(kind=kind, line=line, price_c=c, contracts=n, cost=round(n * c / 100 + 0.07 * n * c / 100 * (1 - c / 100), 2), **kw)
+RID = []   # results ids in the order the rows were made
 FL = {
     'g5': [dict(kind='single', side='under', line=40.5, first=ago(190), last=ago(188), n=3, rows=40, secs=95, best_edge_c=5.2, price_c=31, contracts=118, cost=38.8, at=ago(189), pushed=False, win=True, pnl=79.2),
            dict(kind='single', side='under', line=43.5, first=ago(192), last=ago(185), n=38, rows=40, secs=420, best_edge_c=6.1, price_c=44, contracts=147, cost=68.4, at=ago(190), pushed=True, win=True, pnl=78.6),
@@ -158,7 +173,29 @@ T['results'] = [
     result('g9', 'cfb', 'FRES @ SDSU', sat, '10-14', 51.5, 2.5, 48.5, 49.5, 'FRES 24, SDSU 24', 48,
            [], m=dict(a_line=45.5, a_price=55, b_line=50.5, b_price=52, pairs=120, cost=129.9), settled_min=1950),
     result('g7', 'cfb', 'TULN @ RICE', sat, '21-17', 63.5, 6.5, 66.5, 60.5, 'TULN 28, RICE 24', 52, [S('over', 62.5, 48, 187)], settled_min=2100),
+    # what the record sets aside or splits out: a spot-lane play, a shadow play (college basketball's shadow week), an
+    # end-of-third misread (the fair line 50 points off Kalshi's), and two plays from the test weeks before go-live
+    result('g11', 'nfl', 'PIT @ CLE', yday, '10-14', 41.5, -3.0, 45.5, 44.5, 'PIT 20, CLE 27', 47, [S('over', 44.5, 46, 24, lane='home_fav_trailing')], settled_min=700),
+    result('g12', 'cbb', 'DUQ @ DAY', yday, '31-38', 139.5, -8.5, 141.5, 143.0, 'DUQ 64, DAY 71', 135, [S('under', 141.5, 57, 40)], settled_min=800, shadow=True),
+    result('g13', 'nba', 'DEN @ OKC', sat, '58-61', 229.5, -4.5, 232.5, 232.0, 'DEN 110, OKC 118', 228, [],
+           rest=dict(a_line=229.5, a_price=49, b_line=235.5, b_price=52, pairs=60, cost=61.3), settled_min=2300,
+           q3=('64-70', 182.5, 232.5, [S('under', 215.5, 17, 529)])),
+    result('g14', 'cfb', 'WSU @ ORST', '2026-10-17', '10-27', 52.5, -18.5, 61.5, 63.5, 'WSU 30, ORST 48', 78, [S('under', 61.5, 36, 220)], settled_min=62000),
+    result('g15', 'nfl', 'NYG @ PHI', '2026-10-18', '6-13', 44.5, -6.5, 40.5, 41.5, 'NYG 13, PHI 23', 36, [S('under', 40.5, 52, 95)], settled_min=60500),
 ]
+# the auto orders box and its kill switch
+def order(i, gid, sport, side, strike, price, n, pair, status, phase=None, secs=None, pnl=None, final=None, mode='shadow', kind='rest'):
+    return dict(client_order_id=f'c0ffee00-0000-4000-8000-{i:012d}', created_at=ago(2400 - i), game_id=gid, sport=sport, mode=mode, status=status, kind=kind, stage='half', side=side,
+                strike=strike, price_c=price, count=n, cost=round(n * price / 100, 2), reason='rest_mid', pair=pair, filled_count=n if status == 'filled' else None,
+                fill_price_c=price if status == 'filled' else None, touched_at=ago(2300 - i) if status in ('touched', 'filled') else None, touch_phase=phase, touch_s=secs, pnl=pnl, final_total=final)
+T['orders'] = [
+    order(1, 'g13', 'nba', 'yes', 229.5, 49, 60, '229.5/235.5', 'touched', 'half', 45, pnl=-29.4, final=228),
+    order(2, 'g13', 'nba', 'no', 235.5, 52, 60, '229.5/235.5', 'touched', 'live', 1500, pnl=28.8, final=228),
+    order(3, 'g8', 'nfl', 'yes', 40.5, 49, 125, '40.5/43.5', 'expired'),
+    order(4, 'g8', 'nfl', 'no', 43.5, 57, 125, '40.5/43.5', 'touched', 'half', 200, pnl=53.75, final=28),
+    order(5, 'g12', 'cbb', 'no', 141.5, 57, 8, None, 'filled', pnl=3.3, final=135, mode='live'),
+]
+T['control'] = [dict(id='trade', kill=False, note='auto orders: kill true stops every send', updated_at=ago(5000))]
 def psheet(lead, singles, mid=None, rest=None, **kw):
     return dict(lead=lead, singles=singles, mid=mid, rest_mid=rest, total=kw.get('total', 47.5), spread=kw.get('spread', -3.5), h1a=kw.get('h1a', 3), h1h=kw.get('h1h', 3), fair=kw.get('fair', 42.5), mkt=kw.get('mkt', 44.5))
 T['alerts'] = [
@@ -194,9 +231,14 @@ def pick(row, select):
         else:
             alias, expr = part, part
         if '->' in expr:
-            col, idx = expr.split('->', 1)
+            col, *path = expr.split('->')
             v = row.get(col)
-            out[alias] = v[int(idx)] if isinstance(v, list) and len(v) > int(idx) else None
+            for key in path:   # an index into a list or a key of an object; anything missing along the way is null
+                if isinstance(v, list):
+                    v = v[int(key)] if key.isdigit() and len(v) > int(key) else None
+                else:
+                    v = v.get(key) if isinstance(v, dict) else None
+            out[alias] = v
         else:
             out[alias] = row.get(expr)
     return out
@@ -211,6 +253,8 @@ def matches(row, col, cond):
         return str(v) != val
     if op == 'gte':
         return v is not None and str(v) >= val
+    if op == 'gt':
+        return v is not None and float(v) > float(val)
     if op == 'in':
         return str(v) in [x.strip().strip('"') for x in val.strip('()').split(',')]
     if op == 'is':
@@ -220,10 +264,14 @@ def matches(row, col, cond):
     return True
 
 
+MAX_ROWS = 1000   # Supabase's own cap on one request: a longer select comes back cut to this, which is what everyRow() pages past
+
+
 def query(table, qs):
+    """(rows, total): the page asked for and how many rows matched in all (the exact count a client can ask for)."""
     rows = list(T.get(table, []))
     params = parse_qsl(qs, keep_blank_values=True)
-    select, order, limit = '*', None, None
+    select, order, limit, offset = '*', None, None, 0
     for k, v in params:
         if k == 'select':
             select = v
@@ -232,27 +280,34 @@ def query(table, qs):
         elif k == 'limit':
             limit = int(v)
         elif k == 'offset':
-            pass
+            offset = int(v)
+        elif k == 'or':   # or=(a.gt.0,b.gt.0): any one of the conditions
+            conds = [c.split('.', 1) for c in v.strip('()').split(',')]
+            rows = [r for r in rows if any(matches(r, col, cond) for col, cond in conds)]
         else:
             rows = [r for r in rows if matches(r, k, v)]
-    if order:
-        col, _, direction = order.partition('.')
+    for part in reversed(order.split(',')) if order else []:   # the last key first, so the first key decides
+        col, _, direction = part.partition('.')
         rows.sort(key=lambda r: (r.get(col) is None, r.get(col)), reverse=direction == 'desc')
-    if limit is not None:
-        rows = rows[:limit]
-    return [pick(r, select) for r in rows]
+    total = len(rows)
+    rows = rows[offset:offset + min(limit if limit is not None else MAX_ROWS, MAX_ROWS)]
+    return [pick(r, select) for r in rows], total
 
 
 def handle(route, request):
     u = urlparse(request.url)
     if '/rest/v1/' in u.path:
         table = u.path.split('/rest/v1/')[1].strip('/')
-        rows = query(table, u.query)
+        rows, total = query(table, u.query)
         accept = request.headers.get('accept', '')
         if 'vnd.pgrst.object' in accept:
             body = json.dumps(rows[0]) if rows else json.dumps({'code': 'PGRST116', 'details': 'The result contains 0 rows', 'message': 'JSON object requested, multiple (or no) rows returned'})
             return route.fulfill(status=200 if rows else 406, content_type='application/json', body=body)
-        return route.fulfill(status=200, content_type='application/json', body=json.dumps(rows))
+        # the exact count rides on Content-Range, as PostgREST sends it when asked (Prefer: count=exact)
+        offset = next((int(v) for k, v in parse_qsl(u.query) if k == 'offset'), 0)
+        span = f'{offset}-{offset + len(rows) - 1}' if rows else '*'
+        return route.fulfill(status=200, content_type='application/json', body=json.dumps(rows),
+                             headers={'content-range': f'{span}/{total}', 'access-control-expose-headers': 'content-range'})
     if '/auth/v1/' in u.path:
         return route.fulfill(status=200, content_type='application/json', body=json.dumps(session()))
     return route.fulfill(status=404, body='')
@@ -315,10 +370,15 @@ def main(only=None):
                 page.wait_for_timeout(300)
                 page.set_viewport_size({'width': 390, 'height': 2400}); page.wait_for_timeout(300)
                 page.screenshot(path=os.path.join(OUT, 'record-open.png'))
-                page.get_by_role('tab', name='Every half').click()
+                # a row of the all-time table picks the sport: the NBA's record, with its misread set aside
+                page.locator('button.strow', has_text='NBA').click()
                 page.wait_for_timeout(300)
+                page.screenshot(path=os.path.join(OUT, 'record-nba.png'))
+                page.locator('button.strow', has_text='All').click()
+                page.get_by_role('tab', name='Every half').click()
+                page.wait_for_timeout(600)
                 page.screenshot(path=os.path.join(OUT, 'record-all.png'))
-                print('record-open, record-all')
+                print('record-open, record-nba, record-all')
             browser.close()
     finally:
         try:
