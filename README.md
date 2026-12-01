@@ -248,8 +248,11 @@ return on the money risked), then the numbers behind the sport you pick: the win
 paid needed, the plays since Nov 12, the model against Kalshi's line, the splits (before go-live, under and over the
 40c floor, overs and unders, the spot lane, the end of the third, the last ten) and every play that made them. The
 record is every play off a true read, the shadow plays in it (a shadow call is still a call the desk made; it is
-tagged, and the splits show the live plays and the shadow plays apart). A misread, live or shadow, is graded and
-shown on a row of its own, in no sport's. It reads the whole results table (until Nov 29 it read the
+tagged, the splits show the live plays and the shadow week apart, and a sport's row with shadow plays in it says how
+many of its plays are live and how many are shadow, because the auto orders box lower on the screen is also called
+shadow and holds orders, not plays). A misread, live or shadow, is graded and shown on a row of its own, in no
+sport's. A PLAY the desk scratched at the break (ESPN corrected the score seconds after the push) was graded on
+nothing: it is listed with what it would have done and counted on a line of its own. It reads the whole results table (until Nov 29 it read the
 newest 400 rows and called that the record, when 1,899 games had been graded). Supabase returns at most 1,000 rows
 a request and cuts a longer select to that without a word, so `everyRow()` in `app/lib/record.js` asks for the
 exact count and pages past the cap: a few light columns for every graded half, the whole row only for a half that
@@ -261,6 +264,16 @@ and the shadow plays sit on top. One difference is on purpose: the scorecard kee
 it never sorts them for misreads; the screen counts them, so there a shadow play off a wrong score (LEM @ CREI,
 Nov 5, a half read at 8-47 that was 17-54) is a misread like any other. The screen is current to the last graded
 game; `scorecard.md` to the last export.
+
+The Alerts screen has two lists. All is the newest 120 pushes of any kind. Plays only is every PLAY the watcher has
+ever pushed (until Nov 30 it was the PLAYs among the newest 120 pushes, a day or two of college basketball, so a
+play from last week was on no list), read through `everyRow()` and matched to the record by `pushesOf()` in
+`app/lib/record.js`, so the two screens count the same plays the same way: the first PLAY push on a game window is
+the one the final graded (in the record, or a misread); a later PLAY push on the same window (football's second
+slot prices the half again) is graded on its own sheet and counted in nothing; a scratched PLAY, whose row in the
+alerts table the SCRATCH took (one row a game and slot), is listed from that SCRATCH row's sheet with what it would
+have done. The line above the list says how many pushes stand where, and the ones in the record add up to the
+Record screen's row.
 
 ## Kalshi portfolio sync (optional, 10 minutes)
 1. kalshi.com > profile > API Keys > Create New API Key. Ed25519 (the default) or RSA both work. Save the
