@@ -5,7 +5,10 @@
 //   a misread is a play from a window whose fair line sat 10 or more points from Kalshi's, the mark of a wrong
 //   break score (a quarter's score priced as a break, fixed Oct 25; LEM @ CREI on Nov 5, a half read at 8-47 that
 //   was 17-54, the kind of read the Nov 7 score guards now hold). It is graded and counted apart;
-//   a shadow play (a sport in its shadow week) was pushed silently and never bought.
+//   a shadow play (a sport in its shadow week) was pushed silently and never bought;
+//   a pulled play was scratched at the break (watch.scratch: ESPN corrected the score while the game was still
+//   there, and the desk voided its own push, seconds later as a rule). The final grades nothing for it, so it is
+//   in no record; it is carried here so the screens can still show that the play went out.
 // The record is every play off a true read, the shadow plays among them. The screen answers "what has the desk
 // called", and a shadow call is one: Nick counts them (Nov 29), and a record without them read as plays gone
 // missing. The scorecard asks a narrower question, what the live plays made, so it keeps the shadow plays out of
@@ -42,8 +45,15 @@ export function windowsOf(r) {
                side: first ? first.kind : null, price_c: first ? Number(first.price_c) : null, lane: (first && first.lane) || null,
                needs: up > down ? Math.min(1, Math.max(0, -down / (up - down))) : null };
     }
+    // a scratched push keeps what it voided on the sheet. When that was a PLAY the window carries it as `pulled`:
+    // what the play was, why it was pulled, and what it would have done. It counts in nothing but its own line.
+    const was = sheet && sheet.void && sheet.voided && sheet.voided.kind === 'play' ? gradeSheet(sheet.voided, T) : null;
+    const pulled = was && was.play
+      ? { why: String(sheet.void), at: sheet.voided.at || null, title: sheet.voided.title || null, what: was.play.what, label: was.play.label,
+          win: Boolean(was.play.win), pnl: Number(was.play.pnl), cost: Number(was.play.cost), shadow: Boolean(sheet.voided.shadow) }
+      : null;
     return { id: `${r.game_id}:${stage}`, game_id: r.game_id, sport: r.sport, game: r.game, date: String(r.date_et || ''), settled: String(r.settled_at || ''),
-             stage, score, T, fair: f, mkt: m, g, play, shadow: Boolean(g && g.shadow), misread: f !== null && m !== null && Math.abs(f - m) >= MISREAD_GAP };
+             stage, score, T, fair: f, mkt: m, g, play, pulled, shadow: Boolean(g && g.shadow), misread: f !== null && m !== null && Math.abs(f - m) >= MISREAD_GAP };
   };
   const out = [one('half', r.sheet, r.fair, r.mkt, r.half)];
   if (has(r.q3_score)) out.push(one('q3', r.sheet_q3, r.q3_fair, r.q3_mkt, r.q3_score));
@@ -79,9 +89,11 @@ export function recordOf(windows, sport = 'all') {
     before: tally(live.filter((x) => x.date < GO_LIVE)),         // live, the test weeks
     shadow: tally(rec.filter((x) => x.shadow)),                  // pushed silently, never bought
     live: tally(live),                                           // since and before: the scorecard's "all, without the misreads"
-    // beside the record: the plays off a wrong score, live or shadow, and the two together (every play pushed)
+    // beside the record: the plays off a wrong score, live or shadow; the two together (every play the final
+    // graded); and how many plays were pulled at the break and so graded on nothing
     misreads: tally(plays.filter((x) => x.misread)),
-    pushed: tally(plays),
+    graded: tally(plays),
+    pulled: windows.filter(mine(sport)).filter((x) => x.pulled).length,
     onPrice: tally(since.filter((x) => !x.play.lane)),           // the tier the stake review counts
     lane: tally(live.filter((x) => x.play.lane)),
     cheap: tally(singles.filter((x) => x.play.price_c < FLOOR_C)),
@@ -94,6 +106,61 @@ export function recordOf(windows, sport = 'all') {
     curve: rec.map((x) => (run = r2(run + x.play.pnl))),
     first: rec.length ? rec[0].date : null,
   };
+}
+
+// Every PLAY push, matched to the record, for the Alerts screen's list of them. alerts: the alerts rows of kind
+// 'play', and any SCRATCH row (an 'update' whose sheet holds the push it voided); rows: the results rows of those
+// games, with their sheets. A push belongs to one graded window: the q3 slot is its own window only on a row that
+// has one (the NBA's end of the third); football's second slot prices the half again. Each push gets a standing:
+//   'record'   the push the final graded (the first PLAY push on its window), off a true read: in the record
+//   'misread'  the push the final graded, off a wrong score: with the misreads
+//   'second'   a later PLAY push on a window that already had one: the record counts the first, this one is
+//              graded on its own sheet and counted in nothing
+//   'pulled'   scratched at the break: graded on nothing, shown with what it would have done
+//   'open'     no final yet
+//   'ungraded' final, and the final graded no play on the push's window (not seen on a real row; said, not hidden)
+// Newest first. `play` is the graded play ({ label, what, win, pnl, cost }) or null; `sheet` is the sheet the
+// push's lines can be read from (its own, else the one the final graded, which for a push sent before sheets
+// were kept is the rebuilt one).
+export function pushesOf(alerts, rows) {
+  const row = {};
+  for (const r of rows || []) row[r.game_id] = r;
+  const when = (a) => String(a.sent_at || '');
+  const isScratch = (a) => a.kind !== 'play' && a.sheet && a.sheet.void && a.sheet.voided && a.sheet.voided.kind === 'play';
+  const windowOf = (a) => {
+    const r = row[a.game_id];
+    if (!r || !has(r.final_total)) return null;
+    const ws = windowsOf(r);
+    return (a.slot === 'q3' && ws.find((w) => w.stage === 'q3')) || ws[0];
+  };
+  // the first PLAY push on each window is the one the final graded (watch.record_sheet)
+  const first = {};
+  for (const a of (alerts || []).filter((x) => x.kind === 'play').sort((x, y) => (when(x) < when(y) ? -1 : when(x) > when(y) ? 1 : Number(x.id) - Number(y.id)))) {
+    const key = `${a.game_id}:${a.slot === 'q3' && row[a.game_id] && has(row[a.game_id].q3_score) ? 'q3' : 'half'}`;
+    if (!(key in first)) first[key] = a.id;
+  }
+  const out = [];
+  for (const a of alerts || []) {
+    if (a.kind !== 'play' && !isScratch(a)) continue;
+    const r = row[a.game_id] || null, w = windowOf(a);
+    const T = r && has(r.final_total) ? Number(r.final_total) : null;
+    const base = { a, id: a.id, sport: a.sport, game_id: a.game_id, at: when(a), title: a.title, T, final: r ? r.final || null : null, w, shadow: false, misread: false, fair: null, mkt: null, why: null };
+    if (isScratch(a)) {
+      const v = a.sheet.voided, g = T === null ? null : gradeSheet(v, T);
+      out.push({ ...base, standing: 'pulled', at: String(v.at || when(a)), title: v.title || a.title, sheet: v, why: String(a.sheet.void), shadow: Boolean(v.shadow),
+                 play: g && g.play ? { label: g.play.label, what: g.play.what, win: Boolean(g.play.win), pnl: Number(g.play.pnl), cost: Number(g.play.cost) } : null });
+    } else if (!w) {
+      out.push({ ...base, standing: 'open', sheet: a.sheet || null, play: null, shadow: Boolean(a.sheet && a.sheet.shadow) });
+    } else if (first[w.id] === a.id) {
+      const sheet = a.sheet || (w.stage === 'q3' ? r.sheet_q3 : r.sheet) || null;
+      out.push({ ...base, standing: w.play ? (w.misread ? 'misread' : 'record') : 'ungraded', sheet, play: w.play, shadow: w.shadow, misread: w.misread, fair: w.fair, mkt: w.mkt });
+    } else {
+      const g = a.sheet ? gradeSheet(a.sheet, T) : null;
+      out.push({ ...base, standing: 'second', sheet: a.sheet || null, shadow: Boolean(a.sheet && a.sheet.shadow),
+                 play: g && g.play ? { label: g.play.label, what: g.play.what, win: Boolean(g.play.win), pnl: Number(g.play.pnl), cost: Number(g.play.cost) } : null });
+    }
+  }
+  return out.sort((x, y) => (x.at < y.at ? 1 : x.at > y.at ? -1 : Number(y.id) - Number(x.id)));
 }
 
 // Every graded half of one sport from the light rows (no sheets needed): how many, since when, the model against

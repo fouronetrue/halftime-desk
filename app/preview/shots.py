@@ -185,6 +185,22 @@ T['results'] = [
     result('g15', 'nfl', 'NYG @ PHI', '2026-10-18', '6-13', 44.5, -6.5, 40.5, 41.5, 'NYG 13, PHI 23', 36, [S('under', 40.5, 52, 95)], settled_min=60500),
     result('g16', 'cbb', 'LEM @ CREI', '2026-11-05', '8-47', 155.5, -29.0, 135.5, 152.0, 'LEM 55, CREI 83', 138, [S('under', 141.5, 21, 87)], settled_min=34500, shadow=True),
 ]
+
+
+def scratched(row, why, real):
+    """The row as watch.scratch leaves it when ESPN corrects the break score: nothing graded, the pushed sheet kept
+    whole under `voided` (a PLAY here), the real score in its place."""
+    pushed = dict(row['sheet'], kind='play', lead='single', slot='half', title=f"PLAY: {row['game']} (half, {row['sport'].upper()})")
+    a, h = (int(x) for x in real.split('-'))
+    row.update(half=real, fair=None, model_err=None, n_plays=0, plays_cost=0, plays_pnl=0, plays=f'void ({why})',
+               sheet=dict(void=why, voided=pushed, lead='rest', singles=[], mid=None, rest_mid=None, h1a=a, h1h=h, total=row['total'], spread=row['home_spread'], fair=None, mkt=row['mkt'],
+                          at=ago(1438), stage='half', slot='half', kind='update', title=f"SCRATCH: {row['game']} (half, {row['sport'].upper()})"))
+    return row
+
+
+# a PLAY the desk scratched seven seconds after the push (S Illinois vs East Carolina, Nov 21): on no record, on both lists
+T['results'].append(scratched(result('g17', 'cbb', 'SIU VS ECU', yday, '47-36', 157.5, -1.5, 164.5, 169.0, 'SIU 85, ECU 69', 154, [S('under', 170.5, 56, 18)], settled_min=1300),
+                              'bad half score 47-36, real 49-38', '49-38'))
 # the auto orders box and its kill switch
 def order(i, gid, sport, side, strike, price, n, pair, status, phase=None, secs=None, pnl=None, final=None, mode='shadow', kind='rest'):
     return dict(client_order_id=f'c0ffee00-0000-4000-8000-{i:012d}', created_at=ago(2400 - i), game_id=gid, sport=sport, mode=mode, status=status, kind=kind, stage='half', side=side,
@@ -218,6 +234,11 @@ T['alerts'] = [
          sheet=psheet('mid', [], mid=dict(a_line=45.5, a_price=55, b_line=50.5, b_price=52, pairs=120, cost=129.9), total=51.5, h1a=10, h1h=14, fair=48.5, mkt=49.5)),
     dict(id=1, sent_at=ago(2200), game_id='g7', sport='cfb', slot='half', kind='play', priority='high', title='PLAY: TULN 21, RICE 17 (half, CFB)',
          body='Buy OVER 62.5 for $90 at 51c, 187 shares.\n\nKXNCAAFTOTAL-26OCT18TULNRICE', event_ticker='KXNCAAFTOTAL-26OCT18TULNRICE', channels='ntfy', suggestion_at=ago(2200), sheet=None),
+    # the SCRATCH that took a PLAY's row (one row a game and slot): its sheet keeps the play it voided
+    dict(id=7, sent_at=ago(1438), game_id='g17', sport='cbb', slot='half', kind='update', priority='high', title='SCRATCH: S Illinois 49, East Carolina 38 (half, CBB)',
+         body="The last push on this game priced a wrong score, 47-36. ESPN now shows 49-38 and the game is still at the half, so nobody scored: the read was bad.\n\nDon't buy anything from that push. If you did, sell it back. "
+              'A fresh read on the real score follows if anything clears.\n\nKXNCAAMBTOTAL-26NOV21SIUECU', event_ticker='KXNCAAMBTOTAL-26NOV21SIUECU', channels='ntfy', suggestion_at=ago(1438),
+         sheet=next(r for r in T['results'] if r['game_id'] == 'g17')['sheet']),
 ]
 
 
@@ -261,6 +282,9 @@ def matches(row, col, cond):
         return str(v) in [x.strip().strip('"') for x in val.strip('()').split(',')]
     if op == 'is':
         return (v is None) == (val == 'null')
+    if op == 'like':   # like.void% (or the * PostgREST also takes): the pattern against the whole value
+        pat = '.*'.join(re.escape(x) for x in re.split(r'[%*]', val))
+        return v is not None and re.fullmatch(pat, str(v), re.S) is not None
     if op == 'not':
         return not matches(row, col, val)
     return True

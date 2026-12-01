@@ -166,6 +166,12 @@ h2 { font: 600 19px/1.2 var(--cond); color: var(--dim); margin: 26px 0 10px; }
 .alert .grade.call b { font: 700 12px/1.5 var(--cond); letter-spacing: 0.6px; padding: 0 6px; border-radius: 5px; background: var(--field-2); color: var(--dim); }
 .alert .grade.call.win b { background: var(--win); color: var(--sky); }
 .alert .grade.call.loss b { background: var(--loss); color: var(--chalk); }
+/* A PLAY push the record counts apart (a misread) or in nothing (a second push on a game, a play scratched at the
+   break): the same verdict outlined, as on the Record tab, so the filled chips on the list add up to the record. */
+.alert .grade.call.aside { color: var(--dim); }
+.alert .grade.call.aside b { background: transparent; border: 1px solid var(--line); color: var(--dim); padding: 0 5px; }
+.alert .grade.call.aside.win b { border-color: var(--win); color: var(--win); }
+.alert .grade.call.aside.loss b { border-color: var(--loss); color: var(--loss-text); }
 .alert.won { border-left: 3px solid var(--win); }
 .alert.lost { border-left: 3px solid var(--loss); }
 .gradelist { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: 14px; color: var(--chalk); }
@@ -383,6 +389,8 @@ button.strow.total { border-top: 1px solid var(--line); border-radius: 0 0 8px 8
 .strow.apart { min-height: 32px; font: 600 16px var(--cond); color: var(--dim); }
 .strow.apart .sp { text-align: left; white-space: nowrap; min-width: 0; }   /* the long label spills into the gap; it never widens its column, so the numbers stay under the rows above */
 .strow.apart b { font: 700 18px/1 var(--cond); }
+/* Under a sport's row that has shadow-week plays in it: how many of its plays are live and how many are shadow. */
+.strownote { margin: -2px 6px 6px; font-size: 12.5px; color: var(--dim); }
 .alltime .sub { margin: 8px 6px 2px; font-size: 13px; }
 h2.scope { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; margin: 18px 0 0; font: 700 22px/1.2 var(--cond); color: var(--chalk); }
 h2.scope small { font: 500 13px var(--body); color: var(--dim); white-space: nowrap; }
