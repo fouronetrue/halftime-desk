@@ -5,8 +5,9 @@ import { supabase } from '@/lib/supabase';
 import { ago, etTime, gradeSheet, sheetFromSuggestion, kalshiUrl } from '@/lib/desk';
 import { SPORTS as LEAGUES, pushesOf, everyRow } from '@/lib/record';
 
-// Alerts: the pushes, graded. Two lists.
-//   All: the newest 120 pushes of any kind.
+// Alerts: what the watcher called at each break, graded. Two lists.
+//   All: the newest 120 alerts of any kind. Since Dec 12 only a PLAY is pushed to the phone (config.json read_push
+//   'app'): an UPDATE is still recorded on its row in the alerts table, so it is listed here as it always was.
 //   Plays only: every PLAY the watcher has ever pushed. (Until Nov 30 it was the PLAYs among the newest 120 pushes,
 //   which on a college basketball night is a day or two: a play from last week was on no list here.) Each one is
 //   matched to the record by lib/record.js pushesOf, so this list and the Record tab count the same plays the same
@@ -189,7 +190,7 @@ export default function Alerts() {
             {SPORTS.map(([k, l]) => <button key={k} role="tab" aria-selected={sport === k} className={sport === k ? 'on' : ''} onClick={() => setSport(k)}>{l}</button>)}
           </div>
         </div>
-        {only === 'all' && <p className="sub">The newest {alerts.length} pushes of any kind, newest first. Plays only has every PLAY ever pushed.</p>}
+        {only === 'all' && <p className="sub">The newest {alerts.length} alerts of any kind, newest first. Since Dec 12 only a PLAY goes to your phone: an UPDATE is listed here instead, unless it has a sell or a hedge on something you hold. Plays only has every PLAY ever pushed.</p>}
         {only === 'plays' && P && !P.err && mine.length > 0 && (
           <p className="sub">
             Every PLAY the watcher has pushed{sport === 'all' ? '' : ` in ${sport === 'nfl' || sport === 'nba' ? 'the ' : ''}${NAMES[sport]}`}, newest first: <b>{mine.length}</b> since {md(oldest)}.
