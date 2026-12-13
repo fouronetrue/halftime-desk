@@ -1,6 +1,6 @@
 # Halftime Desk scorecard
 
-Written by the nightly export on 2026-12-12 (UTC) from the Supabase results table (2481 games, graded by the worker and the GitHub backup) plus the 0 games only log/results.csv has (graded before the mirror existed). One row a game window; 2821 windows on 2481 games. The repo scorecard (python watch.py --scorecard) sees only what reached the CSV; this one sees everything.
+Written by the nightly export on 2026-12-13 (UTC) from the Supabase results table (2561 games, graded by the worker and the GitHub backup) plus the 0 games only log/results.csv has (graded before the mirror existed). One row a game window; 2902 windows on 2561 games. The repo scorecard (python watch.py --scorecard) sees only what reached the CSV; this one sees everything.
 
 ## Lead play per game window
 
@@ -25,13 +25,13 @@ The play the push led with: the first single, or the middle when it led. The end
 | Nov 24 to Nov 30 | CFB | 2 | 1 | $21 | $-2 |
 | Nov 24 to Nov 30 | NFL | 2 | 2 | $13 | $+16 |
 | Dec 1 to Dec 7 | NFL | 1 | 0 | $2 | $-2 |
-| Dec 8 to Dec 11 | CBB | 3 | 3 | $112 | $+14 |
+| Dec 8 to Dec 12 | CBB | 3 | 3 | $112 | $+14 |
 | all | all | 45 | 22 | $1,768 | $+262 |
 | all, without the misreads | all | 39 | 19 | $1,103 | $-108 |
 
 Misreads: 6 plays ($+370) from windows whose fair line sat 10+ points from the market, the quarter-break bug's signature (a quarter's score priced as a break; fixed Oct 25, claude/breaks-oct25.md): CFB WMU @ CMU Oct 17 $+106, NFL ARI @ LAR Oct 18 $+408, NBA DEN @ OKC Oct 22 (end of 3rd) $+251, NBA GS @ PHX Oct 24 (end of 3rd) $-132, NBA MIA @ CHA Oct 24 $-132, NBA LAC @ OKC Oct 25 (end of 3rd) $-132.
 
-End of 3rd (NBA): 340 windows graded, 3 with a play, $-13 on $354.
+End of 3rd (NBA): 341 windows graded, 3 with a play, $-13 on $354.
 
 ## The tiers (live Nov 12)
 
@@ -50,9 +50,9 @@ Every graded half that sat in a configured cell, live or shadow, counted on the 
 
 | sport | cell | mode | lane side | halves | on the lane side of the line | finals past the line, lane side |
 |---|---|---|---|---|---|---|
-| CBB | 15+ point favorite not up by 15 | shadow | under | 237 | 122 of 231 (53%) | +0.7 |
+| CBB | 15+ point favorite not up by 15 | shadow | under | 246 | 124 of 240 (52%) | +0.5 |
 | CFB | favorite leading by 1-7 | shadow | over | 121 | 58 of 115 (50%) | +1.0 |
-| CFB | first half 10+ over the pace | shadow | over | 67 | 33 of 66 (50%) | +0.9 |
+| CFB | first half 10+ over the pace | shadow | over | 68 | 33 of 67 (49%) | +0.8 |
 | NFL | home favorite trailing | live | over | 16 | 10 of 16 (62%) | +1.7 |
 
 ## The go-live rules, and where each stands
@@ -61,10 +61,10 @@ Set on Nov 12, before the plays they judge (the Playbook has them in full).
 
 - Plays on price: 14 of 50 graded since Nov 12, 10 won, $+38 on $206. Half stake stays (36 more to the review).
 - Spot lane home_fav_trailing: 5 of 30 graded plays since Nov 12, 3 won, $+4 on $16. The lane stays at its stake (25 more to the review).
-- Shadow cell CBB 15+ point favorite not up by 15 (under): 122 of 231 on its side of Kalshi's line (53%). Stays in shadow.
+- Shadow cell CBB 15+ point favorite not up by 15 (under): 124 of 240 on its side of Kalshi's line (52%). Stays in shadow.
 - Shadow cell CFB favorite leading by 1-7 (over): 58 of 115 on its side of Kalshi's line (50%). Stays in shadow (35 more to the first review).
-- Shadow cell CFB first half 10+ over the pace (over): 33 of 66 on its side of Kalshi's line (50%). Stays in shadow (84 more to the first review).
-- Resting orders, filled at the break (shadow fill model): 475 of 300 since Nov 12, $-278 on $5,637 (-4.9%). The resting block stays on the push.
+- Shadow cell CFB first half 10+ over the pace (over): 33 of 67 on its side of Kalshi's line (49%). Stays in shadow (83 more to the first review).
+- Resting orders, filled at the break (shadow fill model): 495 of 300 since Nov 12, $-271 on $5,979 (-4.5%). The resting block stays on the push.
 
 ## Model against the market
 
@@ -72,18 +72,18 @@ Miss is the distance from the final total. Finals vs a line is the final minus t
 
 | sport | games | model closer | ties | miss: model | miss: market | finals vs the market at the break | finals vs the pregame total |
 |---|---|---|---|---|---|---|---|
-| CBB | 1543 | 580 | 355 | 9.5 | 9.5 | +0.6 on 1543 (+1.9 SE), over 50% | +0.1 on 1543 (+0.2 SE), over 49% |
-| CFB | 438 | 159 | 95 | 8.6 | 8.5 | +0.8 on 438 (+1.6 SE), over 47% | +0.6 on 438 (+0.8 SE), over 49% |
-| NBA | 354 | 143 | 80 | 10.5 | 10.5 | +0.1 on 354 (+0.1 SE), over 47% | -1.2 on 354 (-1.3 SE), over 47% |
+| CBB | 1619 | 608 | 377 | 9.5 | 9.5 | +0.6 on 1619 (+1.8 SE), over 50% | +0.1 on 1619 (+0.3 SE), over 49% |
+| CFB | 439 | 160 | 95 | 8.5 | 8.5 | +0.8 on 439 (+1.6 SE), over 47% | +0.6 on 439 (+0.8 SE), over 49% |
+| NBA | 355 | 143 | 80 | 10.5 | 10.5 | +0.1 on 355 (+0.2 SE), over 47% | -1.2 on 355 (-1.2 SE), over 47% |
 | NFL | 114 | 46 | 22 | 7.5 | 7.6 | +0.4 on 114 (+0.5 SE), over 46% | +0.6 on 114 (+0.5 SE), over 54% |
 
 ## Drift (this season against the model)
 
-- CBB: finals vs the model -0.3 on 1546 games (-0.9 SE)
+- CBB: finals vs the model -0.3 on 1622 games (-1.0 SE)
 - CFB: finals vs the fair line +0.4 on 58 games (+0.2 SE)
-- CFB: finals vs the model +0.4 on 382 games (+0.8 SE)
+- CFB: finals vs the model +0.4 on 383 games (+0.8 SE)
 - NBA: finals vs the fair line -0.5 on 3 games (-0.0 SE)
-- NBA: finals vs the model +0.0 on 351 games (+0.0 SE)
+- NBA: finals vs the model +0.0 on 352 games (+0.1 SE)
 - NFL: finals vs the fair line +3.6 on 13 games (+1.4 SE)
 - NFL: finals vs the model -0.1 on 101 games (-0.1 SE)
 
@@ -91,11 +91,11 @@ Miss is the distance from the final total. Finals vs a line is the final minus t
 
 | sport | window | games | hits | P&L |
 |---|---|---|---|---|
-| CBB | half | 1533 | 272 | $+3,452 |
+| CBB | half | 1609 | 285 | $+3,663 |
 | CBB SHADOW | half | 7 | 3 | $+69 |
-| CFB | half | 379 | 53 | $+1,509 |
-| NBA | half | 350 | 43 | $+1,501 |
-| NBA | end of 3rd | 333 | 51 | $+743 |
+| CFB | half | 380 | 53 | $+1,508 |
+| NBA | half | 351 | 43 | $+1,499 |
+| NBA | end of 3rd | 334 | 51 | $+739 |
 | NFL | half | 100 | 16 | $+380 |
 
 ## Mismatch lane (college 28+), shadow shots
@@ -116,7 +116,7 @@ Per slate in data/desk/shadow/. A fill at the break is the market handing the mi
 
 | sport | mode | nights | games | resting orders | would fill | at the break | middles both legs | both at the break | one leg | P&L all | P&L at the break | P&L in play | P&L (both) | P&L (lone) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CBB | shadow | 35 | 960 | 1921 | 1391 | 361 | 430 of 967 | 11 | 531 | $-984 | $-132 | $-851 | $+1,078 | $-2,062 |
+| CBB | shadow | 36 | 1004 | 2013 | 1459 | 381 | 453 of 1012 | 12 | 553 | $-1,088 | $-125 | $-963 | $+1,140 | $-2,227 |
 | CFB | shadow | 14 | 126 | 254 | 200 | 107 | 74 of 127 | 8 | 52 | $-381 | $-228 | $-154 | $+52 | $-433 |
 | NBA | shadow | 40 | 247 | 1493 | 1106 | 286 | 285 of 912 | 5 | 536 | $-759 | $+546 | $-1,305 | $+844 | $-1,602 |
 | NFL | shadow | 11 | 55 | 110 | 84 | 61 | 29 of 55 | 9 | 26 | $-39 | $-30 | $-9 | $+115 | $-154 |
@@ -125,8 +125,8 @@ The same fills as a return on the money behind them (the dollars above ride on t
 
 | sport | filled at the break | risked | P&L | return | filled in play | risked | P&L | return |
 |---|---|---|---|---|---|---|---|---|
-| CBB | 361 | $4,420 | $-132 | -3.0% | 1030 | $12,215 | $-851 | -7.0% |
+| CBB | 381 | $4,761 | $-125 | -2.6% | 1078 | $13,094 | $-963 | -7.4% |
 | CFB | 107 | $1,569 | $-228 | -14.5% | 93 | $1,307 | $-154 | -11.8% |
 | NBA | 286 | $4,001 | $+546 | +13.6% | 820 | $10,704 | $-1,305 | -12.2% |
 | NFL | 61 | $843 | $-30 | -3.5% | 23 | $284 | $-9 | -3.3% |
-| ALL | 815 | $10,832 | $+156 | +1.4% | 1966 | $24,510 | $-2,319 | -9.5% |
+| ALL | 835 | $11,173 | $+164 | +1.5% | 2014 | $25,389 | $-2,431 | -9.6% |
