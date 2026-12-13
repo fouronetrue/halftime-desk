@@ -28,6 +28,11 @@ DEFAULTS = dict(bankroll=3000, risk_pct=2.5, cost_pct=7.5, margin_c=3, trust_pct
                 # how far from fair a resting strike may sit: Kalshi's NBA ladder runs every 2 points and the second
                 # half has a 13.6-point sd, so 6.5 points of room gives a 4-wide and an 8-wide window to post.
                 middle_focus=['nba'], rest_near_pts={'nba': 6.5, 'cbb': 6.0},
+                # Per sport, where a read (an UPDATE, the push when nothing clears) goes: an ntfy priority ('default',
+                # or 'min' for a silent push), 'app' (recorded like any read and never sent to the phone: its row in
+                # the alerts table, the slot and the sheet the final grades are all kept, so the app's Alerts list
+                # and the record do not change) or 'off' (nothing recorded, and the slot stays open). config.json
+                # sets every sport to 'app' (Nick, Dec 12: alerts for plays only).
                 read_push={'nfl': 'default', 'cfb': 'default'}, poll_seconds=75, max_poll_minutes=22, keep_days=10, min_price_c=15, max_price_c=85, day_cost_pct=20,
                 mid_loss_cap=None,
                 # The floor under a single play (Nick, Nov 7). The 15-85 band still decides which legs a pair may use.
@@ -68,6 +73,7 @@ DEFAULTS = dict(bankroll=3000, risk_pct=2.5, cost_pct=7.5, margin_c=3, trust_pct
 CENTER_2H_RANGE = {'nba': (70, 160), 'nfl': (6, 60), 'cfb': (8, 90), 'cbb': (45, 115)}   # a center outside this (per sport, second-half points) is a bad read and is ignored
 CENTER_Q4_RANGE = {'nba': (30, 95)}    # the same for the points left at the end of the third (a 4th quarter plus the overtime chance)
 EVAL_WRITE_GAP = {'cbb': 60}           # seconds between priced rows written to Supabase for a sport, whatever the quotes do (see db_eval)
+NOT_PUSHED = 'app only, not pushed'    # the channels text of an alert that was recorded and never sent to the phone (read_push 'app')
 
 
 def snap_row(ts, g, ev, strike, q, phase):
@@ -871,20 +877,34 @@ class Desk:
         note = dict(at=now_iso(), slot=slot, kind=kind, bad=bad, real=dict(away=live[0], home=live[1]), title=(sheet or {}).get('title'))
         rec.setdefault('scratched', []).append(note)
         print(f"{g['short']}: ESPN corrected the {when} score from {bad.get('away')}-{bad.get('home')} to {live[0]}-{live[1]} while still at the break: "
-              f"the read is scratched" + (f", the {kind} push is void" if kind in ('play', 'read') else ''))
+              f"the read is scratched" + (f", the {kind} push is void" if kind in ('play', 'read') and not (sheet or {}).get('quiet') else ''))
         ticker = rec.get('kalshi_total_event')
         if kind in ('play', 'read'):
             title = f"SCRATCH: {g['away']['short'] or g['away']['abbr']} {live[0]}, {g['home']['short'] or g['home']['abbr']} {live[1]} ({when}, {g['sport'].upper()})"
-            body = (f"The last push on this game priced a wrong score, {bad.get('away')}-{bad.get('home')}. ESPN now shows {live[0]}-{live[1]} "
-                    f"and the game is still at the {when}, so nobody scored: the read was bad.\n\n"
-                    f"Don't buy anything from that push. If you did, sell it back. A fresh read on the real score follows if anything clears."
-                    + (f"\n\n{ticker}" if ticker else ''))
-            sent = send_push(title, body, priority='high', tags='warning', url=feeds.kalshi_url(ticker) if ticker else None)
-            self.pushed.append(title)
+            # A read that never went to the phone (read_push 'app') is scratched the same quiet way: the void is on
+            # record and in the app's list, and the phone is not told to ignore a push it never got. The scratch
+            # of a PLAY, and of any read that was pushed, always goes out at high priority.
+            quiet = kind == 'read' and bool((sheet or {}).get('quiet'))
+            if quiet:
+                body = (f"The read on this game priced a wrong score, {bad.get('away')}-{bad.get('home')}. ESPN now shows {live[0]}-{live[1]} "
+                        f"and the game is still at the {when}, so nobody scored: the read was bad.\n\n"
+                        f"It named no play and was not sent to your phone, so there is nothing to undo."
+                        + (f"\n\n{ticker}" if ticker else ''))
+                sent = [NOT_PUSHED]
+                print(f'[scratch, {NOT_PUSHED}] {title}')
+            else:
+                body = (f"The last push on this game priced a wrong score, {bad.get('away')}-{bad.get('home')}. ESPN now shows {live[0]}-{live[1]} "
+                        f"and the game is still at the {when}, so nobody scored: the read was bad.\n\n"
+                        f"Don't buy anything from that push. If you did, sell it back. A fresh read on the real score follows if anything clears."
+                        + (f"\n\n{ticker}" if ticker else ''))
+                sent = send_push(title, body, priority='high', tags='warning', url=feeds.kalshi_url(ticker) if ticker else None)
+                self.pushed.append(title)
             void = dict(void=f"bad {when} score {bad.get('away')}-{bad.get('home')}, real {live[0]}-{live[1]}", voided=sheet, lead='rest', singles=[], mid=None, rest_mid=None,
                         h1a=live[0], h1h=live[1], total=(sheet or {}).get('total'), spread=(sheet or {}).get('spread'), fair=None, mkt=(sheet or {}).get('mkt'),
                         at=now_iso(), stage=stage, slot=slot, kind='update', title=title)
-            self.db_alert(now_iso(), g, slot, 'update', 'high', title, body, dict(event_ticker=ticker), sent or [], void)
+            if quiet:
+                void['quiet'] = True
+            self.db_alert(now_iso(), g, slot, 'update', 'app' if quiet else 'high', title, body, dict(event_ticker=ticker), sent or [], void)
             # the day's cap gets the voided play's cost back
             if kind == 'play' and rec.get(K('counted_day')) and sheet:
                 lead = sheet.get('lead')
@@ -1125,8 +1145,8 @@ class Desk:
         # polling allows), one the first time it is seen after the Q3 kick while the score is still the
         # halftime score (the moved-score check above already returned otherwise). For the NBA the second slot
         # is the end of the third instead (a basket comes in seconds, so the early-Q3 look never happens there).
-        # A PLAY goes out whenever something clears; a read goes out per read_push, which maps a sport to an
-        # ntfy priority ('min' is silent and only shows in the app's list).
+        # A PLAY goes out whenever something clears; a read goes where read_push sends the sport's reads: an ntfy
+        # priority ('min' is a silent push), or 'app' (recorded, the phone hears nothing; see DEFAULTS).
         slot = 'q3' if (q3 or rec.get('phase') == 'early3') else 'half'
         slots = rec.setdefault('slots', {})
         if slots.get(slot):
@@ -1169,14 +1189,24 @@ class Desk:
         elif read_pri != 'off' or held_act:
             if held_act:
                 read_pri = 'high'   # something to do with a position you hold: this one buzzes whatever the sport's read setting
+            # read_push 'app' (alerts for plays only, Dec 12): the read is recorded and the phone hears nothing.
+            # The slot, the alerts row and the sheet are kept exactly as for a pushed read, so the two pushes a
+            # game, the app's Alerts list and what the final grades do not move. Only the ntfy call is skipped.
+            quiet = read_pri == 'app'
+            if quiet:
+                sheet['quiet'] = True
             body = text + f"\n\n{ev.get('event_ticker')}"
             if not self.claim_alert(ts, g, slot, 'update', read_pri, title, body, ev, sheet):
                 slots[slot] = 'elsewhere'
                 rec['last_eval'] = now_iso()
                 return
-            sent = send_push(title, body, priority=read_pri, url=feeds.kalshi_url(ev.get('event_ticker')))
+            if quiet:
+                sent = [NOT_PUSHED]
+                print(f'[read, {NOT_PUSHED}] {title}')
+            else:
+                sent = send_push(title, body, priority=read_pri, url=feeds.kalshi_url(ev.get('event_ticker')))
+                self.pushed.append(title)
             slots[slot] = 'read'
-            self.pushed.append(title)
             self.db_alert(ts, g, slot, 'update', read_pri, title, body, ev, sent, sheet)
             rec.setdefault(K('sheet'), sheet)
         rec['last_eval'] = now_iso()

@@ -14,6 +14,8 @@ watch.RESULTS_PATH = os.path.join(scratch, 'results.csv')
 cfg = watch.load_json(watch.CONFIG_PATH, {})
 assert cfg['mismatch']['cfb']['mode'] == 'shadow' and cfg['mismatch']['cfb']['spread'] == 28 and cfg['mismatch']['cfb']['width'] == 0.87 and cfg['mismatch']['cfb']['band_hi'] == 90, cfg['mismatch']
 cfg['sports'] = ['cfb']
+# reads are pushed here because their text is what is under test; config.json sends every read to the app only (Dec 12, tests/plays_only.py)
+cfg['read_push'] = {'cfb': 'default'}
 pushes = []
 notify.push = lambda title, body, priority='default', tags='football', url=None, url_title='Open market': (pushes.append((title, body)) or ['test'])
 captured = {}

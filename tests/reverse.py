@@ -109,7 +109,8 @@ store.claim = lambda table, row, on_conflict: True
 store.read = lambda table, params: []
 scratch = tempfile.mkdtemp()
 watch.LOG_PATH = os.path.join(scratch, 'halftime_log.csv'); watch.RESULTS_PATH = os.path.join(scratch, 'results.csv')
-cfg = dict(watch.load_json(watch.CONFIG_PATH, {}), sports=['nfl'])
+# reads are pushed here because their text is what is under test; config.json sends every read to the app only (Dec 12, tests/plays_only.py)
+cfg = dict(watch.load_json(watch.CONFIG_PATH, {}), sports=['nfl'], read_push={'nfl': 'default'})
 cfg = dict(cfg, spots={})   # the held-leg verdicts below are tuned to the plain fair; the spot lane (tests/spots.py) is off here
 d = watch.Desk(cfg, {}, FIX)
 d.holdings = {EV: [dict(ticker=f'{EV}-46', event_ticker=EV, sport='nfl', side='yes', shares=60, paid_c=44.0, fee=1.05)]}

@@ -147,7 +147,8 @@ store.enabled = lambda: True
 store.write = lambda table, rows, on_conflict=None, ignore_duplicates=False: captured.setdefault(table, []).extend(copy.deepcopy(rows)) or True
 store.read = lambda table, params: []
 store.claim = lambda table, row, on_conflict: True
-cfg = dict(cfg0, sports=['nfl'])
+# reads are pushed here because their text is what is under test; config.json sends every read to the app only (Dec 12, tests/plays_only.py)
+cfg = dict(cfg0, sports=['nfl'], read_push={'nfl': 'default'})
 d = watch.Desk(cfg, {}, FIX)
 d.run_pass()
 rec = d.state['games']['401']

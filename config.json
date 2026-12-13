@@ -12,10 +12,10 @@
     "cbb"
   ],
   "read_push": {
-    "nfl": "default",
-    "cfb": "default",
-    "nba": "default",
-    "cbb": "min"
+    "nfl": "app",
+    "cfb": "app",
+    "nba": "app",
+    "cbb": "app"
   },
   "play_push": {},
   "poll_seconds": 60,

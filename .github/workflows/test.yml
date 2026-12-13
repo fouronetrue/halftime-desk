@@ -37,6 +37,7 @@ jobs:
       - run: python tests/breaks.py
       - run: python tests/preladder.py
       - run: python tests/scratch.py
+      - run: python tests/plays_only.py
       - run: python tests/spots.py
       - run: python tests/lanes.py
       - run: python tests/fees.py

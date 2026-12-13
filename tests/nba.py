@@ -60,7 +60,8 @@ pushes = []
 notify.push = lambda title, body, priority='default', tags='football': (pushes.append((title, body, priority)) or ['test'])
 scratch = tempfile.mkdtemp()
 watch.LOG_PATH = os.path.join(scratch, 'halftime_log.csv'); watch.RESULTS_PATH = os.path.join(scratch, 'results.csv')
-cfg = dict(watch.load_json(watch.CONFIG_PATH, {}), sports=['nba'])
+# reads are pushed here because their text is what is under test; config.json sends every read to the app only (Dec 12, tests/plays_only.py)
+cfg = dict(watch.load_json(watch.CONFIG_PATH, {}), sports=['nba'], read_push={'nba': 'default'})
 assert cfg.get('center_model_pct', {}).get('nba') == 25, 'config.json: center_model_pct.nba should be 25'
 d = watch.Desk(cfg, {}, FIX)
 d.run_pass()
@@ -172,6 +173,6 @@ mm = re.search(r"sport === 'nba' \? (0\.\d+)", js)
 assert mm and float(mm.group(1)) == held.PER_NUMBER['nba'] == 0.029, 'NBA per-number rule differs between held.py and the app'
 assert held.SPORT_OF['KXNBATOTAL'] == 'nba'
 cfg_file = watch.load_json(watch.CONFIG_PATH, {})
-assert 'nba' in cfg_file['sports'] and cfg_file['read_push'].get('nba')
+assert 'nba' in cfg_file['sports'] and cfg_file['read_push'].get('nba') == 'app', 'Dec 12: reads are recorded for the app, only PLAYs go to the phone'
 assert len(engine.MODEL['nba']['z']) == 201 and engine.MODEL['nba']['n'] == 12849
 print('nba: ok')

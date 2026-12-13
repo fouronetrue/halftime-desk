@@ -35,8 +35,15 @@ how many shares or pairs, and the resting limits for every strike near fair.
      after play resumes fills because the game moved against it (the section below has the count). A middle
      you already hold on the total counts against the $15 loss cap first: when it has spent the cap the push
      says `Nothing new to post` instead of offering the same middle again.
-   The priority of an UPDATE comes from `read_push` per sport; a PLAY is always high priority, and so is an
-   UPDATE with a SELL verdict or a hedge.
+   A PLAY always goes to the phone at high priority, and so does an UPDATE with a SELL verdict or a hedge on
+   a position you hold. Every other UPDATE goes where `read_push` sends the sport's reads, and since Dec 12
+   that is the app only (`read_push` is `app` for every sport: "alerts for plays only"). Such a read is
+   recorded exactly as a pushed one was: its row in the `alerts` table (so it is in the app's Alerts list), its
+   slot (so the two looks a game and which look is the first do not change) and the sheet the final grades
+   (so the record still has the resting middle as a what-if). Only the ntfy call is skipped. A SCRATCH of a PLAY,
+   or of a read that was pushed, goes out at high priority; a read that never reached the phone is scratched
+   on record and in the app, without a push. `tests/plays_only.py` pins all of it. Through the Dec 11 slate the
+   desk had sent 3,351 halftime alerts: 62 PLAYs, 30 SCRATCHes and 3,259 UPDATEs.
 4. Logs every priced halftime to `log/halftime_log.csv`, and when the game goes final grades what the first push
    said against the final total in `log/results.csv` (first single, middle, reverse middle, and the what-if resting middle),
    plus the model's fair line against the market's. What is graded is what was pushed: every push carries its
@@ -157,7 +164,7 @@ break fills return better than minus 5% on the next 300. `tests/lanes.py` pins t
 | margin_c | edge needed before a play is called, cents | 3 |
 | trust_pct | weight on the model vs the market price in the fair number | 50 |
 | order | taker (7% x P x (1 - P)) or maker (resting, 1.75% x P x (1 - P)) when pricing the asks | taker |
-| read_push | per sport, the ntfy priority of an UPDATE: default (normal), min (silent, shows in the app list only), off | nfl default, cfb default |
+| read_push | per sport, where an UPDATE goes: default (a normal push), min (a silent push), app (no push: recorded for the app's Alerts list and the record), off (nothing recorded, and the slot stays open) | app for every sport since Dec 12 (the code's default: nfl default, cfb default) |
 | min_price_c, max_price_c | ignore legs priced outside this band (model tails are not trusted) | 15, 85 |
 | day_cost_pct | most to suggest across all plays in one day, % of bankroll | 20 |
 | mid_loss_cap | most a middle may lose on a miss, dollars; a middle you already hold on the total spends it first | 15 |
@@ -265,7 +272,8 @@ it never sorts them for misreads; the screen counts them, so there a shadow play
 Nov 5, a half read at 8-47 that was 17-54) is a misread like any other. The screen is current to the last graded
 game; `scorecard.md` to the last export.
 
-The Alerts screen has two lists. All is the newest 120 pushes of any kind. Plays only is every PLAY the watcher has
+The Alerts screen has two lists. All is the newest 120 alerts of any kind (since Dec 12 an UPDATE is recorded
+there and not pushed to the phone). Plays only is every PLAY the watcher has
 ever pushed (until Nov 30 it was the PLAYs among the newest 120 pushes, a day or two of college basketball, so a
 play from last week was on no list), read through `everyRow()` and matched to the record by `pushesOf()` in
 `app/lib/record.js`, so the two screens count the same plays the same way: the first PLAY push on a game window is
@@ -359,7 +367,8 @@ college PLAYs live (high priority, counted).
 That happened on Nov 12, after 340 graded halves: the shadow week's own plays were 8 of 9, and replayed at the
 first-look asks the college calls made 7c a contract at the model's full weight (59 of 77, standard error 4.7),
 the best of the four sports and still not proof. College PLAYs are live at half stake like every other play on
-price; the reads stay silent (`read_push.cbb` min), since a college night is 20 to 60 games.
+price; the reads stayed silent (`read_push.cbb` min), since a college night is 20 to 60 games, until Dec 12, when
+every sport's reads went to the app only (`read_push` `app`).
 
 ## Football models
 The `nfl` block (2,290 games, SBR archive) was checked on Oct 22 against 5,496 nflverse games 2006-2026

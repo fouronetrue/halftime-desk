@@ -161,7 +161,8 @@ for k in ('TRADE_ENABLED', 'KALSHI_TRADE_KEY_ID', 'KALSHI_TRADE_PRIVATE_KEY'):
     os.environ.pop(k, None)
 cfg = json.load(open(os.path.join(ROOT, 'config.json')))
 PILOT = dict(sports=['cbb'], wallet=500, night_cap=200, rest_pairs=5, single_cost=15, kinds=['rest', 'take'], leash=dict(night_cap=50, rest_pairs=3, single_cost=5))
-pcfg = dict(cfg, sports=['cbb'], auto=dict(cfg['auto'], pilot=PILOT))
+# reads are pushed here because their text is what is under test; config.json sends every read to the app only (Dec 12, tests/plays_only.py)
+pcfg = dict(cfg, sports=['cbb'], auto=dict(cfg['auto'], pilot=PILOT), read_push={'cbb': 'min'})
 soon = lambda mins=10: (dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=mins)).isoformat()
 
 # 1. the order body
