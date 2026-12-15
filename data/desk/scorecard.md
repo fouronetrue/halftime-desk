@@ -64,7 +64,7 @@ Set on Nov 12, before the plays they judge (the Playbook has them in full).
 - Shadow cell CBB 15+ point favorite not up by 15 (under): 124 of 241 on its side of Kalshi's line (51%). Stays in shadow.
 - Shadow cell CFB favorite leading by 1-7 (over): 58 of 115 on its side of Kalshi's line (50%). Stays in shadow (35 more to the first review).
 - Shadow cell CFB first half 10+ over the pace (over): 33 of 67 on its side of Kalshi's line (49%). Stays in shadow (83 more to the first review).
-- Resting orders, filled at the break (shadow fill model): 495 of 300 since Nov 12, $-271 on $5,979 (-4.5%). The resting block stays on the push.
+- Resting orders, filled at the break (shadow fill model): 497 of 300 since Nov 12, $-271 on $5,979 (-4.5%). The resting block stays on the push.
 
 ## Model against the market
 
@@ -116,17 +116,17 @@ Per slate in data/desk/shadow/. A fill at the break is the market handing the mi
 
 | sport | mode | nights | games | resting orders | would fill | at the break | middles both legs | both at the break | one leg | P&L all | P&L at the break | P&L in play | P&L (both) | P&L (lone) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CBB | shadow | 36 | 1004 | 2013 | 1459 | 381 | 453 of 1012 | 12 | 553 | $-1,088 | $-125 | $-963 | $+1,140 | $-2,227 |
+| CBB | shadow | 37 | 1007 | 2021 | 1461 | 382 | 453 of 1016 | 12 | 555 | $-1,088 | $-125 | $-963 | $+1,140 | $-2,227 |
 | CFB | shadow | 14 | 126 | 254 | 200 | 107 | 74 of 127 | 8 | 52 | $-381 | $-228 | $-154 | $+52 | $-433 |
-| NBA | shadow | 40 | 247 | 1493 | 1106 | 286 | 285 of 912 | 5 | 536 | $-759 | $+546 | $-1,305 | $+844 | $-1,602 |
-| NFL | shadow | 11 | 55 | 110 | 84 | 61 | 29 of 55 | 9 | 26 | $-39 | $-30 | $-9 | $+115 | $-154 |
+| NBA | shadow | 41 | 248 | 1496 | 1108 | 287 | 285 of 914 | 5 | 538 | $-759 | $+546 | $-1,305 | $+844 | $-1,602 |
+| NFL | shadow | 12 | 56 | 112 | 84 | 61 | 29 of 56 | 9 | 26 | $-39 | $-30 | $-9 | $+115 | $-154 |
 
 The same fills as a return on the money behind them (the dollars above ride on the size the shadow ran that week):
 
 | sport | filled at the break | risked | P&L | return | filled in play | risked | P&L | return |
 |---|---|---|---|---|---|---|---|---|
-| CBB | 381 | $4,761 | $-125 | -2.6% | 1078 | $13,094 | $-963 | -7.4% |
+| CBB | 382 | $4,761 | $-125 | -2.6% | 1079 | $13,094 | $-963 | -7.4% |
 | CFB | 107 | $1,569 | $-228 | -14.5% | 93 | $1,307 | $-154 | -11.8% |
-| NBA | 286 | $4,001 | $+546 | +13.6% | 820 | $10,704 | $-1,305 | -12.2% |
+| NBA | 287 | $4,001 | $+546 | +13.6% | 821 | $10,704 | $-1,305 | -12.2% |
 | NFL | 61 | $843 | $-30 | -3.5% | 23 | $284 | $-9 | -3.3% |
-| ALL | 835 | $11,173 | $+164 | +1.5% | 2014 | $25,389 | $-2,431 | -9.6% |
+| ALL | 837 | $11,173 | $+164 | +1.5% | 2016 | $25,389 | $-2,431 | -9.6% |
