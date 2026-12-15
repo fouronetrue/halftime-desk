@@ -34,11 +34,16 @@ this service's variables, the kill switch off and its self-test passed in this p
 1c, posted, read back and cancelled; the worker runs it once the switches are on and every ten minutes until it
 passes). The GitHub Actions backup never carries the trade key.
 
+The worker's own alarm (Health, Dec 14): a pass that raises is retried within the minute; three in a row over two
+minutes is a DESK DOWN push with the error and the line of code, repeated hourly, and DESK BACK when one gets
+through. A scoreboard ESPN does not answer for in ten minutes and a game stepped over on an error are pushes
+too. The heartbeat's note leads with DOWN or WARN in the same words, and the app shows that instead of Watching.
+
 Env: SUPABASE_URL, SUPABASE_SECRET_KEY, NTFY_TOPIC, KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY (the last two optional),
      TRADE_ENABLED, KALSHI_TRADE_KEY_ID, KALSHI_TRADE_PRIVATE_KEY (live orders only).
 """
-import os, sys, time, json, signal, hashlib, datetime as dt
-import watch, store, portfolio, held, trade
+import os, sys, time, json, signal, hashlib, traceback, datetime as dt
+import watch, store, portfolio, held, trade, feeds
 
 FAST, LIVE, IDLE = 5, 60, 300
 STATE_ID, ARCHIVE_ID, PREGAME_ID = 'worker', 'worker_archive', 'pregame'
@@ -49,6 +54,12 @@ PREGAME_EVERY = 60   # seconds: the pregame row at least this often, so its read
 RETRY_GAP = 30       # seconds after a failed state write before the next try (a down database is not hammered)
 FEE_CHECK = 6 * 3600 # seconds between reads of Kalshi's fee record for the total series (watch.Desk.fee_check)
 PILOT_CHECK = 600    # seconds between tries of the pilot's self-test while it has not passed (trade.Trader.preflight)
+# The worker's own alarm (Health): how long it may fail before the phone hears, and how often it says so again.
+DOWN_PASSES = 3      # passes in a row that raised before DESK DOWN goes out
+DOWN_SECONDS = 120   # and at least this long since the first of them (a blip is not an outage)
+DOWN_AGAIN = 3600    # seconds between reminders while it stays down
+FEED_SECONDS = 600   # a sport's scoreboard missing this long is a push
+FAULT_PUSHES = 6     # the most "stepped over a game" pushes in 24 hours; the rest stay in the log and the status line
 # Game fields rewritten on (nearly) every pass that nothing needs after a restart: the next pass reads them again.
 # A change to these alone is not a reason to write the state. (The pregame line's own 'at' stamp is the same
 # kind of field: see durable_view.) A field missing here only means more writes, never a lost one.
@@ -107,6 +118,129 @@ def finished(rec):
     if rec.get('phase') != 'post':
         return False
     return bool(rec.get('settled')) or not any(rec.get(k) for k in ('half_at', 'half_at_q3', 'slots', 'sheet', 'sheet_q3'))
+
+
+def describe(e):
+    """An exception in words safe for a push: its type, its text with any key cut out, and where in the desk's own
+    code it was raised (file, line, function)."""
+    tb = traceback.extract_tb(e.__traceback__)
+    here = os.path.dirname(os.path.abspath(__file__))
+    own = [f for f in tb if os.path.dirname(os.path.abspath(f.filename)) == here]
+    at = (own or tb or [None])[-1]
+    loc = f' ({os.path.basename(at.filename)}:{at.lineno} {at.name})' if at else ''
+    return f'{type(e).__name__}: {feeds.scrub(e)}'[:180] + loc
+
+
+def et_clock(t):
+    """A wall-clock time for a push: 'Sat 9:52 PM ET'."""
+    d = dt.datetime.fromtimestamp(t, feeds.ET)
+    return d.strftime('%a ') + d.strftime('%I:%M %p').lstrip('0') + ' ET'
+
+
+class Health:
+    """Whether the worker is doing its job, said out loud.
+
+    The heartbeat used to say one thing: the loop is alive. From 9:52 PM ET on Dec 12, 2026 the loop was alive and
+    the desk wrote nothing: no game row, no priced half, no alert for two days (all of the Dec 13 NFL slate). The
+    app said Watching the whole time, and whatever was wrong was written only to a log nobody was reading.
+    Now the worker tells the phone and the app:
+      DESK DOWN    passes failing DOWN_PASSES in a row for DOWN_SECONDS: high priority, with the error and where
+                   it was raised, again every DOWN_AGAIN while it lasts, and DESK BACK when a pass gets through
+      a scoreboard missing for FEED_SECONDS (ESPN not answering for a sport): one push, and one when it returns
+      a game stepped over on an error (watch.Desk.fault): one push per distinct fault, at most FAULT_PUSHES a day
+    and note() puts the same at the front of the heartbeat's note, which the app shows in place of Watching.
+    These go out whatever read_push says: plays only is about reads, and this is the desk saying it cannot see."""
+
+    def __init__(self):
+        self.fails = 0            # passes in a row that raised
+        self.fail_since = None    # when the first of them did
+        self.error = None         # the newest one, in words (describe)
+        self.down_said = None     # when DESK DOWN last went out; None while the phone has no reason to think it is down
+        self.ok_at = None         # the last pass that ran to its end
+        self.feed_since = {}      # sport -> when its scoreboard first went missing in this stretch
+        self.feed_said = set()    # sports the phone has been told are missing
+        self.fault_said = {}      # fault signature -> when it was pushed
+        self.faults = []          # the last pass's stepped-over games, for the note
+
+    def after_pass(self, desk, exc, now=None):
+        """Once per pass, with the exception the pass raised (None when it ran to the end). Returns the pushes to
+        send as (title, body, priority, tags)."""
+        now = time.time() if now is None else now
+        out = []
+        if exc is not None:
+            self.fails += 1
+            self.fail_since = self.fail_since or now
+            self.error = describe(exc)
+            self.faults = []
+            due = self.down_said is None or now - self.down_said >= DOWN_AGAIN
+            if self.fails >= DOWN_PASSES and now - self.fail_since >= DOWN_SECONDS and due:
+                again = self.down_said is not None
+                self.down_said = now
+                out.append((f"DESK DOWN{' (still)' if again else ''}: the watcher is failing",
+                            f"Every pass since {et_clock(self.fail_since)} has failed ({self.fails} in a row), so no game is being read, "
+                            f"priced or pushed.\n\n{self.error}\n\nSend this to Claude. The app's Today screen shows the same line until it clears.",
+                            'high', 'rotating_light'))
+            return out
+        if self.down_said is not None:
+            out.append(('DESK BACK: the watcher is reading games again',
+                        f"A pass got through at {et_clock(now)} after failing since {et_clock(self.fail_since or now)}. "
+                        f"Halftimes in that stretch were not read; anything still at the break is being priced now.",
+                        'high', 'white_check_mark'))
+        self.fails, self.fail_since, self.error, self.down_said, self.ok_at = 0, None, None, None, now
+        # scoreboards: a sport ESPN has not answered for
+        gone, back = [], []
+        for sport in desk.cfg.get('sports') or []:
+            f = (getattr(desk, 'feeds', None) or {}).get(sport)
+            if f is None:
+                continue
+            if f.get('ok'):
+                self.feed_since.pop(sport, None)
+                if sport in self.feed_said:
+                    self.feed_said.discard(sport)
+                    back.append(sport)
+            else:
+                since = self.feed_since.setdefault(sport, now)
+                if now - since >= FEED_SECONDS and sport not in self.feed_said:
+                    self.feed_said.add(sport)
+                    gone.append((sport, since, f.get('err')))
+        if gone:
+            names = ', '.join(sp.upper() for sp, _, _ in gone)
+            out.append((f'DESK: no {names} scoreboard',
+                        f"ESPN has not answered for {names} since {et_clock(min(t for _, t, _ in gone))}, so those games are not being read. "
+                        f"The other sports are unaffected. The desk keeps asking and says so when it is back.\n\n{gone[0][2] or ''}".rstrip(),
+                        'high', 'rotating_light'))
+        if back:
+            out.append((f"DESK: {', '.join(sp.upper() for sp in back)} scoreboard is back", 'ESPN is answering again and those games are being read.', 'default', 'white_check_mark'))
+        # games stepped over on an error
+        self.faults = list(getattr(desk, 'errors', None) or [])
+        for sig in [k for k, t in self.fault_said.items() if now - t > 86400]:
+            del self.fault_said[sig]
+        fresh = []
+        for err in self.faults:
+            sig = (err.get('game_id'), err.get('where'), err.get('error'), err.get('at'))
+            if sig not in self.fault_said and len(self.fault_said) < FAULT_PUSHES:
+                self.fault_said[sig] = now
+                fresh.append(err)
+        if fresh:
+            lines = [f"{(e.get('sport') or '').upper()} {e.get('game') or e.get('where')}: {e.get('error')} ({e.get('at')})".strip() for e in fresh[:4]]
+            out.append((f"DESK: stepped over {len(fresh)} {'game' if len(fresh) == 1 else 'things'} on an error",
+                        'The rest of the slate is being read as usual. What was skipped is tried again on every pass:\n\n' + '\n'.join(lines)
+                        + '\n\nSend this to Claude.', 'default', 'warning'))
+        return out
+
+    def note(self, now=None):
+        """The front of the heartbeat's note: 'DOWN ...' while passes are failing, 'WARN ...' for a missing
+        scoreboard or a stepped-over game, '' when all is well. The app's Today line reads the first word."""
+        now = time.time() if now is None else now
+        if self.fails:
+            return f"DOWN since {et_clock(self.fail_since or now)}, {self.fails} passes failed: {self.error} | "
+        warn = []
+        if self.feed_since:
+            warn.append('no ' + ', '.join(sp.upper() for sp in sorted(self.feed_since)) + ' scoreboard since ' + et_clock(min(self.feed_since.values())))
+        if self.faults:
+            e = self.faults[0]
+            warn.append(f"{len(self.faults)} stepped over on an error, first {e.get('game') or e.get('where')}: {e.get('error')}")
+        return ('WARN ' + '; '.join(warn) + ' | ') if warn else ''
 
 
 class Saver:
@@ -247,16 +381,27 @@ def main():
     last_sync, last_held, last_refresh, last_fees, last_pilot, passes = 0.0, 0.0, 0.0, 0.0, 0.0, 0
     killed = False
     saver = Saver()
+    health = Health()
     while not _stop:
         started = time.time()
         desk._events = {}
+        failed = None
         try:
             desk.run_pass()
-        except Exception as e:   # one bad pass never kills the worker
-            print(f'pass failed: {e}', flush=True)
+        except Exception as e:   # one bad pass never kills the worker, and never again goes unsaid (Health)
+            failed = e
+            print(f'pass failed: {describe(e)}\n' + feeds.scrub_lines(traceback.format_exc()), flush=True)
+        try:
+            for title, body, pri, tags in health.after_pass(desk, failed):
+                watch.notify.push(title, body, pri, tags)
+                print(f'{watch.now_iso()} pushed {title}', flush=True)
+        except Exception as e:   # the alarm itself must not stop the watch
+            print(f'health push failed: {e}', flush=True)
         wait = pace(desk)
+        if failed is not None or any(not f.get('ok') for f in (getattr(desk, 'feeds', None) or {}).values()):
+            wait = min(wait, LIVE)   # a failed pass, or a scoreboard that did not answer, is tried again within the minute, not in five
         ph = desk.phases or {}
-        note = f"{sum(ph.values())} games: " + ', '.join(f'{k} {v}' for k, v in sorted(ph.items())) + f'; next pass {wait}s'
+        note = health.note() + f"{sum(ph.values())} games: " + ', '.join(f'{k} {v}' for k, v in sorted(ph.items())) + f'; next pass {wait}s'
         try:
             saver.after_pass(desk.state, note)
         except Exception as e:   # a failed save never stops the watch; the next pass tries again

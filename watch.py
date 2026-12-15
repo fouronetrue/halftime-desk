@@ -12,7 +12,7 @@ Usage:
   python watch.py --once          # single pass, no in-run polling
   python watch.py --fixtures DIR  # run against saved JSON instead of the network (tests)
 """
-import os, sys, json, csv, time, argparse, datetime as dt
+import os, sys, json, csv, time, argparse, traceback, datetime as dt
 import engine, feeds, notify, store, weather
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -74,6 +74,8 @@ CENTER_2H_RANGE = {'nba': (70, 160), 'nfl': (6, 60), 'cfb': (8, 90), 'cbb': (45,
 CENTER_Q4_RANGE = {'nba': (30, 95)}    # the same for the points left at the end of the third (a 4th quarter plus the overtime chance)
 EVAL_WRITE_GAP = {'cbb': 60}           # seconds between priced rows written to Supabase for a sport, whatever the quotes do (see db_eval)
 NOT_PUSHED = 'app only, not pushed'    # the channels text of an alert that was recorded and never sent to the phone (read_push 'app')
+PRE_MAX_HOURS = 24      # a pregame line last read longer than this before the listed start is not the line the game started at (Desk.pre_stale)
+ODDS_ASKS_PER_PASS = 10 # ESPN odds-endpoint lookups in one pass (one request a game, 8 s at worst): a new board of unlined games is spread over passes
 
 
 def snap_row(ts, g, ev, strike, q, phase):
@@ -126,12 +128,45 @@ class Desk:
         self.trader = None   # trade.Trader when this process plans auto orders (the worker; a plain run never does)
         self._poly = {}      # game id -> time of the last Polymarket read, so a break reads it every 15 s, not every pass
         self._venue_ok = True   # False after the first failed venue_quotes write (table missing), so the log is not spammed
+        self._today = {}     # sport -> dict(day, at, games): today's scoreboard asked for by date while ESPN's undated one still shows yesterday
+        self.feeds = {}      # sport -> dict(ok, n or err): what each scoreboard did on the last pass (worker.Health reads it)
+        self.errors = []     # what raised inside the last pass and was stepped over (fault): dicts of sport, game, where, error, at
+        self._faults = set() # faults already printed in full, so a game that raises on every 5-second pass logs its traceback once
+        self._odds_asks = 0  # ESPN odds-endpoint lookups made in this pass (capture_pregame), capped at ODDS_ASKS_PER_PASS
 
     # ---- feeds (fixture-aware) ----
     def games(self, sport):
         if self.fixtures:
             return feeds.parse_espn(load_json(os.path.join(self.fixtures, f'espn_{sport}.json'), {}), sport)
-        return feeds.espn_games(sport)
+        games, day = feeds.espn_board(sport)
+        return self.with_today(sport, games, day) if sport in feeds.DAILY else games
+
+    def with_today(self, sport, games, day):
+        """A one-day scoreboard (the NBA, college basketball) with today's games added while ESPN's undated board
+        is still on yesterday. That board moves to the new day at about 11 AM ET, which is fine for a 7 PM tip and
+        too late for a 10 or 11 AM one: the game was first seen after it tipped, so it had no pregame line and was
+        never priced. So from 5 AM ET (feeds.slate_day: the night before is over) until the undated board catches
+        up, today's board is asked for by date and its games are read like any others: lined before the tip, on
+        Today in the morning, priced at the half. Asked once a minute, and on every pass once one of its games is
+        in play or inside ten minutes of its tip. A failed read keeps the last good one, and the undated board
+        stands either way."""
+        today = feeds.slate_day()
+        if day == today:
+            self._today.pop(sport, None)
+            return games
+        now = time.time()
+        c = self._today.get(sport)
+        if c and c['day'] != today:
+            c = None
+        hot = bool(c) and any(x['state'] == 'in' or (x['state'] == 'pre' and (feeds._minutes_since(x.get('start_utc')) or -999) > -10) for x in c['games'])
+        if not c or hot or now - c['at'] >= 60:
+            try:
+                c = dict(day=today, at=now, games=feeds.espn_games(sport, today.replace('-', '')))
+                self._today[sport] = c
+            except Exception as e:
+                print(f"espn {sport} {today} by date unavailable: {feeds.scrub(e)}")
+        have = {g['id'] for g in games}
+        return games + [g for g in (c['games'] if c else []) if g['id'] not in have]
 
     def events(self, sport, kind):
         key = (sport, kind)
@@ -237,7 +272,71 @@ class Desk:
                 self.trader.bank = float(bank)
             print(f"bankroll set to ${bank} from the Kalshi balance (was ${prev:.0f}); caps follow it")
 
-    # ---- one pass over both sports ----
+    # ---- one pass over every sport ----
+    def fault(self, sport, g, where, e):
+        """Something inside the pass raised. It is written down and the pass goes on with the next game or step.
+        Until Dec 14, 2026 one exception anywhere in a pass ended the pass: no game after it was read, and the
+        games mirror, which runs last, never ran at all. From 9:52 PM ET on Dec 12 the worker wrote nothing (no
+        game row, no priced half, no alert) while its heartbeat kept ticking: two days, 13 NFL games, 36 college
+        basketball and 6 NBA on Dec 13 alone, with the app still saying Watching. Whatever stopped it was written
+        only to the worker's own log. A game that raises is skipped on that pass and tried again on the next;
+        everything else is read, priced and mirrored as usual, and the worker pushes what is in self.errors to
+        the phone (worker.Health), so the next thing that stops a game names itself."""
+        tb = traceback.extract_tb(e.__traceback__)
+        own = [f for f in tb if os.path.dirname(os.path.abspath(f.filename)) == HERE]
+        at = (own or tb or [None])[-1]
+        loc = f'{os.path.basename(at.filename)}:{at.lineno} {at.name}' if at else ''
+        err = dict(sport=sport, game=(g or {}).get('short'), game_id=(g or {}).get('id'), where=where,
+                   error=f'{type(e).__name__}: {feeds.scrub(e)}'[:200], at=loc)
+        self.errors.append(err)
+        sig = (err['game_id'], where, err['error'], loc)
+        if sig in self._faults:
+            return
+        if len(self._faults) > 500:
+            self._faults.clear()
+        self._faults.add(sig)
+        print(f"FAULT in {where}{' ' + sport if sport else ''}{' ' + err['game'] if err['game'] else ''}: {err['error']} ({loc}); stepped over, the pass goes on\n"
+              + feeds.scrub_lines(''.join(traceback.format_exception(type(e), e, e.__traceback__))), flush=True)
+
+    def one_game(self, sport, g, rec):
+        """One game's turn in the pass. True when the game is at or near a break (the pass is 'active')."""
+        feeds.note_clock(g, rec)
+        ph = feeds.phase(g)
+        # a break ESPN reports before it could have happened (the end of the first as the half, the start
+        # of the third as its end) is not a break: the label and the pacing stay with the quarter
+        if ph == 'half' and (feeds.break_too_early(g, rec, 'half') or not feeds.period_played(g, feeds.half_period(sport), rec)):
+            ph = 'approaching'
+        elif ph == 'q3end' and (feeds.break_too_early(g, rec, 'q3') or not feeds.period_played(g, 3, rec)):
+            ph = 'approaching3'
+        rec['last_seen'] = now_iso()
+        rec['phase'] = ph
+        self.phases[ph] = self.phases.get(ph, 0) + 1
+        if ph == 'pre' and g['start_utc'] and (self.next_kick is None or g['start_utc'] < self.next_kick):
+            self.next_kick = g['start_utc']
+        active = ph in ('half', 'early3', 'q3end', 'early4', 'approaching', 'approaching3')   # a break is on or minutes away: poll fast
+        try:
+            if ph == 'pre':
+                self.capture_pregame(g, rec)
+            elif rec.get('pre_ladder'):
+                self.close_ladder(g, rec)   # the first pass after the kick: the last pregame ladder is the close
+            if ph in ('half', 'early3'):
+                self.evaluate(g, rec)
+            elif ph in ('q3end', 'early4'):
+                self.evaluate_q3(g, rec)
+            elif ph == 'post':
+                try:
+                    self.settle(g, rec)
+                except Exception as e:  # grading must never block the watch
+                    print(f"settle {g.get('short')} failed: {e}")
+        except Exception as e:
+            self.fault(sport, g, 'the game', e)
+        if self.trader and ph not in ('pre', 'post'):
+            try:
+                self.watch_orders(g, rec, ph)
+            except Exception as e:   # the order log never blocks the watch
+                print(f"orders {g.get('short')}: {e}")
+        return active
+
     def run_pass(self):
         active = False
         seen = []
@@ -247,95 +346,73 @@ class Desk:
             print(f'bankroll sync failed: {e}')
         self.phases, self.next_kick = {}, None   # read by worker.py to pick its polling pace
         self._pre_snaps = []
+        self.feeds, self.errors = {}, []         # read by worker.py to say when a scoreboard is missing or a game was stepped over
+        self._odds_asks = 0
         for sport in self.cfg['sports']:
             try:
                 games = self.games(sport)
             except Exception as e:
-                print(f'espn {sport} unavailable: {e}')
+                print(f'espn {sport} unavailable: {feeds.scrub(e)}')
+                self.feeds[sport] = dict(ok=False, err=feeds.scrub(e)[:160])
                 continue
+            self.feeds[sport] = dict(ok=True, n=len(games))
             for g in games:
                 self.state['games'].setdefault(g['id'], dict(sport=sport, name=g['name'], date=g['date_et'], first_seen=now_iso()))
-            self.restore_pregame([g for g in games if feeds.phase(g) not in ('pre', 'post')])
+            try:
+                self.restore_pregame([g for g in games if feeds.phase(g) not in ('pre', 'post')])
+            except Exception as e:
+                self.fault(sport, None, 'the pregame restore', e)
             try:
                 self.odds_lines(sport, games)
             except Exception as e:   # a sharp line is a bonus, never a reason to miss a pass
-                print(f'odds api {sport} failed: {e}')
+                print(f'odds api {sport} failed: {feeds.scrub(e)}')
             for g in games:
                 rec = self.state['games'][g['id']]
-                feeds.note_clock(g, rec)
-                ph = feeds.phase(g)
-                # a break ESPN reports before it could have happened (the end of the first as the half, the start
-                # of the third as its end) is not a break: the label and the pacing stay with the quarter
-                if ph == 'half' and (feeds.break_too_early(g, rec, 'half') or not feeds.period_played(g, feeds.half_period(sport), rec)):
-                    ph = 'approaching'
-                elif ph == 'q3end' and (feeds.break_too_early(g, rec, 'q3') or not feeds.period_played(g, 3, rec)):
-                    ph = 'approaching3'
-                rec['last_seen'] = now_iso()
-                rec['phase'] = ph
-                self.phases[ph] = self.phases.get(ph, 0) + 1
-                if ph == 'pre' and g['start_utc'] and (self.next_kick is None or g['start_utc'] < self.next_kick):
-                    self.next_kick = g['start_utc']
-                if ph == 'pre':
-                    self.capture_pregame(g, rec)
-                elif rec.get('pre_ladder'):
-                    self.close_ladder(g, rec)   # the first pass after the kick: the last pregame ladder is the close
-                if ph in ('half', 'early3'):
-                    active = True
-                    self.evaluate(g, rec)
-                elif ph in ('q3end', 'early4'):
-                    active = True
-                    self.evaluate_q3(g, rec)
-                elif ph in ('approaching', 'approaching3'):
-                    active = True   # a break is minutes away: poll fast, and read nothing as a pregame line
-                elif ph == 'post':
-                    try:
-                        self.settle(g, rec)
-                    except Exception as e:  # grading must never block the watch
-                        print(f"settle {g.get('short')} failed: {e}")
-                if self.trader and ph not in ('pre', 'post'):
-                    try:
-                        self.watch_orders(g, rec, ph)
-                    except Exception as e:   # the order log never blocks the watch
-                        print(f"orders {g.get('short')}: {e}")
+                try:
+                    active = self.one_game(sport, g, rec) or active
+                except Exception as e:   # the phase read itself: the game is still mirrored below with what is known
+                    self.fault(sport, g, 'the game', e)
                 seen.append((g, rec))
-        self.prune()
-        self.db_games(seen)
-        if self._pre_snaps and store.enabled():   # after db_games, so every game row exists first
-            # one row per (time, game, strike) in the batch: a pre60 ladder and the near-strike history read at the
-            # same instant would collide on the key, and the labelled row is the one to keep
-            uniq = {}
-            for r in sorted(self._pre_snaps, key=lambda r: r['phase'] != 'pre'):   # plain history first, the labelled rows win
-                uniq[(r['taken_at'], r['game_id'], r['strike'])] = r
-            store.write('quote_snapshots', list(uniq.values()), on_conflict='taken_at,game_id,strike')
+        # Each closing step on its own: a failed prune must not cost the games mirror, nor the mirror the snapshots.
+        for where, step in (('the prune', self.prune), ('the games mirror', lambda: self.db_games(seen)), ('the pregame snapshots', self.write_pre_snaps)):
+            try:
+                step()
+            except Exception as e:
+                self.fault(None, None, where, e)
         return active
+
+    def write_pre_snaps(self):
+        """The pregame quote rows this pass collected, after db_games so every game row exists first."""
+        if not (self._pre_snaps and store.enabled()):
+            return
+        # one row per (time, game, strike) in the batch: a pre60 ladder and the near-strike history read at the
+        # same instant would collide on the key, and the labelled row is the one to keep
+        uniq = {}
+        for r in sorted(self._pre_snaps, key=lambda r: r['phase'] != 'pre'):   # plain history first, the labelled rows win
+            uniq[(r['taken_at'], r['game_id'], r['strike'])] = r
+        store.write('quote_snapshots', list(uniq.values()), on_conflict='taken_at,game_id,strike')
 
     # ---- Supabase mirror: the same facts the CSVs and state.json hold, one request per table per pass ----
     def db_games(self, seen):
         """Upsert the games this pass saw. A game is sent when anything about it changed, and at least every
-        ten minutes so last_seen stays fresh."""
+        ten minutes so last_seen stays fresh. A row counts as sent only once Supabase took it: a write that failed
+        is tried again in 30 seconds, not in ten minutes."""
         if not store.enabled():
             return
         lined, unlined, now = [], [], time.time()
+        hashes = {}
         for g, rec in seen:
-            pre, half, post = rec.get('pre') or {}, rec.get('half') or {}, g['state'] == 'post'
-            row = dict(id=g['id'], sport=g['sport'], name=g['name'], short=g['short'], date_et=g['date_et'], start_utc=g['start_utc'],
-                       away_abbr=g['away']['abbr'], home_abbr=g['home']['abbr'],
-                       away_name=g['away']['short'] or g['away']['abbr'], home_name=g['home']['short'] or g['home']['abbr'],
-                       kalshi_total_event=rec.get('kalshi_total_event'), phase=rec.get('phase'), status=g['status'],
-                       half_away=half.get('away'), half_home=half.get('home'), half_at=rec.get('half_at'),
-                       final_away=g['away']['score'] if post else None, final_home=g['home']['score'] if post else None,
-                       first_seen=rec.get('first_seen'),
-                       away_score=g['away']['score'], home_score=g['home']['score'], period=g['period'], clock=g['clock'], detail=g['detail'])
-            if pre.get('total'):
-                row.update(pre_total=pre.get('total'), pre_home_spread=pre.get('home_spread'), pre_source=pre.get('source'), pre_at=pre.get('at'))
-                if pre.get('books'):   # every book's close and ESPN's number beside the line used (supabase/008_pre_books.sql)
-                    row['pre_books'] = dict(pre['books'], espn=pre.get('espn'))
+            try:
+                row = self.game_row(g, rec)
+            except Exception as e:   # one game's row must not cost every other game its row
+                self.fault(g.get('sport'), g, 'the games mirror', e)
+                continue
             h = hash(json.dumps(row, sort_keys=True, default=str))
             prev = self._db_games.get(g['id'])
             if prev and prev[0] == h and now - prev[1] < 600:
                 continue
-            self._db_games[g['id']] = (h, now)
-            (lined if pre.get('total') else unlined).append(dict(row, last_seen=rec.get('last_seen'), updated_at=now_iso()))
+            hashes[g['id']] = h
+            (lined if 'pre_total' in row else unlined).append(dict(row, last_seen=rec.get('last_seen'), updated_at=now_iso()))
         # One write per sport and per shape. A game with no pregame line on record sends no pre_* columns at all,
         # and a game whose line has no book closes sends no pre_books, so a watcher that lost its state (or first
         # saw the game in play) never nulls out what the other watcher captured before kickoff. Every row in one
@@ -347,7 +424,45 @@ class Desk:
             for batch in (lined, unlined):
                 mine = [r for r in batch if r['sport'] == sport]
                 for keys in sorted({tuple(sorted(r)) for r in mine}):
-                    store.write('games', [r for r in mine if tuple(sorted(r)) == keys], on_conflict='id')
+                    rows = [r for r in mine if tuple(sorted(r)) == keys]
+                    sent = rows if store.write('games', rows, on_conflict='id') else []
+                    if not sent and len(rows) > 1 and 400 <= int((getattr(store, 'last_error', None) or {}).get('status') or 0) < 500:
+                        # Supabase turned the batch down (one row it will not take): send the rows one at a time,
+                        # so one bad row costs one game and not the sport. A network failure is not split: every
+                        # row would fail the same way, slowly.
+                        sent = [r for r in rows if store.write('games', [r], on_conflict='id')]
+                        print(f"supabase games: a {sport} batch of {len(rows)} was turned down; sent one by one, {len(sent)} went through")
+                    ok = {r['id'] for r in sent}
+                    for r in rows:
+                        # a row that did not go is remembered as sent 9.5 minutes ago, so it is tried again in 30 seconds
+                        self._db_games[r['id']] = (hashes[r['id']], now if r['id'] in ok else now - 570)
+
+    def game_row(self, g, rec):
+        """One game as the games table holds it (without the two stamps db_games adds)."""
+        pre, half, post = rec.get('pre') or {}, rec.get('half') or {}, g['state'] == 'post'
+        row = dict(id=g['id'], sport=g['sport'], name=g['name'], short=g['short'], date_et=g['date_et'], start_utc=g['start_utc'],
+                   away_abbr=g['away']['abbr'], home_abbr=g['home']['abbr'],
+                   away_name=g['away']['short'] or g['away']['abbr'], home_name=g['home']['short'] or g['home']['abbr'],
+                   kalshi_total_event=rec.get('kalshi_total_event'), phase=rec.get('phase'), status=g['status'],
+                   half_away=half.get('away'), half_home=half.get('home'), half_at=rec.get('half_at'),
+                   final_away=g['away']['score'] if post else None, final_home=g['home']['score'] if post else None,
+                   first_seen=rec.get('first_seen'),
+                   away_score=g['away']['score'], home_score=g['home']['score'], period=g['period'], clock=g['clock'], detail=g['detail'])
+        # A watcher that never read this game's half sends no half columns, and one that never matched its
+        # Kalshi market sends no ticker: the same rule as the pregame line below. The backup first sees most
+        # games after they are final, and its nulls wiped the half score, the half time and the market the
+        # worker had written (every Dec 12 college and NBA row, at 12:45 AM on Dec 13), which also took the
+        # priced line off Today's finals. A read this watcher scratched is still sent as empty: it knows.
+        if not half and not rec.get('half_at') and not rec.get('scratched'):
+            for k in ('half_away', 'half_home', 'half_at'):
+                row.pop(k)
+        if not rec.get('kalshi_total_event'):
+            row.pop('kalshi_total_event')
+        if pre.get('total'):
+            row.update(pre_total=pre.get('total'), pre_home_spread=pre.get('home_spread'), pre_source=pre.get('source'), pre_at=pre.get('at'))
+            if pre.get('books'):   # every book's close and ESPN's number beside the line used (supabase/008_pre_books.sql)
+                row['pre_books'] = dict(pre['books'], espn=pre.get('espn'))
+        return row
 
     def db_pregame(self, ids):
         """The pregame line columns of the games table for these ids, keyed by id. Under --fixtures the rows come
@@ -371,7 +486,10 @@ class Desk:
         need = []
         for g in games:
             rec = self.state['games'][g['id']]
-            if (rec.get('pre') or {}).get('total') or now - float(rec.get('pre_asked') or 0) < 120:
+            own = rec.get('pre') or {}
+            # a line of this watcher's own that went stale (it was not reading in the day before the start) is
+            # asked about too: the other watcher may have read the line closer to the start
+            if (own.get('total') and not self.pre_stale(g, own)) or now - float(rec.get('pre_asked') or 0) < 120:
                 continue
             need.append(g)
         if not need:
@@ -386,8 +504,26 @@ class Desk:
             pre = dict(total=float(row['pre_total']), source=row.get('pre_source'), at=row.get('pre_at'), restored=now_iso())
             if row.get('pre_home_spread') is not None:
                 pre['home_spread'] = float(row['pre_home_spread'])
+            if (rec.get('pre') or {}).get('total') and self.pre_stale(g, pre):
+                continue   # the table's line is no fresher than the stale one on record
             rec['pre'] = pre
             print(f"{g['short']}: pregame line restored from the games table (o/u {pre['total']}, spread {pre.get('home_spread')})")
+
+    def pre_stale(self, g, pre):
+        """Why the pregame line on record cannot price this game, or None. The line is refreshed on every pass
+        until the start, so in a working desk its last read sits within minutes of it (the longest gap behind any
+        priced game through Dec 9, 2026 is 17 hours, a line ESPN stopped listing). A line last read more than
+        PRE_MAX_HOURS before the start means the desk was not reading in the day before the game, and what it
+        has is an old number, not the line the game started at: the worker that came back on Dec 14 held Monday
+        night's total as it stood on Saturday evening. Such a game is not priced unless the games table holds a
+        line read inside the day (restore_pregame asks)."""
+        try:
+            at = dt.datetime.fromisoformat(str(pre.get('at')).replace('Z', '+00:00'))
+            start = dt.datetime.fromisoformat(str(g.get('start_utc')).replace('Z', '+00:00'))
+            hours = (start - at).total_seconds() / 3600
+        except Exception:
+            return None
+        return f'the pregame line on record was last read {hours:.0f} hours before the start' if hours > PRE_MAX_HOURS else None
 
     def db_eval(self, ts, g, rec, m, total, spread, quotes, rows, sug, ev, sizing, held=None, score=None):
         """One suggestions row (the halftime_log row plus the full ranked singles and middles) and one
@@ -476,7 +612,9 @@ class Desk:
             pre.update(total=total, source='espn', at=now_iso())
             if spread is not None:
                 pre['home_spread'] = spread
-        if (not pre.get('total') or pre.get('home_spread') is None) and not self.fixtures and time.time() - float(rec.get('odds_asked') or 0) > 1800:
+        if ((not pre.get('total') or pre.get('home_spread') is None) and not self.fixtures and time.time() - float(rec.get('odds_asked') or 0) > 1800
+                and self._odds_asks < ODDS_ASKS_PER_PASS):
+            self._odds_asks += 1   # each lookup is a request made inside the pass: a board of unlined games must not hold up a half
             rec['odds_asked'] = round(time.time())   # the odds endpoint is tried every 30 minutes until the line shows up
             s2, t2 = feeds.espn_odds_endpoint(g['sport'], g['id'])
             if t2 and not pre.get('total'):
@@ -991,6 +1129,12 @@ class Desk:
             if not rec.get('noted_no_line'):
                 print(f"{g['short']}: no pregame line on record, skipping (a line is never read once the game is on)")
                 rec['noted_no_line'] = True
+            return
+        stale = self.pre_stale(g, pre)
+        if stale:
+            if not rec.get('noted_stale_line'):
+                print(f"{g['short']}: {stale}, not the line it started at: skipping")
+                rec['noted_stale_line'] = True
             return
         if spread is None:
             if not rec.get('noted_no_spread'):
@@ -1714,6 +1858,52 @@ def scorecard(path=RESULTS_PATH, rows=None):
     return '\n'.join(out)
 
 
+WORKER_QUIET = 20 * 60   # seconds without a heartbeat before the backup calls the worker down (its slowest pace is one pass every 5 minutes)
+WATCHDOG_AGAIN = 2 * 3600
+
+
+def worker_check(state, now=None):
+    """The backup's look at the always-on worker, once per run: the worker's heartbeat row says when it last ran
+    a pass and, since Dec 14, 2026, whether its passes are failing (worker.Health puts DOWN at the front of the
+    note). A worker that has gone quiet cannot say so itself, so the backup does: one high-priority push when
+    the heartbeat is older than WORKER_QUIET or reads DOWN, again every WATCHDOG_AGAIN while it lasts, and one
+    when a quiet worker is back. state['watchdog'] carries what was said between runs. Returns the line it
+    prints (the Actions log is public: the note is already scrubbed of keys by the worker)."""
+    if not store.enabled():
+        return 'worker: not checked (no Supabase keys)'
+    rows = store.read('desk_state', {'select': 'last_beat,note', 'id': 'eq.worker'})
+    if not rows:
+        return 'worker: the heartbeat row could not be read'
+    now = time.time() if now is None else now
+    note = str(rows[0].get('note') or '')
+    try:
+        age = now - dt.datetime.fromisoformat(str(rows[0].get('last_beat')).replace('Z', '+00:00')).timestamp()
+    except Exception:
+        age = None
+    quiet = age is None or age > WORKER_QUIET
+    failing = note.startswith('DOWN')
+    wd = state.get('watchdog') or {}
+    if quiet or failing:
+        sig = 'quiet' if quiet else 'failing'
+        if wd.get('sig') != sig or now - float(wd.get('at_s') or 0) >= WATCHDOG_AGAIN:
+            how = (f"Its last heartbeat was {'never' if age is None else f'{age / 60:.0f} minutes ago'}." if quiet
+                   else f"It is running and its passes are failing: {note.split(' | ')[0]}")
+            try:
+                notify.push('DESK DOWN: the worker is not reading games', f"{how}\n\nThe backup watcher saw this on its own run; it only runs now and then, "
+                            "so halftimes are being missed until the worker is back. Send this to Claude.", 'high', 'rotating_light')
+            except Exception as e:
+                print(f'watchdog push failed ({e})')
+            state['watchdog'] = dict(sig=sig, at_s=round(now), at=now_iso())
+    elif wd.get('sig'):
+        if wd.get('sig') == 'quiet':   # a failing worker says DESK BACK itself; one that was quiet could not have said it went
+            try:
+                notify.push('DESK BACK: the worker is running again', 'Its heartbeat is fresh again, seen by the backup watcher.', 'default', 'white_check_mark')
+            except Exception as e:
+                print(f'watchdog push failed ({e})')
+        state['watchdog'] = {}
+    return f"worker: last heartbeat {'unknown' if age is None else f'{age:.0f}s ago'}; {note or 'no note'}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--once', action='store_true')
@@ -1744,12 +1934,19 @@ def main():
         desk._events = {}
         time.sleep(desk.cfg['poll_seconds'])
     print(f"done. pushes: {len(desk.pushed)}")
+    for err in desk.errors:
+        print(f"stepped over: {err.get('sport') or ''} {err.get('game') or err.get('where')}: {err.get('error')} ({err.get('at')})")
     if not args.fixtures:
         try:   # read-only pull of balance, positions and fills into Supabase; never blocks the watch
             import portfolio
             portfolio.sync()
         except Exception as e:
             print(f'portfolio sync failed: {e}')
+        try:   # is the always-on worker alive and reading? (it cannot say so itself when it is not)
+            print(worker_check(desk.state))
+            save_json(STATE_PATH, desk.state)
+        except Exception as e:
+            print(f'worker check failed: {e}')
     print(scorecard())
 
 

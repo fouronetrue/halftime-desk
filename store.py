@@ -12,6 +12,7 @@ except ImportError:  # the engine and tests work without it
     requests = None
 
 _missing = set()   # (table, column) pairs already reported, so the schema warning prints once per run
+last_error = None  # the newest failed write: dict(table, status, text); status is None when no answer came back (a timeout, a dropped connection)
 
 
 def missing_column(text):
@@ -84,18 +85,19 @@ def write(table, rows, on_conflict=None, ignore_duplicates=False):
     if on_conflict:
         params['on_conflict'] = on_conflict
         prefer += ',resolution=' + ('ignore-duplicates' if ignore_duplicates else 'merge-duplicates')
+    global last_error
     rows = clean(rows)
     known = {m[1] for m in _missing if isinstance(m, tuple) and m[0] == table}
     if known:   # columns the schema has already said it lacks: leave them out up front, no wasted request
         rows = [{k: v for k, v in row.items() if k not in known} for row in rows]
-    err, tries = 'unknown', 0
+    err, tries, status = 'unknown', 0, None
     while tries < 3:
         tries += 1
         try:
             r = requests.post(f'{_url()}/rest/v1/{table}', params=params, data=json.dumps(rows, default=str), headers=_headers(prefer), timeout=25)
             if r.status_code < 300:
                 return True
-            err = f'HTTP {r.status_code} {r.text[:240]}'
+            err, status = f'HTTP {r.status_code} {r.text[:240]}', r.status_code
             col = missing_column(r.text) if r.status_code == 400 else None
             if col and any(col in row for row in rows):
                 # The schema is behind the code (a file in supabase/ not run yet). Write without that column rather
@@ -112,8 +114,9 @@ def write(table, rows, on_conflict=None, ignore_duplicates=False):
                     print('supabase games: the sport check does not accept this sport yet (run the newest sport migration in supabase/, 016_cbb.sql, once); until then its games, suggestions, alerts and results rows are not mirrored, the CSVs and pushes are unaffected')
                 break  # a rejected row will not get better on retry
         except Exception as e:  # network hiccup, retry
-            err = str(e)
+            err, status = str(e), None
         time.sleep(1.5 * tries)
+    last_error = dict(table=table, status=status, text=err)
     print(f'supabase {table}: write of {len(rows)} rows failed ({err})')
     return False
 

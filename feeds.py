@@ -18,6 +18,13 @@ ESPN = {
 }
 ESPN_LEAGUE = {'nfl': 'football/leagues/nfl', 'cfb': 'football/leagues/college-football', 'nba': 'basketball/leagues/nba',
                'cbb': 'basketball/leagues/mens-college-basketball'}
+# Sports whose scoreboard lists one day at a time. ESPN's undated call keeps showing yesterday until about 11 AM ET,
+# so a game that tips before then was first seen after its tip: no pregame line, never priced (21 college games
+# from Nov 3 to Dec 11, 2026, every 10 and 11 AM tip, Georgia vs Cincinnati on Thanksgiving among them). For these
+# sports the desk also asks for today's date by name until the undated board is showing it (watch.Desk.with_today).
+DAILY = ('nba', 'cbb')
+# The same scoreboards on ESPN's second host, tried once when the first does not answer.
+ESPN_HOST, ESPN_ALT_HOST = 'site.api.espn.com', 'site.web.api.espn.com'
 KALSHI = 'https://api.elections.kalshi.com/trade-api/v2'
 SERIES = {'nfl': {'total': 'KXNFLTOTAL', 'spread': 'KXNFLSPREAD'}, 'cfb': {'total': 'KXNCAAFTOTAL', 'spread': 'KXNCAAFSPREAD'},
           'nba': {'total': 'KXNBATOTAL', 'spread': 'KXNBASPREAD'}, 'cbb': {'total': 'KXNCAAMBTOTAL', 'spread': 'KXNCAAMBSPREAD'}}
@@ -102,10 +109,71 @@ def parse_espn(data, sport):
     return games
 
 
-def espn_games(sport, date_yyyymmdd=None):
+def scrub(text):
+    """Error text that is safe to show outside the worker's own log (a push, the app's status line, a public
+    Actions log): a URL's query string is cut and anything that reads like a key is starred. A failed Odds API
+    call carries the key in its URL, and the exception text quotes the URL."""
+    return ' '.join(scrub_lines(text).split())
+
+
+def scrub_lines(text):
+    """scrub() for text whose line breaks matter (a traceback)."""
+    s = re.sub(r'(?i)\b(api_?key|token|secret|signature|key)=[^&\s\'")]+', r'\1=***', str(text or ''))
+    return re.sub(r'(https?://[^\s\'"?)]+)\?[^\s\'")]*', r'\1?...', s)
+
+
+SLATE_HOUR = 5   # a slate runs from 5 AM ET to 5 AM ET (a West Coast final lands after midnight); scripts/export_desk.py cuts its files the same way
+
+
+def slate_day(now=None):
+    """The day whose games the desk is on right now, YYYY-MM-DD: today in Eastern time from 5 AM on, yesterday
+    before that. The hours after midnight belong to the night's last games; the new day's board is not asked
+    for until they are over."""
+    return ((now or clock_now()).astimezone(ET) - dt.timedelta(hours=SLATE_HOUR)).strftime('%Y-%m-%d')
+
+
+def board_day(games):
+    """The day a one-day scoreboard is showing when ESPN does not say: the Eastern date most of its games start
+    on (a tip past midnight ET still sits on the board of the day before). None for an empty board."""
+    days = {}
+    for g in games:
+        if g.get('date_et'):
+            days[g['date_et']] = days.get(g['date_et'], 0) + 1
+    return max(sorted(days), key=lambda d: days[d]) if days else None
+
+
+def espn_data(sport, date_yyyymmdd=None):
+    """The scoreboard JSON for a sport, the undated board or one day's by date. ESPN's second host is tried once
+    when the first does not answer, and believed only when what comes back is a scoreboard (an events list):
+    an empty answer from a wrong address must read as no answer, never as a day with no games."""
     url = ESPN[sport]
     params = {'dates': date_yyyymmdd} if date_yyyymmdd else None
-    return parse_espn(get_json(url, params), sport)
+    try:
+        return get_json(url, params)
+    except Exception as first:
+        try:
+            data = get_json(url.replace(ESPN_HOST, ESPN_ALT_HOST), params, tries=1)
+        except Exception:
+            raise first
+        if not isinstance(data, dict) or not isinstance(data.get('events'), list):
+            raise first
+        print(f'espn {sport}: the first host did not answer ({scrub(first)}), read from {ESPN_ALT_HOST}')
+        return data
+
+
+def espn_games(sport, date_yyyymmdd=None):
+    return parse_espn(espn_data(sport, date_yyyymmdd), sport)
+
+
+def espn_board(sport, date_yyyymmdd=None):
+    """(games, day): the scoreboard and the day it is showing, YYYY-MM-DD: ESPN's own day stamp when the board
+    carries one, else the date most of its games start on. The day is what tells the desk that the undated
+    board has not moved to today yet."""
+    data = espn_data(sport, date_yyyymmdd)
+    games = parse_espn(data, sport)
+    day = (data.get('day') or {}).get('date') if isinstance(data.get('day'), dict) else None
+    m = re.match(r'^(\d{4})-?(\d\d)-?(\d\d)', str(day or ''))
+    return games, (f'{m.group(1)}-{m.group(2)}-{m.group(3)}' if m else board_day(games))
 
 
 PERIOD_SECONDS = {'nba': 720, 'cbb': 1200}        # a quarter's clock; football 900; a college basketball half 1200
@@ -278,7 +346,7 @@ def espn_odds_endpoint(sport, game_id):
     """Fallback pregame line from ESPN's odds endpoint: (home_spread, total) or (None, None)."""
     league = ESPN_LEAGUE.get(sport, 'football/leagues/college-football')
     try:
-        data = get_json(f'https://sports.core.api.espn.com/v2/sports/{league}/events/{game_id}/competitions/{game_id}/odds', tries=1)
+        data = get_json(f'https://sports.core.api.espn.com/v2/sports/{league}/events/{game_id}/competitions/{game_id}/odds', tries=1, timeout=8)
     except Exception:
         return None, None
     items = data.get('items') or []

@@ -73,8 +73,20 @@ for table in ('games', 'suggestions', 'quote_snapshots', 'alerts', 'results'):
         unlined = [r for r in rows if 'pre_total' not in r]
         assert lined and unlined, 'expected games rows both with and without a pregame line'
         assert all(r['pre_total'] for r in lined) and not any(k.startswith('pre_') for r in unlined for k in r), 'games rows mix pre_* columns'
-        lined_keys = {tuple(sorted(k for k in r if k != 'pre_books')) for r in lined}
-        assert len(lined_keys) == 1 and len({tuple(sorted(r)) for r in unlined}) == 1, f'games rows have different keys: {keys}'
+        # The same rule for what only the watcher that read it knows (Dec 14): the half columns go out together and
+        # only from a watcher that read the half, the Kalshi ticker only once it is matched. A row never carries one
+        # of these as an empty value, which is what let the backup wipe the worker's half scores. Past those
+        # optional columns every row has the same keys.
+        HALF, OPTIONAL = ('half_away', 'half_home', 'half_at'), ('half_away', 'half_home', 'half_at', 'kalshi_total_event', 'pre_books')
+        for r in rows:
+            assert all(k in r for k in HALF) or not any(k in r for k in HALF), f'half columns split: {sorted(r)}'
+            # (a half that was read and never priced, no pregame line on record, has its score and no half_at)
+            assert r.get('half_away') is not None or 'half_away' not in r, 'a row sent an empty half'
+            assert r.get('kalshi_total_event') or 'kalshi_total_event' not in r, 'a row sent an empty Kalshi ticker'
+        assert any('half_away' in r for r in rows) and any('half_away' not in r for r in rows), 'expected rows with and without a half read'
+        lined_keys = {tuple(sorted(k for k in r if k not in OPTIONAL)) for r in lined}
+        unlined_keys = {tuple(sorted(k for k in r if k not in OPTIONAL)) for r in unlined}
+        assert len(lined_keys) == 1 and len(unlined_keys) == 1, f'games rows have different keys: {keys}'
     else:
         assert len(keys) == 1, f'{table} rows have different keys: {keys}'
     for r in rows:
