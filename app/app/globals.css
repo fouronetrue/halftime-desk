@@ -65,6 +65,12 @@ h2 { font: 600 19px/1.2 var(--cond); color: var(--dim); margin: 26px 0 10px; }
 .beat .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
 .beat.ok .dot { background: var(--win); box-shadow: 0 0 0 4px rgb(61 179 158 / 0.18); }
 .beat.late .dot { background: var(--loss); }
+.beat.down, .beat.late { color: var(--loss-text); align-items: flex-start; }
+.beat.down .dot { background: var(--loss); box-shadow: 0 0 0 4px rgb(236 90 82 / 0.22); margin-top: 6px; flex: none; }
+.beat.late .dot { margin-top: 6px; flex: none; }
+.beat.warn { color: var(--amber); align-items: flex-start; }
+.beat.warn .dot { background: var(--amber); margin-top: 6px; flex: none; }
+.empty.bad { color: var(--loss-text); border-color: var(--loss); }
 .seg { display: inline-flex; background: var(--field); border-radius: 999px; padding: 3px; margin-bottom: 6px; }
 .seg button { padding: 8px 14px; min-height: 36px; border-radius: 999px; font-size: 14px; color: var(--dim); }
 .seg button.on { background: var(--field-2); color: var(--chalk); }

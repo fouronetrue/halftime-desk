@@ -2,15 +2,13 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
-import { etDate, etDay, etTime, ago, phaseLabel, isHalfish, scoreMoved, spreadText, kalshiUrl, BREAK_MIN } from '@/lib/desk';
+import { etDate, etDay, etTime, ago, phaseLabel, isHalfish, scoreMoved, spreadText, kalshiUrl, BREAK_MIN, watcherState } from '@/lib/desk';
 import { middleOpen, freeOpen } from '@/components/HeldTotals';
 
 const SPORTS = [['all', 'All'], ['nfl', 'NFL'], ['cfb', 'CFB'], ['nba', 'NBA'], ['cbb', 'CBB']];
 
 function Heartbeat({ beat }) {
-  const age = beat?.last_beat ? (Date.now() - new Date(beat.last_beat).getTime()) / 1000 : null;
-  const state = age === null ? 'off' : age < 420 ? 'ok' : 'late';
-  const text = age === null ? 'Watcher has not checked in' : state === 'ok' ? `Watching, last look ${ago(beat.last_beat)}` : `Watcher quiet since ${ago(beat.last_beat)}`;
+  const { state, text } = watcherState(beat);
   // five quick taps show the viewport numbers (Shell's debug readout), for sizing problems in the home-screen app
   const taps = useRef([]);
   const tap = () => {
@@ -261,7 +259,9 @@ export default function Today() {
           {showFinal && done.map((g) => <GameCard key={g.id} g={g} sug={sugs[g.id]} />)}
         </section>
       )}
-      {!err && shown.length === 0 && <p className="empty">No games on today&apos;s slate yet. They appear as ESPN posts the scoreboard; the first push lands at the first halftime.</p>}
+      {!err && shown.length === 0 && (['down', 'late', 'off'].includes(watcherState(beat).state)
+        ? <p className="empty bad">The watcher is not reading games right now, so today&apos;s slate has not loaded. The line at the top says why. Send Claude a screenshot.</p>
+        : <p className="empty">No games on today&apos;s slate yet. They appear as ESPN posts the scoreboard; the first push lands at the first halftime.</p>)}
     </main>
   );
 }

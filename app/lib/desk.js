@@ -24,6 +24,19 @@ export function ago(iso, now = Date.now()) {
   return `${Math.round(s / 3600)} h ago`;
 }
 
+// What the watcher says about itself. The heartbeat's note leads with DOWN while its passes are failing and with
+// WARN when a scoreboard is missing or a game was stepped over (worker.Health). Until Dec 14, 2026 this line read
+// the heartbeat's age and nothing else, and it said Watching for two days while the worker read nothing.
+export function watcherState(beat, now = Date.now()) {
+  const age = beat?.last_beat ? (now - new Date(beat.last_beat).getTime()) / 1000 : null;
+  const head = String(beat?.note || '').split(' | ')[0];
+  if (age === null) return { state: 'off', text: 'Watcher has not checked in' };
+  if (age >= 420) return { state: 'late', text: `Watcher quiet since ${ago(beat.last_beat, now)}` };
+  if (head.startsWith('DOWN')) return { state: 'down', text: `Watcher failing ${head.slice(5)}` };
+  if (head.startsWith('WARN')) return { state: 'warn', text: `Watching, but ${head.slice(5)}` };
+  return { state: 'ok', text: `Watching, last look ${ago(beat.last_beat, now)}` };
+}
+
 // Kalshi taker fee per contract at price p (dollars), and the rounded-up fee on n contracts: engine.fee_per / order_fee
 // Kalshi's fee per share at price p (a probability): 7% x P x (1 - P) to take a price, 1.75% when a resting order
 // fills (engine.FEE_RATE and engine.MAKER_RATE; every total series the desk prices reads quadratic_with_maker_fees

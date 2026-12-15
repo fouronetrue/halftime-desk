@@ -550,6 +550,37 @@ Quotes are Kalshi asks in cents. Same engine, same PLAY/UPDATE text as the push,
 NBA, `--center` is the market's full-game line at the half (Kalshi's 50-50 line, or a sharp 2H line plus the
 halftime score); without it the model prices on its own center.
 
+## When the desk cannot see (Dec 14)
+From 9:52 PM ET on Dec 12 (the deploy of the plays-only change) to the evening of Dec 14 the worker's heartbeat
+kept ticking while the desk wrote nothing: no game row, no priced half, no alert (all 13 NFL games, 36 college
+basketball and 6 NBA on Dec 13). The app said Watching the whole time, and what stopped it was written only to
+the worker's own log. What changed so that cannot happen quietly again:
+
+- **One bad game no longer ends the pass.** A game that raises is stepped over and tried again on the next pass;
+  every other game is read, priced and mirrored (`watch.Desk.fault`). The same for a scoreboard that does not
+  answer (that sport only) and for each closing step (the prune, the games mirror, the pregame snapshots).
+- **The worker says so** (`worker.Health`). Three failed passes over two minutes is a high-priority `DESK DOWN`
+  push with the error and the line of code, repeated hourly, and `DESK BACK` when a pass gets through. A
+  scoreboard missing ten minutes is a push; a stepped-over game is one push per distinct fault, six a day at
+  most. These go out whatever `read_push` says. A failed pass is retried within the minute.
+- **The app says so.** The heartbeat's note leads with `DOWN` or `WARN` in the same words and Today shows that
+  in place of Watching (`watcherState` in `app/lib/desk.js`). An empty Today under a failing watcher says the
+  watcher is not reading, not that ESPN has no games.
+- **The backup checks the worker** on each of its runs (`watch.worker_check`): a heartbeat older than 20 minutes
+  or one that reads `DOWN` is a push from the backup, and its log prints the worker's own line.
+- **Today's basketball board is asked for by date.** ESPN's undated NBA and college boards stay on yesterday
+  until about 11 AM ET, so every 10 and 11 AM tip was first seen after it started and never priced (21 college
+  games from Nov 3 to Dec 11). From 5 AM ET until the undated board catches up, today's board is read by date
+  (`watch.Desk.with_today`). ESPN's second host is tried when the first does not answer.
+- **The games mirror keeps what the other watcher wrote.** A watcher that never read a half sends no half columns
+  and no empty ticker (the backup's nulls had been wiping the worker's), a batch Supabase turns down is sent row
+  by row, and a row that failed is tried again in 30 seconds.
+- **A stale pregame line prices nothing.** A line last read more than 24 hours before the start is not the line
+  the game started at (`watch.Desk.pre_stale`); the game is priced only if the games table holds one read inside
+  the day.
+
+`tests/health.py` pins all of it.
+
 ## What deploys the worker (Railway)
 Railway builds the worker from the `worker` branch, not from `main`. `worker release` (`.github/workflows/release.yml`)
 moves `worker` to a commit on `main` only when it changes what the worker runs (the root `.py` modules,
