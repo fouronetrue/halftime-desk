@@ -506,7 +506,7 @@
    "date": "2026-12-17",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC17SFLAC",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-17T11:18:44+00:00",
     "legs": [
@@ -542,35 +542,35 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC19SEAPHI",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:02:25+00:00",
     "legs": [
      {
-      "c": 53,
-      "k": 38.5,
+      "c": 52,
+      "k": 40.5,
       "side": "over"
      },
      {
-      "c": 55,
-      "k": 40.5,
+      "c": 53,
+      "k": 41.5,
       "side": "under"
      }
     ],
-    "line": 39.5
+    "line": 41.0
    },
    "name": "Seattle Seahawks at Philadelphia Eagles",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:02:25+00:00",
     "books": {
      "betmgm": [
       11.5,
-      39.0
+      40.5
      ],
      "betonlineag": [
       11.5,
-      39.0
+      40.5
      ],
      "betrivers": [
       11.5,
@@ -578,43 +578,47 @@
      ],
      "bovada": [
       11.5,
-      39.5
+      40.5
      ],
      "draftkings": [
       11.5,
-      39.5
+      40.5
      ],
      "fanduel": [
       11.5,
-      39.5
+      40.5
      ],
      "lowvig": [
       11.5,
-      39.0
+      40.5
      ],
      "pinnacle": [
       11.5,
-      39.5
+      40.5
      ]
     },
     "espn": [
      11.5,
-     39.5
+     40.5
     ],
     "home_spread": 11.5,
     "odds_event": "171aba127aaad3dcbe32a02fc194eb32",
     "source": "odds:pinnacle",
-    "total": 39.5
+    "total": 40.5
    },
+   "seen": {
+    "1": true
+   },
+   "snap0": "2026-12-19T22:02:25+00:00",
    "sport": "nfl"
   },
   "401873126": {
    "date": "2026-12-19",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC19CHIBUF",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 55,
@@ -632,7 +636,7 @@
    "name": "Chicago Bears at Buffalo Bills",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -3.5,
@@ -682,9 +686,9 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20ATLWAS",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 56,
@@ -702,7 +706,7 @@
    "name": "Atlanta Falcons at Washington Commanders",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -5.0,
@@ -717,7 +721,7 @@
       41.5
      ],
      "bovada": [
-      -5.5,
+      -5.0,
       42.0
      ],
      "draftkings": [
@@ -752,38 +756,38 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20BALPIT",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 52,
+      "c": 53,
       "k": 39.5,
       "side": "over"
      },
      {
-      "c": 54,
-      "k": 40.5,
+      "c": 55,
+      "k": 41.5,
       "side": "under"
      }
     ],
-    "line": 40.0
+    "line": 40.5
    },
    "name": "Baltimore Ravens at Pittsburgh Steelers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -2.5,
-      39.5
+      40.0
      ],
      "betonlineag": [
       -2.5,
-      40.0
+      40.5
      ],
      "betrivers": [
-      -2.5,
+      -1.5,
       39.5
      ],
      "bovada": [
@@ -792,15 +796,15 @@
      ],
      "draftkings": [
       -2.5,
-      39.5
+      40.5
      ],
      "fanduel": [
       -2.5,
-      39.5
+      40.5
      ],
      "lowvig": [
       -2.5,
-      40.0
+      40.5
      ],
      "pinnacle": [
       -2.5,
@@ -809,7 +813,7 @@
     },
     "espn": [
      -2.5,
-     39.5
+     40.5
     ],
     "home_spread": -2.5,
     "odds_event": "2f4b1899c1c278947920e0254b682d90",
@@ -822,9 +826,9 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20CINCAR",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 56,
@@ -832,7 +836,7 @@
       "side": "over"
      },
      {
-      "c": 55,
+      "c": 56,
       "k": 57.5,
       "side": "under"
      }
@@ -842,7 +846,7 @@
    "name": "Cincinnati Bengals at Carolina Panthers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       3.5,
@@ -854,7 +858,7 @@
      ],
      "betrivers": [
       3.5,
-      56.5
+      55.5
      ],
      "bovada": [
       3.5,
@@ -892,12 +896,12 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20CLENYG",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 54,
+      "c": 55,
       "k": 40.5,
       "side": "over"
      },
@@ -912,7 +916,7 @@
    "name": "Cleveland Browns at New York Giants",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -3.0,
@@ -931,7 +935,7 @@
       41.5
      ],
      "draftkings": [
-      -3.0,
+      -2.5,
       41.5
      ],
      "fanduel": [
@@ -948,7 +952,7 @@
      ]
     },
     "espn": [
-     -3.0,
+     -2.5,
      41.5
     ],
     "home_spread": -3.0,
@@ -962,9 +966,9 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20INDTEN",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 53,
@@ -982,18 +986,18 @@
    "name": "Indianapolis Colts at Tennessee Titans",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       1.0,
-      48.0
+      47.5
      ],
      "betonlineag": [
       1.0,
       48.0
      ],
      "betrivers": [
-      1.5,
+      0.5,
       47.5
      ],
      "bovada": [
@@ -1002,7 +1006,7 @@
      ],
      "draftkings": [
       1.5,
-      48.5
+      47.5
      ],
      "fanduel": [
       1.5,
@@ -1019,7 +1023,7 @@
     },
     "espn": [
      1.5,
-     48.5
+     47.5
     ],
     "home_spread": 1.0,
     "odds_event": "3b696c07ff6a1ef461d023a73db17584",
@@ -1032,9 +1036,9 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20JACHOU",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 57,
@@ -1052,7 +1056,7 @@
    "name": "Jacksonville Jaguars at Houston Texans",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -4.0,
@@ -1072,7 +1076,7 @@
      ],
      "draftkings": [
       -4.5,
-      39.5
+      40.5
      ],
      "fanduel": [
       -3.5,
@@ -1102,17 +1106,17 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20MIAGB",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 52,
+      "c": 53,
       "k": 42.5,
       "side": "over"
      },
      {
-      "c": 53,
+      "c": 52,
       "k": 43.5,
       "side": "under"
      }
@@ -1122,7 +1126,7 @@
    "name": "Miami Dolphins at Green Bay Packers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -13.5,
@@ -1133,16 +1137,16 @@
       43.0
      ],
      "betrivers": [
-      -13.5,
-      42.5
-     ],
-     "bovada": [
       -14.0,
       42.5
      ],
+     "bovada": [
+      -13.5,
+      43.0
+     ],
      "draftkings": [
       -13.5,
-      42.5
+      43.5
      ],
      "fanduel": [
       -13.5,
@@ -1159,7 +1163,7 @@
     },
     "espn": [
      -13.5,
-     42.5
+     43.5
     ],
     "home_spread": -13.5,
     "odds_event": "99719df35bc2efdcc72096f865ed8841",
@@ -1172,13 +1176,13 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20NOTB",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 52,
-      "k": 42.5,
+      "c": 55,
+      "k": 41.5,
       "side": "over"
      },
      {
@@ -1187,12 +1191,12 @@
       "side": "under"
      }
     ],
-    "line": 43.0
+    "line": 42.5
    },
    "name": "New Orleans Saints at Tampa Bay Buccaneers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -6.5,
@@ -1242,9 +1246,9 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20NYJARI",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 53,
@@ -1262,7 +1266,7 @@
    "name": "New York Jets at Arizona Cardinals",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       5.0,
@@ -1277,7 +1281,7 @@
       43.5
      ],
      "bovada": [
-      5.0,
+      4.5,
       43.0
      ],
      "draftkings": [
@@ -1312,9 +1316,9 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20DALLAR",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 55,
@@ -1332,7 +1336,7 @@
    "name": "Dallas Cowboys at Los Angeles Rams",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -3.5,
@@ -1382,9 +1386,9 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20DENLV",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 53,
@@ -1402,7 +1406,7 @@
    "name": "Denver Broncos at Las Vegas Raiders",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       7.0,
@@ -1413,8 +1417,8 @@
       45.0
      ],
      "betrivers": [
-      7.0,
-      45.5
+      6.5,
+      44.5
      ],
      "bovada": [
       7.0,
@@ -1452,9 +1456,9 @@
    "date": "2026-12-20",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC20DETMIN",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 52,
@@ -1472,7 +1476,7 @@
    "name": "Detroit Lions at Minnesota Vikings",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -4.0,
@@ -1487,7 +1491,7 @@
       45.5
      ],
      "bovada": [
-      -4.5,
+      -4.0,
       44.5
      ],
      "draftkings": [
@@ -1522,9 +1526,9 @@
    "date": "2026-12-21",
    "first_seen": "2026-12-16T10:03:56+00:00",
    "kalshi_total_event": "KXNFLTOTAL-26DEC21NEKC",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 54,
@@ -1542,7 +1546,7 @@
    "name": "New England Patriots at Kansas City Chiefs",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -10.5,
@@ -1592,7 +1596,7 @@
    "date": "2026-12-18",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC18INDBYU",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-18T10:32:53+00:00",
     "legs": [
@@ -1657,7 +1661,7 @@
    "half_at": "2026-12-19T18:57:43+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC19IOWATENN",
    "last_eval": "2026-12-19T19:13:42+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T09:58:11+00:00",
     "legs": [
@@ -1675,7 +1679,7 @@
     "line": 37.0
    },
    "name": "Iowa Hawkeyes at Tennessee Volunteers",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T09:58:11+00:00",
     "home_spread": -4.0,
@@ -1685,6 +1689,14 @@
    },
    "seen": {
     "3": true
+   },
+   "settled": {
+    "at": "2026-12-19T21:51:00+00:00",
+    "final_total": 49,
+    "mid_pnl": null,
+    "plays_pnl": 0.0,
+    "q3_mid_pnl": null,
+    "q3_plays_pnl": null
    },
    "sheet": {
     "at": "2026-12-19T19:09:19+00:00",
@@ -1748,7 +1760,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC19BSUTEX",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:08+00:00",
     "legs": [
@@ -1766,7 +1778,7 @@
     "line": 51.5
    },
    "name": "Boise State Broncos at Texas Longhorns",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:08+00:00",
     "books": {
@@ -1812,36 +1824,39 @@
     "source": "odds:pinnacle",
     "total": 51.5
    },
+   "seen": {
+    "2": true
+   },
    "sport": "cfb"
   },
   "401874298": {
    "date": "2026-12-19",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC19TTUMIA",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 55,
+      "c": 56,
       "k": 59.5,
       "side": "over"
      },
      {
-      "c": 54,
+      "c": 52,
       "k": 62.5,
       "side": "under"
      }
     ],
-    "line": 61.0
+    "line": 62.0
    },
    "name": "Texas Tech Red Raiders at Miami Hurricanes",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
-      -7.5,
+      -8.0,
       61.5
      ],
      "betonlineag": [
@@ -1857,7 +1872,7 @@
       61.5
      ],
      "draftkings": [
-      -7.5,
+      -8.5,
       61.5
      ],
      "fanduel": [
@@ -1874,7 +1889,7 @@
      ]
     },
     "espn": [
-     -7.5,
+     -8.5,
      61.5
     ],
     "home_spread": -7.5,
@@ -1887,9 +1902,9 @@
   "401874299": {
    "date": "2026-12-30",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "TBD at Utah Utes",
-   "odds_asked": 1797706664,
+   "odds_asked": 1797717061,
    "phase": "pre",
    "pre": {},
    "sport": "cfb"
@@ -1897,9 +1912,9 @@
   "401874300": {
    "date": "2027-01-14",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "TBD at TBD",
-   "odds_asked": 1797706665,
+   "odds_asked": 1797717061,
    "phase": "pre",
    "pre": {},
    "sport": "cfb"
@@ -1907,9 +1922,9 @@
   "401874301": {
    "date": "2027-01-15",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "TBD at TBD",
-   "odds_asked": 1797706665,
+   "odds_asked": 1797717061,
    "phase": "pre",
    "pre": {},
    "sport": "cfb"
@@ -1917,19 +1932,59 @@
   "401874320": {
    "date": "2027-01-01",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "TBD at Notre Dame Fighting Irish",
    "odds_asked": 1797706665,
    "phase": "pre",
-   "pre": {},
+   "pre": {
+    "at": "2026-12-19T22:13:19+00:00",
+    "books": {
+     "betmgm": [
+      -10.5,
+      43.5
+     ],
+     "betonlineag": [
+      -10.5,
+      42.5
+     ],
+     "betrivers": [
+      -10.5,
+      43.5
+     ],
+     "bovada": [
+      -10.5,
+      43.5
+     ],
+     "draftkings": [
+      -10.5,
+      43.5
+     ],
+     "fanduel": [
+      -10.5,
+      43.5
+     ],
+     "lowvig": [
+      -10.5,
+      42.5
+     ]
+    },
+    "espn": [
+     -10.5,
+     43.5
+    ],
+    "home_spread": -10.5,
+    "odds_event": "366e07cb355b054b5747aa173e789f93",
+    "source": "odds:median7",
+    "total": 43.5
+   },
    "sport": "cfb"
   },
   "401874321": {
    "date": "2027-01-01",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "TBD at Wake Forest Demon Deacons",
-   "odds_asked": 1797706665,
+   "odds_asked": 1797717061,
    "phase": "pre",
    "pre": {},
    "sport": "cfb"
@@ -1937,9 +1992,9 @@
   "401874322": {
    "date": "2027-01-25",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "TBD at TBD",
-   "odds_asked": 1797706665,
+   "odds_asked": 1797717061,
    "phase": "pre",
    "pre": {},
    "sport": "cfb"
@@ -1948,17 +2003,17 @@
    "date": "2027-01-01",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-27JAN01BYUUGA",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 56,
+      "c": 55,
       "k": 48.5,
       "side": "over"
      },
      {
-      "c": 55,
+      "c": 56,
       "k": 50.5,
       "side": "under"
      }
@@ -1969,10 +2024,10 @@
    "odds_asked": 1797653042,
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
-      -17.0,
+      -17.5,
       49.5
      ],
      "betonlineag": [
@@ -2018,11 +2073,11 @@
   "401874395": {
    "date": "2027-01-02",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Iowa State Cyclones at LSU Tigers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -7.0,
@@ -2033,7 +2088,7 @@
       52.0
      ],
      "betrivers": [
-      -7.0,
+      -7.5,
       52.5
      ],
      "bovada": [
@@ -2071,11 +2126,11 @@
   "401874396": {
    "date": "2026-12-31",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "SMU Mustangs at UCLA Bruins",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -4.5,
@@ -2125,7 +2180,7 @@
    "date": "2026-12-15",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC15KENNTLSA",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-15T18:35:06+00:00",
     "legs": [
@@ -2156,7 +2211,7 @@
    "date": "2026-12-15",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC15UNTBUFF",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-15T18:35:06+00:00",
     "legs": [
@@ -2187,7 +2242,7 @@
    "date": "2026-12-18",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC18CONNFAU",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-18T10:32:53+00:00",
     "legs": [
@@ -2218,7 +2273,7 @@
    "date": "2026-12-18",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC18CINALA",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-18T10:32:53+00:00",
     "legs": [
@@ -2249,9 +2304,9 @@
    "date": "2026-12-21",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC21APPMTU",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 55,
@@ -2269,7 +2324,7 @@
    "name": "App State Mountaineers at Middle Tennessee Blue Raiders",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "home_spread": 7.0,
     "source": "espn",
     "total": 51.5
@@ -2280,27 +2335,27 @@
    "date": "2026-12-21",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC21WMUTXST",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 52,
-      "k": 56.5,
+      "c": 53,
+      "k": 55.5,
       "side": "over"
      },
      {
-      "c": 52,
+      "c": 54,
       "k": 57.5,
       "side": "under"
      }
     ],
-    "line": 57.0
+    "line": 56.5
    },
    "name": "Western Michigan Broncos at Texas State Bobcats",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -13.5,
@@ -2350,9 +2405,9 @@
    "date": "2026-12-22",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC22DELMOH",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 56,
@@ -2370,7 +2425,7 @@
    "name": "Delaware Blue Hens at Miami (OH) RedHawks",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       3.0,
@@ -2420,12 +2475,12 @@
    "date": "2026-12-22",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC22TOLGASO",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 55,
+      "c": 53,
       "k": 52.5,
       "side": "over"
      },
@@ -2440,7 +2495,7 @@
    "name": "Toledo Rockets at Georgia Southern Eagles",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -11.0,
@@ -2490,13 +2545,13 @@
    "date": "2026-12-22",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC22ASUWASH",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 55,
-      "k": 48.5,
+      "c": 52,
+      "k": 49.5,
       "side": "over"
      },
      {
@@ -2505,15 +2560,15 @@
       "side": "under"
      }
     ],
-    "line": 49.5
+    "line": 50.0
    },
    "name": "Arizona State Sun Devils at Washington Huskies",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
-      -9.0,
+      -9.5,
       49.5
      ],
      "betonlineag": [
@@ -2560,9 +2615,9 @@
    "date": "2026-12-23",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC23ULLJVST",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 60,
@@ -2580,7 +2635,7 @@
    "name": "Louisiana Ragin' Cajuns at Jacksonville State Gamecocks",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       3.0,
@@ -2630,9 +2685,9 @@
    "date": "2026-12-23",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC23UTSAAFA",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 55,
@@ -2651,7 +2706,7 @@
    "odds_asked": 1797140745,
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -9.5,
@@ -2701,9 +2756,9 @@
    "date": "2026-12-23",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC23LIBUNM",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 52,
@@ -2711,7 +2766,7 @@
       "side": "over"
      },
      {
-      "c": 54,
+      "c": 55,
       "k": 44.5,
       "side": "under"
      }
@@ -2721,7 +2776,7 @@
    "name": "Liberty Flames at New Mexico Lobos",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       3.5,
@@ -2771,9 +2826,9 @@
    "date": "2026-12-24",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC24WYOTULN",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 57,
@@ -2791,7 +2846,7 @@
    "name": "Wyoming Cowboys at Tulane Green Wave",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       2.0,
@@ -2841,12 +2896,12 @@
    "date": "2026-12-24",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC24SDSUUNLV",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 59,
+      "c": 57,
       "k": 49.5,
       "side": "over"
      },
@@ -2861,7 +2916,7 @@
    "name": "San Diego State Aztecs at UNLV Rebels",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -2.5,
@@ -2911,17 +2966,17 @@
    "date": "2026-12-26",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC26UVANW",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 55,
+      "c": 53,
       "k": 42.5,
       "side": "over"
      },
      {
-      "c": 57,
+      "c": 54,
       "k": 43.5,
       "side": "under"
      }
@@ -2931,7 +2986,7 @@
    "name": "Virginia Cavaliers at Northwestern Wildcats",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -2.5,
@@ -2980,11 +3035,28 @@
   "401874418": {
    "date": "2026-12-26",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "kalshi_total_event": "KXNCAAFTOTAL-26DEC26JMUPITT",
+   "last_seen": "2026-12-19T22:13:19+00:00",
+   "mkt": {
+    "at": "2026-12-19T22:13:19+00:00",
+    "legs": [
+     {
+      "c": 58,
+      "k": 50.5,
+      "side": "over"
+     },
+     {
+      "c": 59,
+      "k": 52.5,
+      "side": "under"
+     }
+    ],
+    "line": 51.5
+   },
    "name": "James Madison Dukes at Pittsburgh Panthers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       5.0,
@@ -3033,11 +3105,11 @@
   "401874419": {
    "date": "2026-12-26",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Illinois Fighting Illini at North Carolina Tar Heels",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -6.5,
@@ -3086,11 +3158,11 @@
   "401874420": {
    "date": "2026-12-26",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Marshall Thundering Herd at Central Michigan Chippewas",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       4.0,
@@ -3139,11 +3211,11 @@
   "401874422": {
    "date": "2026-12-26",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Minnesota Golden Gophers at UCF Knights",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -3.0,
@@ -3192,11 +3264,11 @@
   "401874423": {
    "date": "2026-12-28",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Army Black Knights at Virginia Tech Hokies",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -2.0,
@@ -3245,11 +3317,11 @@
   "401874424": {
    "date": "2026-12-29",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "East Carolina Pirates at South Carolina Gamecocks",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -14.5,
@@ -3298,11 +3370,11 @@
   "401874425": {
    "date": "2026-12-29",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Oklahoma State Cowboys at Clemson Tigers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -2.5,
@@ -3351,11 +3423,11 @@
   "401874426": {
    "date": "2026-12-29",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Houston Cougars at Oregon Ducks",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -3.0,
@@ -3404,11 +3476,11 @@
   "401874427": {
    "date": "2026-12-30",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Louisville Cardinals at Auburn Tigers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -7.5,
@@ -3457,11 +3529,11 @@
   "401874428": {
    "date": "2026-12-30",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Penn State Nittany Lions at Kentucky Wildcats",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -3.0,
@@ -3510,11 +3582,11 @@
   "401874429": {
    "date": "2026-12-31",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Florida Gators at Nebraska Cornhuskers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       3.0,
@@ -3563,11 +3635,11 @@
   "401874430": {
    "date": "2026-12-31",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "USC Trojans at Ole Miss Rebels",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       1.5,
@@ -3612,11 +3684,11 @@
   "401874431": {
    "date": "2026-12-31",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Baylor Bears at Missouri Tigers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -3.0,
@@ -3665,11 +3737,11 @@
   "401874432": {
    "date": "2027-01-02",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Oklahoma Sooners at Wisconsin Badgers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       3.0,
@@ -3718,11 +3790,11 @@
   "401874433": {
    "date": "2027-01-02",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Memphis Tigers at Louisiana Tech Bulldogs",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       7.5,
@@ -3786,7 +3858,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19GTBUT",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -3804,7 +3876,7 @@
     "line": 163.0
    },
    "name": "Butler Bulldogs at Georgia Tech Yellow Jackets",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -3849,6 +3921,9 @@
     "odds_event": "843bba4d81e0e19a4a3e56f77f4cf079",
     "source": "odds:pinnacle",
     "total": 164.0
+   },
+   "seen": {
+    "2": true
    },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
@@ -4268,7 +4343,7 @@
   "401909540": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Providence Friars at Syracuse Orange",
    "phase": "post",
    "pre": {
@@ -4678,10 +4753,44 @@
    "sport": "cbb"
   },
   "401909735": {
+   "break_read_at": "2026-12-19T21:51:05+00:00",
+   "center_src": "sharp",
+   "clear": {},
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
+   "h2": {
+    "at": "2026-12-19T21:51:05+00:00",
+    "at_s": 1797717065.5762503,
+    "books": {
+     "bovada": [
+      76.5,
+      -110,
+      -110
+     ],
+     "draftkings": [
+      75.5,
+      -115,
+      -120
+     ],
+     "fanduel": [
+      76.5,
+      -115,
+      -110
+     ]
+    },
+    "calls": 1,
+    "line": 76.5,
+    "n": 3,
+    "source": "median3"
+   },
+   "half": {
+    "away": 40,
+    "home": 38
+   },
+   "half_at": "2026-12-19T21:51:05+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19WVUWAKE",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_eval": "2026-12-19T21:53:30+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -4699,7 +4808,7 @@
     "line": 141.0
    },
    "name": "West Virginia Mountaineers at Wake Forest Demon Deacons",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -4745,7 +4854,14 @@
     "source": "odds:pinnacle",
     "total": 141.5
    },
-   "sport": "cbb"
+   "seen": {
+    "2": true
+   },
+   "slots": {
+    "half": "elsewhere"
+   },
+   "sport": "cbb",
+   "spot_lane": null
   },
   "401909746": {
    "date": "2026-12-12",
@@ -4759,9 +4875,9 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19ARKARIZ",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 52,
@@ -4769,7 +4885,7 @@
       "side": "over"
      },
      {
-      "c": 52,
+      "c": 53,
       "k": 159.5,
       "side": "under"
      }
@@ -4779,7 +4895,7 @@
    "name": "Arkansas Razorbacks at Arizona Wildcats",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -6.5,
@@ -4803,7 +4919,7 @@
      ],
      "fanduel": [
       -6.5,
-      159.5
+      158.5
      ],
      "lowvig": [
       -7.0,
@@ -4837,12 +4953,12 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19BAYWASH",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:20+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "legs": [
      {
-      "c": 53,
+      "c": 52,
       "k": 148.5,
       "side": "over"
      },
@@ -4857,7 +4973,7 @@
    "name": "Baylor Bears at Washington Huskies",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "books": {
      "betmgm": [
       7.5,
@@ -4985,27 +5101,27 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19COLOPUR",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 52,
-      "k": 138.5,
+      "c": 54,
+      "k": 137.5,
       "side": "over"
      },
      {
-      "c": 52,
+      "c": 53,
       "k": 139.5,
       "side": "under"
      }
     ],
-    "line": 139.0
+    "line": 138.5
    },
    "name": "Colorado Buffaloes at Purdue Boilermakers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -6.5,
@@ -5013,7 +5129,7 @@
      ],
      "betonlineag": [
       -6.5,
-      139.5
+      139.0
      ],
      "betrivers": [
       -6.5,
@@ -5021,7 +5137,7 @@
      ],
      "bovada": [
       -6.5,
-      139.0
+      139.5
      ],
      "draftkings": [
       -6.5,
@@ -5033,7 +5149,7 @@
      ],
      "lowvig": [
       -6.5,
-      139.5
+      139.0
      ],
      "pinnacle": [
       -6.0,
@@ -5049,6 +5165,153 @@
     "source": "odds:pinnacle",
     "total": 139.0
    },
+   "pre_ladder": {
+    "at": "2026-12-19T22:13:19+00:00",
+    "event": "KXNCAAMBTOTAL-26DEC19COLOPUR",
+    "quotes": {
+     "114.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-115",
+      94,
+      95,
+      5,
+      6
+     ],
+     "118.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-119",
+      90,
+      92,
+      8,
+      10
+     ],
+     "122.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-123",
+      85,
+      86,
+      14,
+      15
+     ],
+     "126.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-127",
+      78,
+      80,
+      20,
+      22
+     ],
+     "129.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-130",
+      72,
+      73,
+      27,
+      28
+     ],
+     "132.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-133",
+      66,
+      67,
+      33,
+      34
+     ],
+     "135.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-136",
+      58,
+      59,
+      41,
+      42
+     ],
+     "137.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-138",
+      53,
+      54,
+      46,
+      47
+     ],
+     "138.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-139",
+      50,
+      51,
+      49,
+      50
+     ],
+     "139.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-140",
+      47,
+      48,
+      52,
+      53
+     ],
+     "140.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-141",
+      45,
+      46,
+      54,
+      55
+     ],
+     "141.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-142",
+      42,
+      43,
+      57,
+      58
+     ],
+     "143.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-144",
+      38,
+      39,
+      61,
+      62
+     ],
+     "146.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-147",
+      31,
+      32,
+      68,
+      69
+     ],
+     "149.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-150",
+      25,
+      26,
+      74,
+      75
+     ],
+     "152.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-153",
+      18,
+      20,
+      80,
+      82
+     ],
+     "156.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-157",
+      12,
+      15,
+      85,
+      88
+     ],
+     "160.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-161",
+      8,
+      10,
+      90,
+      92
+     ],
+     "164.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-165",
+      5,
+      7,
+      93,
+      95
+     ],
+     "166.5": [
+      "KXNCAAMBTOTAL-26DEC19COLOPUR-167",
+      4,
+      7,
+      93,
+      96
+     ]
+    }
+   },
+   "snap60": "2026-12-19T21:51:22+00:00",
    "sport": "cbb"
   },
   "401909778": {
@@ -5143,7 +5406,7 @@
   "401909793": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Kansas Jayhawks at Ohio State Buckeyes",
    "phase": "post",
    "pre": {
@@ -9055,61 +9318,140 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNBATOTAL-26DEC19PORCHA",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 54,
+      "c": 57,
       "k": 211.5,
       "side": "over"
      },
      {
-      "c": 51,
-      "k": 213.5,
+      "c": 55,
+      "k": 215.5,
       "side": "under"
      }
     ],
-    "line": 213.0
+    "line": 213.5
    },
    "name": "Portland Trail Blazers at Charlotte Hornets",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
-    "home_spread": 3.5,
-    "source": "espn",
+    "at": "2026-12-19T22:13:19+00:00",
+    "books": {
+     "betmgm": [
+      3.5,
+      213.5
+     ],
+     "betonlineag": [
+      4.0,
+      213.5
+     ],
+     "betrivers": [
+      3.5,
+      213.5
+     ],
+     "bovada": [
+      4.0,
+      214.0
+     ],
+     "draftkings": [
+      4.5,
+      213.5
+     ],
+     "fanduel": [
+      4.5,
+      213.5
+     ],
+     "lowvig": [
+      4.0,
+      213.5
+     ],
+     "pinnacle": [
+      4.0,
+      213.5
+     ]
+    },
+    "espn": [
+     4.5,
+     213.5
+    ],
+    "home_spread": 4.0,
+    "odds_event": "6fd275fee7cbf5509870e05b57267375",
+    "source": "odds:pinnacle",
     "total": 213.5
    },
+   "snap60": "2026-12-19T22:00:12+00:00",
    "sport": "nba"
   },
   "401910146": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNBATOTAL-26DEC19ORLATL",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 53,
+      "c": 55,
       "k": 214.5,
       "side": "over"
      },
      {
-      "c": 52,
-      "k": 216.5,
+      "c": 57,
+      "k": 218.5,
       "side": "under"
      }
     ],
-    "line": 216.0
+    "line": 216.5
    },
    "name": "Orlando Magic at Atlanta Hawks",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
+    "books": {
+     "betmgm": [
+      -4.5,
+      216.5
+     ],
+     "betonlineag": [
+      -4.0,
+      215.5
+     ],
+     "betrivers": [
+      -4.5,
+      217.5
+     ],
+     "bovada": [
+      -4.0,
+      216.5
+     ],
+     "draftkings": [
+      -4.5,
+      216.5
+     ],
+     "fanduel": [
+      -4.5,
+      216.5
+     ],
+     "lowvig": [
+      -4.0,
+      215.5
+     ],
+     "pinnacle": [
+      -4.5,
+      216.0
+     ]
+    },
+    "espn": [
+     -4.5,
+     216.5
+    ],
     "home_spread": -4.5,
-    "source": "espn",
-    "total": 216.5
+    "odds_event": "eb144fd68b70fe42e639abfb73c195cd",
+    "source": "odds:pinnacle",
+    "total": 216.0
    },
    "sport": "nba"
   },
@@ -9117,29 +9459,68 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNBATOTAL-26DEC19CHIDAL",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 56,
-      "k": 224.5,
+      "c": 52,
+      "k": 226.5,
       "side": "over"
      },
      {
-      "c": 56,
+      "c": 55,
       "k": 228.5,
       "side": "under"
      }
     ],
-    "line": 226.5
+    "line": 227.0
    },
    "name": "Chicago Bulls at Dallas Mavericks",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
+    "books": {
+     "betmgm": [
+      -6.5,
+      226.5
+     ],
+     "betonlineag": [
+      -6.5,
+      227.0
+     ],
+     "betrivers": [
+      -6.5,
+      227.5
+     ],
+     "bovada": [
+      -7.0,
+      227.0
+     ],
+     "draftkings": [
+      -6.5,
+      226.5
+     ],
+     "fanduel": [
+      -6.5,
+      227.5
+     ],
+     "lowvig": [
+      -6.5,
+      227.0
+     ],
+     "pinnacle": [
+      -6.5,
+      226.5
+     ]
+    },
+    "espn": [
+     -6.5,
+     226.5
+    ],
     "home_spread": -6.5,
-    "source": "espn",
+    "odds_event": "eda6e3b9d9b1bbf5672382761b9196bf",
+    "source": "odds:pinnacle",
     "total": 226.5
    },
    "sport": "nba"
@@ -9148,30 +9529,69 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNBATOTAL-26DEC19LALDEN",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 54,
-      "k": 231.5,
+      "c": 56,
+      "k": 229.5,
       "side": "over"
      },
      {
-      "c": 53,
+      "c": 55,
       "k": 233.5,
       "side": "under"
      }
     ],
-    "line": 232.5
+    "line": 231.5
    },
    "name": "Los Angeles Lakers at Denver Nuggets",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
-    "home_spread": -5.5,
-    "source": "espn",
-    "total": 232.5
+    "at": "2026-12-19T22:13:19+00:00",
+    "books": {
+     "betmgm": [
+      -6.5,
+      231.5
+     ],
+     "betonlineag": [
+      -7.0,
+      231.0
+     ],
+     "betrivers": [
+      -6.5,
+      231.5
+     ],
+     "bovada": [
+      -7.0,
+      231.5
+     ],
+     "draftkings": [
+      -7.5,
+      231.5
+     ],
+     "fanduel": [
+      -7.5,
+      231.5
+     ],
+     "lowvig": [
+      -7.0,
+      231.0
+     ],
+     "pinnacle": [
+      -7.0,
+      231.0
+     ]
+    },
+    "espn": [
+     -7.5,
+     231.5
+    ],
+    "home_spread": -7.0,
+    "odds_event": "8da3d43eeaf0f9bfd42607bad6dd5899",
+    "source": "odds:pinnacle",
+    "total": 231.0
    },
    "sport": "nba"
   },
@@ -9337,7 +9757,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19BGSUAKR",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:02:47+00:00",
     "legs": [
@@ -9355,7 +9775,7 @@
     "line": 151.5
    },
    "name": "Bowling Green Falcons at Akron Zips",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:02:47+00:00",
     "books": {
@@ -9411,7 +9831,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19BUFFOHIO",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:06:04+00:00",
     "legs": [
@@ -9429,7 +9849,7 @@
     "line": 156.5
    },
    "name": "Buffalo Bulls at Ohio Bobcats",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:06:04+00:00",
     "books": {
@@ -9519,9 +9939,9 @@
    "half_at": "2026-12-19T18:58:11+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19BALLMOH",
    "last_eval": "2026-12-19T19:06:04+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Ball State Cardinals at Miami (OH) RedHawks",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T18:03:00+00:00",
     "home_spread": -13.0,
@@ -9533,6 +9953,14 @@
    "pre_asked": 1797706666,
    "seen": {
     "2": true
+   },
+   "settled": {
+    "at": "2026-12-19T21:51:22+00:00",
+    "final_total": 139,
+    "mid_pnl": null,
+    "plays_pnl": 0.0,
+    "q3_mid_pnl": null,
+    "q3_plays_pnl": null
    },
    "slots": {
     "half": "elsewhere"
@@ -9568,9 +9996,9 @@
    "half_at": "2026-12-19T18:58:07+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19STNHMASS",
    "last_eval": "2026-12-19T19:04:58+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Stonehill Skyhawks at Massachusetts Minutemen",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T18:02:20+00:00",
     "home_spread": -13.5,
@@ -9582,6 +10010,14 @@
    "pre_asked": 1797706666,
    "seen": {
     "2": true
+   },
+   "settled": {
+    "at": "2026-12-19T21:51:21+00:00",
+    "final_total": 126,
+    "mid_pnl": null,
+    "plays_pnl": 0.0,
+    "q3_mid_pnl": null,
+    "q3_plays_pnl": null
    },
    "slots": {
     "half": "elsewhere"
@@ -9671,27 +10107,27 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19DAYLIB",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 55,
-      "k": 138.5,
+      "c": 53,
+      "k": 140.5,
       "side": "over"
      },
      {
-      "c": 56,
+      "c": 53,
       "k": 142.5,
       "side": "under"
      }
     ],
-    "line": 140.5
+    "line": 141.5
    },
    "name": "Dayton Flyers at Liberty Flames",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -1.5,
@@ -9703,11 +10139,11 @@
      ],
      "betrivers": [
       -1.5,
-      139.5
+      140.5
      ],
      "bovada": [
       -1.0,
-      140.0
+      141.0
      ],
      "draftkings": [
       -1.5,
@@ -9715,7 +10151,7 @@
      ],
      "fanduel": [
       -1.5,
-      139.5
+      140.5
      ],
      "lowvig": [
       -1.0,
@@ -9735,6 +10171,7 @@
     "source": "odds:pinnacle",
     "total": 139.5
    },
+   "snap60": "2026-12-19T22:00:16+00:00",
    "sport": "cbb"
   },
   "401911206": {
@@ -9757,17 +10194,17 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19GWSF",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 55,
+      "c": 57,
       "k": 138.5,
       "side": "over"
      },
      {
-      "c": 57,
+      "c": 55,
       "k": 142.5,
       "side": "under"
      }
@@ -9777,11 +10214,12 @@
    "name": "San Francisco Dons at George Washington Revolutionaries",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "home_spread": -6.5,
     "source": "espn",
     "total": 140.5
    },
+   "snap60": "2026-12-19T22:00:16+00:00",
    "sport": "cbb"
   },
   "401911235": {
@@ -9952,7 +10390,7 @@
   "401911268": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Mercyhurst Lakers at St. Bonaventure Bonnies",
    "phase": "post",
    "sport": "cbb"
@@ -10546,9 +10984,9 @@
    "half_at": "2026-12-19T18:58:04+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19TNTCCIT",
    "last_eval": "2026-12-19T19:08:15+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Tennessee Tech Golden Eagles at The Citadel Bulldogs",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T18:03:00+00:00",
     "home_spread": 14.5,
@@ -10561,6 +10999,14 @@
    "seen": {
     "2": true
    },
+   "settled": {
+    "at": "2026-12-19T21:51:20+00:00",
+    "final_total": 166,
+    "mid_pnl": null,
+    "plays_pnl": 0.0,
+    "q3_mid_pnl": null,
+    "q3_plays_pnl": null
+   },
    "slots": {
     "half": "elsewhere"
    },
@@ -10568,10 +11014,39 @@
    "spot_lane": null
   },
   "401911826": {
+   "break_read_at": "2026-12-19T21:56:58+00:00",
+   "center_src": "sharp",
+   "clear": {},
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
+   "h2": {
+    "at": "2026-12-19T22:01:21+00:00",
+    "at_s": 1797717681.6117737,
+    "books": {
+     "bovada": [
+      75.5,
+      -110,
+      -110
+     ],
+     "draftkings": [
+      75.5,
+      -110,
+      -120
+     ]
+    },
+    "calls": 2,
+    "line": 75.5,
+    "n": 2,
+    "source": "median2"
+   },
+   "half": {
+    "away": 26,
+    "home": 35
+   },
+   "half_at": "2026-12-19T21:56:59+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19UNCGETSU",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_eval": "2026-12-19T22:07:58+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -10589,7 +11064,7 @@
     "line": 143.5
    },
    "name": "UNC Greensboro Spartans at East Tennessee State Buccaneers",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -10635,13 +11110,101 @@
     "source": "odds:pinnacle",
     "total": 143.0
    },
-   "sport": "cbb"
+   "seen": {
+    "1": true,
+    "2": true
+   },
+   "sheet": {
+    "at": "2026-12-19T21:56:59+00:00",
+    "center": 75.5,
+    "center_src": "sharp",
+    "center_w": 0.5,
+    "fair": 136.5,
+    "h1a": 26,
+    "h1h": 35,
+    "held_miss": 0,
+    "kind": "update",
+    "lead": "rest",
+    "lean": 0.0,
+    "mid": null,
+    "mkt": 136.0,
+    "mu": 75.95,
+    "mu_model": 75.62,
+    "pace": null,
+    "quiet": true,
+    "rest_mid": {
+     "a_line": 137.5,
+     "a_price": 41,
+     "b_line": 141.5,
+     "b_price": 63,
+     "cost": 24.12,
+     "pairs": 23
+    },
+    "sd": 12.4,
+    "sharp": 75.5,
+    "sharp_books": {
+     "bovada": [
+      75.5,
+      -110,
+      -110
+     ],
+     "draftkings": [
+      75.5,
+      -110,
+      -120
+     ]
+    },
+    "singles": [],
+    "slot": "half",
+    "spot": "no strong lean: second half runs at the model",
+    "spot_lane": null,
+    "spread": -9.0,
+    "spread_half": null,
+    "stage": "half",
+    "stake": 0.5,
+    "title": "UPDATE: UNC Greensboro 26, ETSU 35 (half, CBB)",
+    "total": 143.0
+   },
+   "slots": {
+    "half": "read"
+   },
+   "sport": "cbb",
+   "spot_lane": null
   },
   "401911827": {
+   "break_read_at": "2026-12-19T21:51:17+00:00",
+   "center_src": "sharp",
+   "clear": {},
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
+   "h2": {
+    "at": "2026-12-19T21:55:44+00:00",
+    "at_s": 1797717344.1965888,
+    "books": {
+     "bovada": [
+      80.0,
+      -110,
+      -110
+     ],
+     "draftkings": [
+      80.5,
+      -115,
+      -115
+     ]
+    },
+    "calls": 2,
+    "line": 80.5,
+    "n": 2,
+    "source": "median2"
+   },
+   "half": {
+    "away": 31,
+    "home": 45
+   },
+   "half_at": "2026-12-19T21:51:17+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19WCUFUR",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_eval": "2026-12-19T22:04:44+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -10659,7 +11222,7 @@
     "line": 151.5
    },
    "name": "Western Carolina Catamounts at Furman Paladins",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -10705,13 +11268,20 @@
     "source": "odds:pinnacle",
     "total": 151.0
    },
-   "sport": "cbb"
+   "seen": {
+    "2": true
+   },
+   "slots": {
+    "half": "elsewhere"
+   },
+   "sport": "cbb",
+   "spot_lane": null
   },
   "401911828": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19MERCHAT",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:02:47+00:00",
     "legs": [
@@ -10729,7 +11299,7 @@
     "line": 159.0
    },
    "name": "Mercer Bears at Chattanooga Mocs",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:02:47+00:00",
     "books": {
@@ -10785,12 +11355,12 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19WOFSAM",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:02:28+00:00",
     "legs": [
      {
-      "c": 52,
+      "c": 51,
       "k": 154.5,
       "side": "over"
      },
@@ -10803,17 +11373,17 @@
     "line": 155.0
    },
    "name": "Wofford Terriers at Samford Bulldogs",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:02:28+00:00",
     "books": {
      "betmgm": [
       -4.5,
-      155.5
+      154.5
      ],
      "betonlineag": [
       -4.5,
-      155.5
+      155.0
      ],
      "betrivers": [
       -4.5,
@@ -10821,34 +11391,38 @@
      ],
      "bovada": [
       -4.0,
-      155.0
+      154.5
      ],
      "draftkings": [
       -4.5,
-      155.5
+      154.5
      ],
      "fanduel": [
       -4.5,
-      155.5
+      154.5
      ],
      "lowvig": [
       -4.5,
-      155.5
+      155.0
      ],
      "pinnacle": [
       -4.0,
-      156.0
+      154.5
      ]
     },
     "espn": [
      -4.5,
-     155.5
+     154.5
     ],
     "home_spread": -4.0,
     "odds_event": "ccf762b42d80904b6f199b6f003ab18a",
     "source": "odds:pinnacle",
-    "total": 156.0
+    "total": 154.5
    },
+   "seen": {
+    "1": true
+   },
+   "snap0": "2026-12-19T22:02:28+00:00",
    "sport": "cbb"
   },
   "401911945": {
@@ -11096,10 +11670,19 @@
    "spot_lane": null
   },
   "401911951": {
+   "break_read_at": "2026-12-19T21:51:13+00:00",
+   "center_src": "kalshi",
+   "clear": {},
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
+   "half": {
+    "away": 21,
+    "home": 27
+   },
+   "half_at": "2026-12-19T21:51:13+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19APPLT",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_eval": "2026-12-19T22:00:15+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -11117,20 +11700,27 @@
     "line": 131.0
    },
    "name": "App State Mountaineers at Louisiana Tech Bulldogs",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "home_spread": -2.5,
     "source": "espn",
     "total": 130.5
    },
-   "sport": "cbb"
+   "seen": {
+    "2": true
+   },
+   "slots": {
+    "half": "elsewhere"
+   },
+   "sport": "cbb",
+   "spot_lane": null
   },
   "401911952": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19CCARTROY",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -11148,7 +11738,7 @@
     "line": 137.5
    },
    "name": "Coastal Carolina Chanticleers at Troy Trojans",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -11194,13 +11784,16 @@
     "source": "odds:pinnacle",
     "total": 138.5
    },
+   "seen": {
+    "1": true
+   },
    "sport": "cbb"
   },
   "401911953": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19GASOARST",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -11218,7 +11811,7 @@
     "line": 176.0
    },
    "name": "Georgia Southern Eagles at Arkansas State Red Wolves",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -11264,6 +11857,9 @@
     "source": "odds:pinnacle",
     "total": 176.5
    },
+   "seen": {
+    "2": true
+   },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
   },
@@ -11271,7 +11867,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19JMUUSM",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -11289,7 +11885,7 @@
     "line": 150.5
    },
    "name": "James Madison Dukes at Southern Miss Golden Eagles",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -11335,14 +11931,46 @@
     "source": "odds:pinnacle",
     "total": 151.0
    },
+   "seen": {
+    "2": true
+   },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
   },
   "401911955": {
+   "break_read_at": "2026-12-19T21:55:42+00:00",
+   "center_src": "sharp",
+   "clear": {},
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
+   "h2": {
+    "at": "2026-12-19T22:00:14+00:00",
+    "at_s": 1797717613.8765779,
+    "books": {
+     "bovada": [
+      71.5,
+      -110,
+      -110
+     ],
+     "draftkings": [
+      71.5,
+      -125,
+      -110
+     ]
+    },
+    "calls": 2,
+    "line": 71.5,
+    "n": 2,
+    "source": "median2"
+   },
+   "half": {
+    "away": 26,
+    "home": 36
+   },
+   "half_at": "2026-12-19T21:55:43+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19MRSHULL",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_eval": "2026-12-19T22:10:06+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -11360,7 +11988,7 @@
     "line": 133.0
    },
    "name": "Marshall Thundering Herd at Louisiana Ragin' Cajuns",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -11406,33 +12034,87 @@
     "source": "odds:pinnacle",
     "total": 132.5
    },
-   "sport": "cbb"
+   "seen": {
+    "1": true,
+    "2": true
+   },
+   "sheet": {
+    "at": "2026-12-19T21:55:43+00:00",
+    "center": 71.5,
+    "center_src": "sharp",
+    "center_w": 0.5,
+    "fair": 133.5,
+    "h1a": 26,
+    "h1h": 36,
+    "held_miss": 0,
+    "kind": "update",
+    "lead": "rest",
+    "lean": 0.0,
+    "mid": null,
+    "mkt": 133.5,
+    "mu": 72.07,
+    "mu_model": 71.86,
+    "pace": null,
+    "quiet": true,
+    "rest_mid": {
+     "a_line": 133.5,
+     "a_price": 45,
+     "b_line": 137.5,
+     "b_price": 60,
+     "cost": 24.35,
+     "pairs": 23
+    },
+    "sd": 12.08,
+    "sharp": 71.5,
+    "sharp_books": {
+     "draftkings": [
+      71.5,
+      -120,
+      -110
+     ]
+    },
+    "singles": [],
+    "slot": "half",
+    "spot": "no strong lean: second half runs at the model",
+    "spot_lane": null,
+    "spread": 3.0,
+    "spread_half": null,
+    "stage": "half",
+    "stake": 0.5,
+    "title": "UPDATE: Marshall 26, Louisiana 36 (half, CBB)",
+    "total": 132.5
+   },
+   "slots": {
+    "half": "read"
+   },
+   "sport": "cbb",
+   "spot_lane": null
   },
   "401911956": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19ODUUSA",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 54,
+      "c": 53,
       "k": 130.5,
       "side": "over"
      },
      {
-      "c": 54,
+      "c": 56,
       "k": 133.5,
       "side": "under"
      }
     ],
-    "line": 132.0
+    "line": 131.5
    },
    "name": "Old Dominion Monarchs at South Alabama Jaguars",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       1.5,
@@ -11447,8 +12129,8 @@
       131.5
      ],
      "bovada": [
-      1.5,
-      131.5
+      2.0,
+      131.0
      ],
      "draftkings": [
       1.5,
@@ -11476,6 +12158,118 @@
     "source": "odds:pinnacle",
     "total": 131.5
    },
+   "pre_ladder": {
+    "at": "2026-12-19T22:13:19+00:00",
+    "event": "KXNCAAMBTOTAL-26DEC19ODUUSA",
+    "quotes": {
+     "107.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-108",
+      93,
+      95,
+      5,
+      7
+     ],
+     "112.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-113",
+      89,
+      91,
+      9,
+      11
+     ],
+     "116.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-117",
+      83,
+      85,
+      15,
+      17
+     ],
+     "120.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-121",
+      75,
+      78,
+      22,
+      25
+     ],
+     "123.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-124",
+      68,
+      70,
+      30,
+      32
+     ],
+     "126.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-127",
+      62,
+      63,
+      37,
+      38
+     ],
+     "128.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-129",
+      56,
+      58,
+      42,
+      44
+     ],
+     "130.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-131",
+      52,
+      53,
+      47,
+      48
+     ],
+     "133.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-134",
+      44,
+      45,
+      55,
+      56
+     ],
+     "136.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-137",
+      36,
+      37,
+      63,
+      64
+     ],
+     "140.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-141",
+      27,
+      29,
+      71,
+      73
+     ],
+     "144.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-145",
+      19,
+      21,
+      79,
+      81
+     ],
+     "149.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-150",
+      11,
+      14,
+      86,
+      89
+     ],
+     "150.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-151",
+      10,
+      13,
+      87,
+      90
+     ],
+     "152.5": [
+      "KXNCAAMBTOTAL-26DEC19ODUUSA-153",
+      8,
+      10,
+      90,
+      92
+     ]
+    }
+   },
+   "snap60": "2026-12-19T21:51:22+00:00",
    "sport": "cbb"
   },
   "401912218": {
@@ -11568,7 +12362,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19UKUNC",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -11586,166 +12380,17 @@
     "line": 151.5
    },
    "name": "North Carolina Tar Heels at Kentucky Wildcats",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "home_spread": -1.5,
     "source": "espn",
     "total": 152.5
    },
-   "pre_ladder": {
-    "at": "2026-12-19T19:20:09+00:00",
-    "event": "KXNCAAMBTOTAL-26DEC19UKUNC",
-    "quotes": {
-     "125.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-126",
-      95,
-      96,
-      4,
-      5
-     ],
-     "126.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-127",
-      93,
-      97,
-      3,
-      7
-     ],
-     "127.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-128",
-      94,
-      95,
-      5,
-      6
-     ],
-     "131.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-132",
-      89,
-      93,
-      7,
-      11
-     ],
-     "135.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-136",
-      85,
-      87,
-      13,
-      15
-     ],
-     "139.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-140",
-      77,
-      79,
-      21,
-      23
-     ],
-     "142.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-143",
-      71,
-      73,
-      27,
-      29
-     ],
-     "145.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-146",
-      64,
-      66,
-      34,
-      36
-     ],
-     "148.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-149",
-      57,
-      58,
-      42,
-      43
-     ],
-     "150.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-151",
-      52,
-      53,
-      47,
-      48
-     ],
-     "151.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-152",
-      50,
-      51,
-      49,
-      50
-     ],
-     "152.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-153",
-      47,
-      49,
-      51,
-      53
-     ],
-     "153.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-154",
-      43,
-      44,
-      56,
-      57
-     ],
-     "154.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-155",
-      42,
-      43,
-      57,
-      58
-     ],
-     "156.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-157",
-      35,
-      36,
-      64,
-      65
-     ],
-     "159.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-160",
-      28,
-      29,
-      71,
-      72
-     ],
-     "162.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-163",
-      23,
-      24,
-      76,
-      77
-     ],
-     "165.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-166",
-      18,
-      20,
-      80,
-      82
-     ],
-     "169.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-170",
-      12,
-      14,
-      86,
-      88
-     ],
-     "173.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-174",
-      9,
-      11,
-      89,
-      91
-     ],
-     "177.5": [
-      "KXNCAAMBTOTAL-26DEC19UKUNC-178",
-      6,
-      7,
-      93,
-      94
-     ]
-    }
+   "seen": {
+    "2": true
    },
+   "snap0": "2026-12-19T19:20:09+00:00",
    "snap60": "2026-12-19T18:58:12+00:00",
    "sport": "cbb"
   },
@@ -11753,9 +12398,9 @@
    "date": "2026-12-23",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC23STANORST",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 52,
@@ -11773,10 +12418,10 @@
    "name": "Stanford Cardinal at Oregon State Beavers",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
-      -1.0,
+      -1.5,
       64.5
      ],
      "betonlineag": [
@@ -11786,10 +12431,6 @@
      "betrivers": [
       -2.0,
       64.5
-     ],
-     "bovada": [
-      -1.0,
-      65.0
      ],
      "draftkings": [
       -1.5,
@@ -11802,31 +12443,27 @@
      "lowvig": [
       -1.5,
       64.0
-     ],
-     "pinnacle": [
-      -1.0,
-      65.0
      ]
     },
     "espn": [
      -1.5,
      64.5
     ],
-    "home_spread": -1.0,
+    "home_spread": -1.5,
     "odds_event": "3194427132e289fee47770503fb20f06",
-    "source": "odds:pinnacle",
-    "total": 65.0
+    "source": "odds:median6",
+    "total": 64.5
    },
    "sport": "cfb"
   },
   "401915453": {
    "date": "2026-12-28",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Duke Blue Devils at Arizona Wildcats",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:08+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -5.0,
@@ -12019,9 +12656,9 @@
    "half_at": "2026-12-19T18:58:00+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19SCARMD",
    "last_eval": "2026-12-19T19:04:58+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "South Carolina Gamecocks at Maryland Terrapins",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T18:01:38+00:00",
     "home_spread": -5.0,
@@ -12033,6 +12670,14 @@
    "pre_asked": 1797706666,
    "seen": {
     "2": true
+   },
+   "settled": {
+    "at": "2026-12-19T21:51:20+00:00",
+    "final_total": 141,
+    "mid_pnl": null,
+    "plays_pnl": 0.0,
+    "q3_mid_pnl": null,
+    "q3_plays_pnl": null
    },
    "slots": {
     "half": "elsewhere"
@@ -12164,7 +12809,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19LAFPSU",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -12182,7 +12827,7 @@
     "line": 153.0
    },
    "name": "Lafayette Leopards at Penn State Nittany Lions",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -12228,110 +12873,7 @@
     "source": "odds:pinnacle",
     "total": 153.0
    },
-   "pre_ladder": {
-    "at": "2026-12-19T19:20:09+00:00",
-    "event": "KXNCAAMBTOTAL-26DEC19LAFPSU",
-    "quotes": {
-     "128.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-129",
-      92,
-      94,
-      6,
-      8
-     ],
-     "133.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-134",
-      87,
-      89,
-      11,
-      13
-     ],
-     "137.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-138",
-      81,
-      84,
-      16,
-      19
-     ],
-     "141.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-142",
-      75,
-      76,
-      24,
-      25
-     ],
-     "144.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-145",
-      69,
-      70,
-      30,
-      31
-     ],
-     "147.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-148",
-      62,
-      63,
-      37,
-      38
-     ],
-     "149.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-150",
-      57,
-      58,
-      42,
-      43
-     ],
-     "151.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-152",
-      53,
-      54,
-      46,
-      47
-     ],
-     "154.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-155",
-      45,
-      46,
-      54,
-      55
-     ],
-     "157.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-158",
-      36,
-      40,
-      60,
-      64
-     ],
-     "161.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-162",
-      28,
-      30,
-      70,
-      72
-     ],
-     "165.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-166",
-      20,
-      23,
-      77,
-      80
-     ],
-     "170.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-171",
-      12,
-      15,
-      85,
-      88
-     ],
-     "173.5": [
-      "KXNCAAMBTOTAL-26DEC19LAFPSU-174",
-      9,
-      12,
-      88,
-      91
-     ]
-    }
-   },
+   "snap0": "2026-12-19T19:20:09+00:00",
    "snap60": "2026-12-19T18:58:12+00:00",
    "sport": "cbb"
   },
@@ -12898,12 +13440,12 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19WSUSEA",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 54,
+      "c": 55,
       "k": 141.5,
       "side": "over"
      },
@@ -12913,12 +13455,12 @@
       "side": "under"
      }
     ],
-    "line": 142.5
+    "line": 143.0
    },
    "name": "Washington State Cougars at Seattle U Redhawks",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "home_spread": -4.5,
     "source": "espn",
     "total": 142.5
@@ -12929,9 +13471,9 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19WYOPORT",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "legs": [
      {
       "c": 54,
@@ -12949,7 +13491,7 @@
    "name": "Wyoming Cowboys at Portland Pilots",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       10.5,
@@ -12999,27 +13541,27 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19CSBLMU",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:20+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "legs": [
      {
-      "c": 56,
+      "c": 57,
       "k": 146.5,
       "side": "over"
      },
      {
-      "c": 53,
+      "c": 52,
       "k": 149.5,
       "side": "under"
      }
     ],
-    "line": 148.5
+    "line": 149.0
    },
    "name": "Cal State Bakersfield Roadrunners at Loyola Marymount Lions",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "home_spread": -7.5,
     "source": "espn",
     "total": 148.5
@@ -13038,7 +13580,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19UWFLUWGA",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:01:40+00:00",
     "legs": [
@@ -13056,7 +13598,7 @@
     "line": 146.5
    },
    "name": "West Florida Argonauts at West Georgia Wolves",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:01:40+00:00",
     "books": {
@@ -13201,9 +13743,9 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19CARKORU",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 54,
@@ -13221,7 +13763,7 @@
    "name": "Central Arkansas Bears at Oral Roberts Golden Eagles",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       1.5,
@@ -13271,7 +13813,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19BELLPEAY",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -13289,7 +13831,7 @@
     "line": 141.5
    },
    "name": "Bellarmine Knights at Austin Peay Governors",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -13335,6 +13877,9 @@
     "source": "odds:pinnacle",
     "total": 142.0
    },
+   "seen": {
+    "2": true
+   },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
   },
@@ -13358,7 +13903,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19ACSTET",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:01:40+00:00",
     "legs": [
@@ -13376,7 +13921,7 @@
     "line": 150.0
    },
    "name": "Abilene Christian Wildcats at Stetson Hatters",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:01:40+00:00",
     "books": {
@@ -13530,12 +14075,12 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19CLEMCIN",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:20+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "legs": [
      {
-      "c": 52,
+      "c": 53,
       "k": 139.5,
       "side": "over"
      },
@@ -13550,10 +14095,10 @@
    "name": "Clemson Tigers at Cincinnati Bearcats",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "home_spread": -7.5,
     "source": "espn",
-    "total": 139.5
+    "total": 140.5
    },
    "sport": "cbb"
   },
@@ -13639,9 +14184,9 @@
   "401918954": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Eastern Michigan Eagles at Louisville Cardinals",
-   "phase": "approaching",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T18:36:41+00:00",
     "home_spread": -23.0,
@@ -13667,9 +14212,9 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19NCSTMISS",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 53,
@@ -13677,7 +14222,7 @@
       "side": "over"
      },
      {
-      "c": 54,
+      "c": 53,
       "k": 145.5,
       "side": "under"
      }
@@ -13687,7 +14232,7 @@
    "name": "NC State Wolfpack at Ole Miss Rebels",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -5.5,
@@ -13719,7 +14264,7 @@
      ],
      "pinnacle": [
       -6.0,
-      145.0
+      144.5
      ]
     },
     "espn": [
@@ -13729,7 +14274,7 @@
     "home_spread": -6.0,
     "odds_event": "59c91a721ead513c9949ca3a2eacfa7c",
     "source": "odds:pinnacle",
-    "total": 145.0
+    "total": 144.5
    },
    "sport": "cbb"
   },
@@ -13737,7 +14282,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19UNLVSMU",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -13755,12 +14300,15 @@
     "line": 156.5
    },
    "name": "SMU Mustangs at UNLV Rebels",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "home_spread": 6.5,
     "source": "espn",
     "total": 156.5
+   },
+   "seen": {
+    "2": true
    },
    "sport": "cbb"
   },
@@ -13826,7 +14374,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19KENNUSF",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:02:47+00:00",
     "legs": [
@@ -13844,7 +14392,7 @@
     "line": 166.0
    },
    "name": "Kennesaw State Owls at South Florida Bulls",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:02:47+00:00",
     "books": {
@@ -14069,70 +14617,74 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19HCTCU",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:01:22+00:00",
     "legs": [
      {
-      "c": 52,
-      "k": 147.5,
+      "c": 55,
+      "k": 144.5,
       "side": "over"
      },
      {
-      "c": 53,
-      "k": 149.5,
+      "c": 55,
+      "k": 147.5,
       "side": "under"
      }
     ],
-    "line": 148.0
+    "line": 146.0
    },
    "name": "Holy Cross Crusaders at TCU Horned Frogs",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:01:22+00:00",
     "books": {
      "betmgm": [
-      -37.5,
-      148.5
+      -36.5,
+      146.5
      ],
      "betonlineag": [
       -36.5,
-      148.5
+      147.0
      ],
      "betrivers": [
       -36.5,
-      148.5
+      146.5
      ],
      "bovada": [
-      -37.0,
-      149.0
+      -36.5,
+      146.5
      ],
      "draftkings": [
       -36.5,
-      148.5
+      146.5
      ],
      "fanduel": [
-      -37.5,
-      148.5
+      -36.5,
+      146.5
      ],
      "lowvig": [
       -36.5,
-      148.5
+      147.0
      ],
      "pinnacle": [
       -36.5,
-      148.5
+      146.5
      ]
     },
     "espn": [
      -36.5,
-     148.5
+     146.5
     ],
     "home_spread": -36.5,
     "odds_event": "3b1142432221da7674aba333f650d6c2",
     "source": "odds:pinnacle",
-    "total": 148.5
+    "total": 146.5
    },
+   "seen": {
+    "1": true
+   },
+   "snap0": "2026-12-19T22:01:22+00:00",
    "sport": "cbb"
   },
   "401919740": {
@@ -14146,7 +14698,7 @@
   "401919741": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Chicago State Cougars at South Dakota Coyotes",
    "phase": "post",
    "pre": {
@@ -14340,9 +14892,9 @@
    "half_at": "2026-12-19T18:57:56+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19URINE",
    "last_eval": "2026-12-19T19:07:09+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Rhode Island Rams at Northeastern Huskies",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T18:05:06+00:00",
     "home_spread": 3.0,
@@ -14354,6 +14906,14 @@
    "pre_asked": 1797706666,
    "seen": {
     "2": true
+   },
+   "settled": {
+    "at": "2026-12-19T21:51:19+00:00",
+    "final_total": 163,
+    "mid_pnl": null,
+    "plays_pnl": 0.0,
+    "q3_mid_pnl": null,
+    "q3_plays_pnl": null
    },
    "slots": {
     "half": "elsewhere"
@@ -14373,7 +14933,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19TOWSGMU",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -14391,7 +14951,7 @@
     "line": 130.5
    },
    "name": "Towson Tigers at George Mason Patriots",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -14436,6 +14996,9 @@
     "odds_event": "19c0e93965b86b10a0ff1256101e74df",
     "source": "odds:pinnacle",
     "total": 130.0
+   },
+   "seen": {
+    "2": true
    },
    "sport": "cbb"
   },
@@ -14506,7 +15069,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19COPPJOES",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:04:59+00:00",
     "legs": [
@@ -14524,7 +15087,7 @@
     "line": 139.0
    },
    "name": "Coppin State Eagles at Saint Joseph's Hawks",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:04:59+00:00",
     "books": {
@@ -14654,7 +15217,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19VCUMSST",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -14672,7 +15235,7 @@
     "line": 148.0
    },
    "name": "VCU Rams at Mississippi State Bulldogs",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -14717,6 +15280,9 @@
     "odds_event": "b0157323c5cc7e503cd255198c9f5666",
     "source": "odds:pinnacle",
     "total": 147.0
+   },
+   "seen": {
+    "2": true
    },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
@@ -14787,9 +15353,9 @@
   "401920302": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:20+00:00",
    "name": "La Sierra Golden Eagles at Cal State Northridge Matadors",
-   "odds_asked": 1797706760,
+   "odds_asked": 1797717083,
    "phase": "pre",
    "pre": {},
    "sport": "cbb"
@@ -14838,7 +15404,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19SACFRES",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -14856,7 +15422,7 @@
     "line": 155.0
    },
    "name": "Sacramento State Hornets at Fresno State Bulldogs",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -14901,6 +15467,9 @@
     "odds_event": "c8e8d800aea1e775e3869c73cef1bce3",
     "source": "odds:pinnacle",
     "total": 155.0
+   },
+   "seen": {
+    "1": true
    },
    "sport": "cbb"
   },
@@ -14963,7 +15532,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19VTUCF",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -14981,7 +15550,7 @@
     "line": 153.0
    },
    "name": "Virginia Tech Hokies at UCF Knights",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -15026,6 +15595,9 @@
     "odds_event": "71c6207d24a104123d2c2b73b71a60d0",
     "source": "odds:pinnacle",
     "total": 153.0
+   },
+   "seen": {
+    "1": true
    },
    "sport": "cbb"
   },
@@ -15234,9 +15806,9 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19DEPSJU",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:20+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "legs": [
      {
       "c": 56,
@@ -15244,37 +15816,37 @@
       "side": "over"
      },
      {
-      "c": 52,
-      "k": 146.5,
+      "c": 57,
+      "k": 149.5,
       "side": "under"
      }
     ],
-    "line": 146.0
+    "line": 146.5
    },
    "name": "DePaul Blue Demons at St. John's Red Storm",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "books": {
      "betmgm": [
       null,
-      145.5
+      146.5
      ],
      "betonlineag": [
       -11.5,
-      146.0
+      147.0
      ],
      "betrivers": [
       -11.5,
-      145.5
+      146.5
      ],
      "bovada": [
-      -11.0,
-      145.5
+      -11.5,
+      147.0
      ],
      "draftkings": [
       -11.5,
-      145.5
+      146.5
      ],
      "fanduel": [
       -10.5,
@@ -15282,21 +15854,21 @@
      ],
      "lowvig": [
       -11.5,
-      146.0
+      147.0
      ],
      "pinnacle": [
       -11.5,
-      145.0
+      146.5
      ]
     },
     "espn": [
      -11.5,
-     145.5
+     146.5
     ],
     "home_spread": -11.5,
     "odds_event": "8d2b8a4f6fafa458986e1322c0e36b36",
     "source": "odds:pinnacle",
-    "total": 145.0
+    "total": 146.5
    },
    "sport": "cbb"
   },
@@ -15334,7 +15906,7 @@
   "401920571": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Seton Hall Pirates at Georgetown Hoyas",
    "phase": "post",
    "pre": {
@@ -15354,27 +15926,27 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19VILLCREI",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 53,
+      "c": 52,
       "k": 148.5,
       "side": "over"
      },
      {
-      "c": 56,
-      "k": 151.5,
+      "c": 51,
+      "k": 149.5,
       "side": "under"
      }
     ],
-    "line": 149.5
+    "line": 149.0
    },
    "name": "Villanova Wildcats at Creighton Bluejays",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -5.5,
@@ -15424,27 +15996,27 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19XAVMARQ",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 53,
-      "k": 148.5,
+      "c": 55,
+      "k": 146.5,
       "side": "over"
      },
      {
       "c": 52,
-      "k": 149.5,
+      "k": 148.5,
       "side": "under"
      }
     ],
-    "line": 149.0
+    "line": 148.0
    },
    "name": "Xavier Musketeers at Marquette Golden Eagles",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -6.5,
@@ -15452,27 +16024,27 @@
      ],
      "betonlineag": [
       -6.5,
-      148.5
+      149.0
      ],
      "betrivers": [
       -6.5,
-      149.5
+      148.5
      ],
      "bovada": [
       -6.5,
-      148.5
+      148.0
      ],
      "draftkings": [
       -6.5,
-      149.5
+      148.5
      ],
      "fanduel": [
       -6.5,
-      149.5
+      148.5
      ],
      "lowvig": [
       -6.5,
-      148.5
+      149.0
      ],
      "pinnacle": [
       -6.5,
@@ -15481,7 +16053,7 @@
     },
     "espn": [
      -6.5,
-     149.5
+     148.5
     ],
     "home_spread": -6.5,
     "odds_event": "606809700711c93d523da429d3d35126",
@@ -15619,13 +16191,13 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19SEMOLIP",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 57,
-      "k": 154.5,
+      "c": 52,
+      "k": 157.5,
       "side": "over"
      },
      {
@@ -15634,15 +16206,140 @@
       "side": "under"
      }
     ],
-    "line": 157.5
+    "line": 158.0
    },
    "name": "Southeast Missouri State Redhawks at Lipscomb Bisons",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "home_spread": -4.5,
     "source": "espn",
-    "total": 157.5
+    "total": 158.5
+   },
+   "pre_ladder": {
+    "at": "2026-12-19T22:13:19+00:00",
+    "event": "KXNCAAMBTOTAL-26DEC19SEMOLIP",
+    "quotes": {
+     "128.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-129",
+      87,
+      99,
+      1,
+      13
+     ],
+     "133.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-134",
+      89,
+      93,
+      7,
+      11
+     ],
+     "137.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-138",
+      87,
+      89,
+      11,
+      13
+     ],
+     "141.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-142",
+      80,
+      87,
+      13,
+      20
+     ],
+     "144.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-145",
+      66,
+      80,
+      20,
+      34
+     ],
+     "147.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-148",
+      63,
+      80,
+      20,
+      37
+     ],
+     "149.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-150",
+      65,
+      78,
+      22,
+      35
+     ],
+     "151.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-152",
+      59,
+      67,
+      33,
+      41
+     ],
+     "154.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-155",
+      52,
+      64,
+      36,
+      48
+     ],
+     "157.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-158",
+      50,
+      52,
+      48,
+      50
+     ],
+     "161.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-162",
+      40,
+      42,
+      58,
+      60
+     ],
+     "165.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-166",
+      25,
+      41,
+      59,
+      75
+     ],
+     "170.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-171",
+      18,
+      32,
+      68,
+      82
+     ],
+     "171.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-172",
+      9,
+      21,
+      79,
+      91
+     ],
+     "176.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-177",
+      3,
+      16,
+      84,
+      97
+     ],
+     "177.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-178",
+      2,
+      18,
+      82,
+      98
+     ],
+     "178.5": [
+      "KXNCAAMBTOTAL-26DEC19SEMOLIP-179",
+      2,
+      19,
+      81,
+      98
+     ]
+    }
    },
    "sport": "cbb"
   },
@@ -15844,7 +16541,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19AAMUTNST",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -15862,7 +16559,7 @@
     "line": 146.0
    },
    "name": "Alabama A&M Bulldogs at Tennessee State Tigers",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -15907,6 +16604,9 @@
     "odds_event": "327e350c532723b7fde73905e3807d40",
     "source": "odds:pinnacle",
     "total": 146.5
+   },
+   "seen": {
+    "1": true
    },
    "sport": "cbb"
   },
@@ -15997,10 +16697,44 @@
    "sport": "cbb"
   },
   "401920803": {
+   "break_read_at": "2026-12-19T21:56:54+00:00",
+   "center_src": "sharp",
+   "clear": {},
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
+   "h2": {
+    "at": "2026-12-19T22:01:20+00:00",
+    "at_s": 1797717680.0516894,
+    "books": {
+     "bovada": [
+      78.0,
+      -105,
+      -115
+     ],
+     "draftkings": [
+      77.5,
+      -115,
+      -120
+     ],
+     "fanduel": [
+      77.5,
+      -120,
+      -105
+     ]
+    },
+    "calls": 2,
+    "line": 77.5,
+    "n": 3,
+    "source": "median3"
+   },
+   "half": {
+    "away": 35,
+    "home": 24
+   },
+   "half_at": "2026-12-19T21:56:54+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19WISAUB",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_eval": "2026-12-19T22:12:15+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -16018,7 +16752,7 @@
     "line": 145.0
    },
    "name": "Wisconsin Badgers at Auburn Tigers",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -16064,7 +16798,15 @@
     "source": "odds:pinnacle",
     "total": 144.5
    },
-   "sport": "cbb"
+   "seen": {
+    "1": true,
+    "2": true
+   },
+   "slots": {
+    "half": "elsewhere"
+   },
+   "sport": "cbb",
+   "spot_lane": null
   },
   "401920813": {
    "date": "2026-12-17",
@@ -16102,27 +16844,27 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19SELAETAM",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 61,
-      "k": 137.5,
+      "c": 52,
+      "k": 141.5,
       "side": "over"
      },
      {
-      "c": 60,
+      "c": 58,
       "k": 144.5,
       "side": "under"
      }
     ],
-    "line": 141.5
+    "line": 142.0
    },
    "name": "SE Louisiana Lions at East Texas A&M Lions",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -1.5,
@@ -16138,11 +16880,11 @@
      ],
      "bovada": [
       -2.0,
-      141.5
+      142.0
      ],
      "draftkings": [
       -1.5,
-      140.5
+      141.5
      ],
      "fanduel": [
       -1.5,
@@ -16159,13 +16901,14 @@
     },
     "espn": [
      -1.5,
-     140.5
+     141.5
     ],
     "home_spread": -1.5,
     "odds_event": "02b6bd295e907c8645d51e13afd060b1",
     "source": "odds:pinnacle",
     "total": 141.5
    },
+   "snap60": "2026-12-19T22:00:16+00:00",
    "sport": "cbb"
   },
   "401920852": {
@@ -16220,7 +16963,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19JACUSC",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -16238,7 +16981,7 @@
     "line": 150.5
    },
    "name": "Jacksonville Dolphins at USC Trojans",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -16283,6 +17026,9 @@
     "odds_event": "cb737886d449e1e61012e40c9a7b4511",
     "source": "odds:pinnacle",
     "total": 149.5
+   },
+   "seen": {
+    "1": true
    },
    "sport": "cbb"
   },
@@ -16454,7 +17200,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19EIUNIU",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -16472,7 +17218,7 @@
     "line": 135.5
    },
    "name": "Eastern Illinois Panthers at Northern Illinois Huskies",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -16517,6 +17263,9 @@
     "odds_event": "717ab747558f313b5621f2fadd580fbf",
     "source": "odds:pinnacle",
     "total": 135.5
+   },
+   "seen": {
+    "2": true
    },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
@@ -16650,7 +17399,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19MOREUNCA",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -16668,12 +17417,15 @@
     "line": 143.5
    },
    "name": "Morehead State Eagles at UNC Asheville Bulldogs",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "home_spread": -5.5,
     "source": "espn",
     "total": 144.5
+   },
+   "seen": {
+    "1": true
    },
    "sport": "cbb"
   },
@@ -16728,7 +17480,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19LINWUMKC",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -16746,12 +17498,16 @@
     "line": 149.0
    },
    "name": "Lindenwood Lions at Kansas City Roos",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "home_spread": -5.5,
     "source": "espn",
     "total": 148.5
+   },
+   "seen": {
+    "2": true,
+    "3": true
    },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
@@ -16935,7 +17691,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19RICEDEN",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -16953,7 +17709,7 @@
     "line": 149.0
    },
    "name": "Rice Owls at Denver Pioneers",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -16998,6 +17754,9 @@
     "odds_event": "50fb68f3a78cac045797557d345096d0",
     "source": "odds:pinnacle",
     "total": 148.5
+   },
+   "seen": {
+    "2": true
    },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
@@ -17153,9 +17912,9 @@
   "401921146": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Montreat Cavaliers at Elon Phoenix",
-   "odds_asked": 1797706693,
+   "odds_asked": 1797717082,
    "phase": "pre",
    "pre": {},
    "sport": "cbb"
@@ -17452,9 +18211,9 @@
    "half_at": "2026-12-19T18:57:52+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19MONMPENN",
    "last_eval": "2026-12-19T19:04:57+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Monmouth Hawks at Pennsylvania Quakers",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T18:02:20+00:00",
     "home_spread": -8.0,
@@ -17466,6 +18225,14 @@
    "pre_asked": 1797706666,
    "seen": {
     "2": true
+   },
+   "settled": {
+    "at": "2026-12-19T21:51:18+00:00",
+    "final_total": 132,
+    "mid_pnl": null,
+    "plays_pnl": 0.0,
+    "q3_mid_pnl": null,
+    "q3_plays_pnl": null
    },
    "slots": {
     "half": "elsewhere"
@@ -17555,7 +18322,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19PRENAVY",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:02:47+00:00",
     "legs": [
@@ -17573,7 +18340,7 @@
     "line": 134.0
    },
    "name": "Presbyterian Blue Hose at Navy Midshipmen",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:02:47+00:00",
     "books": {
@@ -17655,12 +18422,12 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19MSUGONZ",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 52,
+      "c": 53,
       "k": 150.5,
       "side": "over"
      },
@@ -17675,19 +18442,19 @@
    "name": "Gonzaga Bulldogs at Michigan State Spartans",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
-      -1.5,
+      1.5,
       150.5
      ],
      "betonlineag": [
-      0.0,
-      150.5
+      1.0,
+      151.0
      ],
      "betrivers": [
       -1.5,
-      150.5
+      151.5
      ],
      "bovada": [
       1.0,
@@ -17695,15 +18462,15 @@
      ],
      "draftkings": [
       1.5,
-      150.5
+      151.5
      ],
      "fanduel": [
-      -1.5,
-      149.5
+      1.5,
+      150.5
      ],
      "lowvig": [
-      0.0,
-      150.5
+      1.0,
+      151.0
      ],
      "pinnacle": [
       1.0,
@@ -17712,12 +18479,158 @@
     },
     "espn": [
      1.5,
-     150.5
+     151.5
     ],
     "home_spread": 1.0,
     "odds_event": "0b71f7ec8e8fa620cf7a96de634537c1",
     "source": "odds:pinnacle",
     "total": 151.0
+   },
+   "pre_ladder": {
+    "at": "2026-12-19T22:13:19+00:00",
+    "event": "KXNCAAMBTOTAL-26DEC19MSUGONZ",
+    "quotes": {
+     "123.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-124",
+      94,
+      98,
+      2,
+      6
+     ],
+     "125.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-126",
+      92,
+      96,
+      4,
+      8
+     ],
+     "129.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-130",
+      89,
+      97,
+      3,
+      11
+     ],
+     "133.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-134",
+      85,
+      88,
+      12,
+      15
+     ],
+     "137.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-138",
+      80,
+      83,
+      17,
+      20
+     ],
+     "140.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-141",
+      74,
+      75,
+      25,
+      26
+     ],
+     "143.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-144",
+      67,
+      69,
+      31,
+      33
+     ],
+     "146.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-147",
+      60,
+      61,
+      39,
+      40
+     ],
+     "148.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-149",
+      56,
+      58,
+      42,
+      44
+     ],
+     "149.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-150",
+      53,
+      54,
+      46,
+      47
+     ],
+     "150.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-151",
+      50,
+      53,
+      47,
+      50
+     ],
+     "151.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-152",
+      48,
+      50,
+      50,
+      52
+     ],
+     "152.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-153",
+      45,
+      48,
+      52,
+      55
+     ],
+     "154.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-155",
+      41,
+      44,
+      56,
+      59
+     ],
+     "157.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-158",
+      35,
+      36,
+      64,
+      65
+     ],
+     "160.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-161",
+      28,
+      30,
+      70,
+      72
+     ],
+     "163.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-164",
+      22,
+      26,
+      74,
+      78
+     ],
+     "167.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-168",
+      15,
+      18,
+      82,
+      85
+     ],
+     "171.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-172",
+      10,
+      13,
+      87,
+      90
+     ],
+     "175.5": [
+      "KXNCAAMBTOTAL-26DEC19MSUGONZ-176",
+      4,
+      9,
+      91,
+      96
+     ]
+    }
    },
    "sport": "cbb"
   },
@@ -17725,9 +18638,9 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19BYUSDSU",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:20+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "legs": [
      {
       "c": 54,
@@ -17745,26 +18658,26 @@
    "name": "BYU Cougars at San Diego State Aztecs",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "books": {
      "betmgm": [
-      5.5,
+      6.5,
       157.5
      ],
      "betonlineag": [
-      6.0,
+      6.5,
       158.0
      ],
      "betrivers": [
-      5.5,
-      157.5
+      6.5,
+      156.5
      ],
      "bovada": [
-      5.5,
+      6.5,
       157.5
      ],
      "draftkings": [
-      5.5,
+      6.5,
       157.5
      ],
      "fanduel": [
@@ -17772,7 +18685,7 @@
       157.5
      ],
      "lowvig": [
-      6.0,
+      6.5,
       158.0
      ],
      "pinnacle": [
@@ -17781,7 +18694,7 @@
      ]
     },
     "espn": [
-     5.5,
+     6.5,
      157.5
     ],
     "home_spread": 6.0,
@@ -18074,9 +18987,9 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19SHSUUTAH",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
       "c": 56,
@@ -18094,7 +19007,7 @@
    "name": "Sam Houston Bearkats at Utah Utes",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -5.5,
@@ -18110,7 +19023,7 @@
      ],
      "bovada": [
       -5.5,
-      149.0
+      149.5
      ],
      "draftkings": [
       -5.5,
@@ -18118,14 +19031,14 @@
      ],
      "fanduel": [
       -4.5,
-      148.5
+      149.5
      ],
      "lowvig": [
       -5.0,
       149.0
      ],
      "pinnacle": [
-      -6.0,
+      -5.5,
       149.0
      ]
     },
@@ -18133,7 +19046,7 @@
      -5.5,
      149.5
     ],
-    "home_spread": -6.0,
+    "home_spread": -5.5,
     "odds_event": "f2b1785fd856b66d8bff2c9364f218e8",
     "source": "odds:pinnacle",
     "total": 149.0
@@ -18305,7 +19218,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19MORGLONG",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -18323,7 +19236,7 @@
     "line": 163.0
    },
    "name": "Morgan State Bears at Longwood Lancers",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -18369,6 +19282,9 @@
     "source": "odds:pinnacle",
     "total": 162.5
    },
+   "seen": {
+    "2": true
+   },
    "snap60": "2026-12-19T19:00:33+00:00",
    "sport": "cbb"
   },
@@ -18386,7 +19302,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19RADUNCW",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:08:15+00:00",
     "legs": [
@@ -18404,7 +19320,7 @@
     "line": 144.0
    },
    "name": "Radford Highlanders at UNC Wilmington Seahawks",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:08:15+00:00",
     "books": {
@@ -18468,7 +19384,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19TARLFGCU",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:03:53+00:00",
     "legs": [
@@ -18486,7 +19402,7 @@
     "line": 149.0
    },
    "name": "Tarleton State Texans at Florida Gulf Coast Eagles",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:03:53+00:00",
     "books": {
@@ -18550,31 +19466,32 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19UNFUTA",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 52,
+      "c": 53,
       "k": 165.5,
       "side": "over"
      },
      {
-      "c": 61,
+      "c": 60,
       "k": 170.5,
       "side": "under"
      }
     ],
-    "line": 166.0
+    "line": 166.5
    },
    "name": "North Florida Ospreys at UT Arlington Mavericks",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "home_spread": -8.5,
     "source": "espn",
-    "total": 166.5
+    "total": 167.5
    },
+   "snap60": "2026-12-19T22:00:16+00:00",
    "sport": "cbb"
   },
   "401922235": {
@@ -18617,10 +19534,34 @@
    "sport": "cbb"
   },
   "401922237": {
+   "break_read_at": "2026-12-19T21:56:50+00:00",
+   "center_src": "sharp",
+   "clear": {},
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
+   "h2": {
+    "at": "2026-12-19T22:01:19+00:00",
+    "at_s": 1797717679.1971507,
+    "books": {
+     "draftkings": [
+      84.5,
+      -120,
+      -110
+     ]
+    },
+    "calls": 2,
+    "line": 84.5,
+    "n": 1,
+    "source": "median1"
+   },
+   "half": {
+    "away": 35,
+    "home": 35
+   },
+   "half_at": "2026-12-19T21:56:50+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19QUCUNA",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_eval": "2026-12-19T22:12:14+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -18638,7 +19579,7 @@
     "line": 165.5
    },
    "name": "Queens University Royals at North Alabama Lions",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -18684,7 +19625,15 @@
     "source": "odds:pinnacle",
     "total": 166.0
    },
-   "sport": "cbb"
+   "seen": {
+    "1": true,
+    "2": true
+   },
+   "slots": {
+    "half": "elsewhere"
+   },
+   "sport": "cbb",
+   "spot_lane": null
   },
   "401922243": {
    "date": "2026-12-16",
@@ -19050,9 +19999,9 @@
    "half_at": "2026-12-19T19:00:29+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19MURRINST",
    "last_eval": "2026-12-19T19:15:52+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Murray State Racers at Indiana State Sycamores",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T18:06:27+00:00",
     "home_spread": 17.0,
@@ -19065,6 +20014,14 @@
    "seen": {
     "1": true,
     "2": true
+   },
+   "settled": {
+    "at": "2026-12-19T21:51:18+00:00",
+    "final_total": 171,
+    "mid_pnl": null,
+    "plays_pnl": 0.0,
+    "q3_mid_pnl": null,
+    "q3_plays_pnl": null
    },
    "sheet": {
     "at": "2026-12-19T19:00:30+00:00",
@@ -19148,16 +20105,25 @@
    "sport": "cbb"
   },
   "401923320": {
+   "break_read_at": "2026-12-19T22:04:43+00:00",
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "half": {
+    "away": 42,
+    "home": 27
+   },
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "UAlbany Great Danes at Drexel Dragons",
-   "phase": "pre",
+   "noted_no_market": true,
+   "phase": "half",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "home_spread": -8.5,
     "source": "espn",
     "total": 140.5
+   },
+   "seen": {
+    "1": true
    },
    "sport": "cbb"
   },
@@ -19172,11 +20138,11 @@
   "401923399": {
    "date": "2027-01-02",
    "first_seen": "2026-12-13T05:45:44+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Ohio Bobcats at North Dakota State Bison",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:09+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       -10.5,
@@ -19310,13 +20276,23 @@
    "sport": "cbb"
   },
   "401924748": {
+   "break_read_at": "2026-12-19T21:51:10+00:00",
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "half": {
+    "away": 24,
+    "home": 46
+   },
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "St. Joseph's Brooklyn Bears at Yale Bulldogs",
+   "noted_no_line": true,
    "odds_asked": 1797706693,
-   "phase": "pre",
+   "phase": "live",
    "pre": {},
+   "pre_asked": 1797718400,
+   "seen": {
+    "2": true
+   },
    "sport": "cbb"
   },
   "401924781": {
@@ -19397,7 +20373,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19QUINUCLA",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -19415,7 +20391,7 @@
     "line": 147.0
    },
    "name": "Quinnipiac Bobcats at UCLA Bruins",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -19460,6 +20436,9 @@
     "odds_event": "87ee6ca7fc68861d76d95e09816cf884",
     "source": "odds:pinnacle",
     "total": 146.0
+   },
+   "seen": {
+    "1": true
    },
    "sport": "cbb"
   },
@@ -19727,7 +20706,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19UNOHCU",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -19745,7 +20724,7 @@
     "line": 151.0
    },
    "name": "LSU New Orleans Privateers at Houston Christian Huskies",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -19791,33 +20770,36 @@
     "source": "odds:pinnacle",
     "total": 151.0
    },
+   "seen": {
+    "1": true
+   },
    "sport": "cbb"
   },
   "401924995": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19NICHIW",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:00:16+00:00",
     "legs": [
      {
-      "c": 56,
-      "k": 137.5,
+      "c": 63,
+      "k": 133.5,
       "side": "over"
      },
      {
-      "c": 55,
+      "c": 59,
       "k": 141.5,
       "side": "under"
      }
     ],
-    "line": 139.5
+    "line": 137.5
    },
    "name": "Nicholls Colonels at Incarnate Word Cardinals",
-   "phase": "pre",
+   "phase": "live",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:00:16+00:00",
     "books": {
      "betmgm": [
       -4.5,
@@ -19833,7 +20815,7 @@
      ],
      "bovada": [
       -4.5,
-      140.0
+      139.5
      ],
      "draftkings": [
       -4.5,
@@ -19849,7 +20831,7 @@
      ],
      "pinnacle": [
       -5.0,
-      140.0
+      139.0
      ]
     },
     "espn": [
@@ -19859,8 +20841,12 @@
     "home_spread": -5.0,
     "odds_event": "4a791e66685a264e4f6d23190858114a",
     "source": "odds:pinnacle",
-    "total": 140.0
+    "total": 139.0
    },
+   "seen": {
+    "1": true
+   },
+   "snap0": "2026-12-19T22:00:16+00:00",
    "sport": "cbb"
   },
   "401925016": {
@@ -19875,7 +20861,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19LAMAMCC",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -19893,12 +20879,15 @@
     "line": 158.5
    },
    "name": "Lamar Cardinals at Texas A&M-Corpus Christi Islanders",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "home_spread": -1.5,
     "source": "espn",
     "total": 158.5
+   },
+   "seen": {
+    "1": true
    },
    "sport": "cbb"
   },
@@ -19914,7 +20903,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19MCNSNWST",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:10+00:00",
     "legs": [
@@ -19932,7 +20921,7 @@
     "line": 135.0
    },
    "name": "McNeese Cowboys at Northwestern State Demons",
-   "phase": "pre",
+   "phase": "approaching",
    "pre": {
     "at": "2026-12-19T19:20:10+00:00",
     "books": {
@@ -19978,6 +20967,9 @@
     "source": "odds:pinnacle",
     "total": 135.5
    },
+   "seen": {
+    "1": true
+   },
    "sport": "cbb"
   },
   "401925053": {
@@ -20008,34 +21000,34 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19SFAUTRGV",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "legs": [
      {
-      "c": 58,
+      "c": 57,
       "k": 141.5,
       "side": "over"
      },
      {
-      "c": 52,
+      "c": 53,
       "k": 144.5,
       "side": "under"
      }
     ],
-    "line": 144.0
+    "line": 143.5
    },
    "name": "Stephen F. Austin Lumberjacks at UT Rio Grande Valley Vaqueros",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:19+00:00",
     "books": {
      "betmgm": [
       1.5,
       144.5
      ],
      "betonlineag": [
-      0.0,
+      2.0,
       144.0
      ],
      "betrivers": [
@@ -20044,34 +21036,146 @@
      ],
      "bovada": [
       1.5,
-      143.5
+      144.0
      ],
      "draftkings": [
       1.5,
-      144.5
+      143.5
      ],
      "fanduel": [
       1.5,
       143.5
      ],
      "lowvig": [
-      0.0,
+      2.0,
       144.0
      ],
      "pinnacle": [
-      1.5,
-      143.5
+      1.0,
+      143.0
      ]
     },
     "espn": [
      1.5,
-     144.5
+     143.5
     ],
-    "home_spread": 1.5,
+    "home_spread": 1.0,
     "odds_event": "89bedd1f0b144ce4a3483724d09104b9",
     "source": "odds:pinnacle",
-    "total": 143.5
+    "total": 143.0
    },
+   "pre_ladder": {
+    "at": "2026-12-19T22:13:19+00:00",
+    "event": "KXNCAAMBTOTAL-26DEC19SFAUTRGV",
+    "quotes": {
+     "120.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-121",
+      92,
+      94,
+      6,
+      8
+     ],
+     "125.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-126",
+      87,
+      89,
+      11,
+      13
+     ],
+     "128.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-129",
+      82,
+      84,
+      16,
+      18
+     ],
+     "133.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-134",
+      73,
+      75,
+      25,
+      27
+     ],
+     "137.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-138",
+      65,
+      67,
+      33,
+      35
+     ],
+     "141.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-142",
+      56,
+      57,
+      43,
+      44
+     ],
+     "144.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-145",
+      47,
+      48,
+      52,
+      53
+     ],
+     "147.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-148",
+      41,
+      42,
+      58,
+      59
+     ],
+     "149.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-150",
+      35,
+      37,
+      63,
+      65
+     ],
+     "151.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-152",
+      32,
+      33,
+      67,
+      68
+     ],
+     "154.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-155",
+      25,
+      26,
+      74,
+      75
+     ],
+     "157.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-158",
+      19,
+      21,
+      79,
+      81
+     ],
+     "161.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-162",
+      14,
+      15,
+      85,
+      86
+     ],
+     "165.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-166",
+      9,
+      11,
+      89,
+      91
+     ],
+     "170.5": [
+      "KXNCAAMBTOTAL-26DEC19SFAUTRGV-171",
+      5,
+      7,
+      93,
+      95
+     ]
+    }
+   },
+   "snap60": "2026-12-19T21:51:22+00:00",
    "sport": "cbb"
   },
   "401925101": {
@@ -20256,7 +21360,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19UMESHAMP",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:02:47+00:00",
     "legs": [
@@ -20274,7 +21378,7 @@
     "line": 127.5
    },
    "name": "Maryland Eastern Shore Hawks at Hampton Pirates",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:02:47+00:00",
     "home_spread": -13.5,
@@ -20307,7 +21411,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19WRSTTEM",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:01:40+00:00",
     "legs": [
@@ -20325,7 +21429,7 @@
     "line": 151.0
    },
    "name": "Wright State Raiders at Temple Owls",
-   "phase": "live",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:01:40+00:00",
     "books": {
@@ -20389,27 +21493,27 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19USUTLSA",
-   "last_seen": "2026-12-19T19:20:10+00:00",
+   "last_seen": "2026-12-19T22:13:20+00:00",
    "mkt": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "legs": [
      {
-      "c": 52,
+      "c": 54,
       "k": 153.5,
       "side": "over"
      },
      {
-      "c": 55,
+      "c": 52,
       "k": 155.5,
       "side": "under"
      }
     ],
-    "line": 154.0
+    "line": 155.0
    },
    "name": "Utah State Aggies at Tulsa Golden Hurricane",
    "phase": "pre",
    "pre": {
-    "at": "2026-12-19T19:20:10+00:00",
+    "at": "2026-12-19T22:13:20+00:00",
     "books": {
      "betmgm": [
       12.5,
@@ -20417,7 +21521,7 @@
      ],
      "betonlineag": [
       12.0,
-      154.0
+      154.5
      ],
      "bovada": [
       12.0,
@@ -20429,11 +21533,11 @@
      ],
      "fanduel": [
       12.5,
-      153.5
+      154.5
      ],
      "lowvig": [
       12.0,
-      154.0
+      154.5
      ],
      "pinnacle": [
       12.0,
@@ -20442,7 +21546,7 @@
     },
     "espn": [
      12.5,
-     153.5
+     154.5
     ],
     "home_spread": 12.0,
     "odds_event": "39fe4c8836cc7668408387bf7569f3e0",
@@ -21053,10 +22157,10 @@
   "401926738": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Champion Christian Tigers at UT Martin Skyhawks",
    "odds_asked": 1797706692,
-   "phase": "pre",
+   "phase": "post",
    "pre": {},
    "sport": "cbb"
   },
@@ -21216,10 +22320,10 @@
     "away": 29,
     "home": 46
    },
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Franklin Pierce Ravens at Delaware State Hornets",
    "noted_no_line": true,
-   "phase": "live",
+   "phase": "post",
    "pre_asked": 1797708009,
    "seen": {
     "2": true
@@ -21555,10 +22659,10 @@
   "401928820": {
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "name": "Kuyper Cougars at Purdue Fort Wayne Mastodons",
    "odds_asked": 1797706692,
-   "phase": "live",
+   "phase": "post",
    "pre": {},
    "pre_asked": 1797708009,
    "seen": {
@@ -21648,7 +22752,7 @@
    "date": "2026-12-19",
    "first_seen": "2026-12-19T18:57:45+00:00",
    "kalshi_total_event": "KXNCAAMBTOTAL-26DEC19TXSOTXST",
-   "last_seen": "2026-12-19T19:20:09+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-19T19:20:09+00:00",
     "legs": [
@@ -21666,7 +22770,7 @@
     "line": 146.0
    },
    "name": "Texas Southern Tigers at Texas State Bobcats",
-   "phase": "pre",
+   "phase": "post",
    "pre": {
     "at": "2026-12-19T19:20:09+00:00",
     "books": {
@@ -21712,117 +22816,7 @@
     "source": "odds:pinnacle",
     "total": 145.5
    },
-   "pre_ladder": {
-    "at": "2026-12-19T19:20:09+00:00",
-    "event": "KXNCAAMBTOTAL-26DEC19TXSOTXST",
-    "quotes": {
-     "122.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-123",
-      89,
-      96,
-      4,
-      11
-     ],
-     "127.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-128",
-      86,
-      88,
-      12,
-      14
-     ],
-     "128.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-129",
-      85,
-      88,
-      12,
-      15
-     ],
-     "133.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-134",
-      75,
-      76,
-      24,
-      25
-     ],
-     "137.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-138",
-      70,
-      72,
-      28,
-      30
-     ],
-     "141.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-142",
-      61,
-      62,
-      38,
-      39
-     ],
-     "144.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-145",
-      53,
-      54,
-      46,
-      47
-     ],
-     "147.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-148",
-      46,
-      47,
-      53,
-      54
-     ],
-     "149.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-150",
-      41,
-      42,
-      58,
-      59
-     ],
-     "151.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-152",
-      36,
-      38,
-      62,
-      64
-     ],
-     "154.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-155",
-      29,
-      32,
-      68,
-      71
-     ],
-     "157.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-158",
-      23,
-      25,
-      75,
-      77
-     ],
-     "161.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-162",
-      17,
-      19,
-      81,
-      83
-     ],
-     "165.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-166",
-      11,
-      12,
-      88,
-      89
-     ],
-     "170.5": [
-      "KXNCAAMBTOTAL-26DEC19TXSOTXST-171",
-      6,
-      8,
-      92,
-      94
-     ]
-    }
-   },
+   "snap0": "2026-12-19T19:20:09+00:00",
    "snap60": "2026-12-19T18:58:12+00:00",
    "sport": "cbb"
   },
@@ -22136,7 +23130,7 @@
    "date": "2026-12-16",
    "first_seen": "2026-12-13T05:45:44+00:00",
    "kalshi_total_event": "KXNCAAFTOTAL-26DEC16USAFRES",
-   "last_seen": "2026-12-19T19:20:08+00:00",
+   "last_seen": "2026-12-19T22:13:19+00:00",
    "mkt": {
     "at": "2026-12-16T11:09:42+00:00",
     "legs": [
@@ -22597,31 +23591,31 @@
  },
  "odds_api": {
   "cbb": {
-   "at": 1797707880.5489135,
-   "calls": 2,
+   "at": 1797718269.061783,
+   "calls": 4,
    "day": "2026-12-19",
-   "games": 98
+   "games": 70
   },
   "cfb": {
-   "at": 1797706659.909689,
-   "calls": 1,
+   "at": 1797717059.8432677,
+   "calls": 2,
    "day": "2026-12-19",
-   "games": 39
+   "games": 37
   },
   "nba": {
-   "at": 1797300173.7850792,
+   "at": 1797717061.3921285,
    "calls": 1,
-   "day": "2026-12-14",
-   "games": 12
+   "day": "2026-12-19",
+   "games": 4
   },
   "nfl": {
-   "at": 1797706822.0704343,
-   "calls": 1,
+   "at": 1797717059.474678,
+   "calls": 2,
    "day": "2026-12-19",
    "games": 31
   },
-  "remaining": 97701,
-  "usage_at": "2026-12-19T19:18:00+00:00",
-  "used": 2299
+  "remaining": 97604,
+  "usage_at": "2026-12-19T22:11:09+00:00",
+  "used": 2396
  }
 }
