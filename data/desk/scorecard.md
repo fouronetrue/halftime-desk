@@ -1,6 +1,6 @@
 # Halftime Desk scorecard
 
-Written by the nightly export on 2027-01-01 (UTC) from the Supabase results table (3338 games, graded by the worker and the GitHub backup) plus the 0 games only log/results.csv has (graded before the mirror existed). One row a game window; 3809 windows on 3338 games. The repo scorecard (python watch.py --scorecard) sees only what reached the CSV; this one sees everything.
+Written by the nightly export on 2027-01-02 (UTC) from the Supabase results table (3358 games, graded by the worker and the GitHub backup) plus the 0 games only log/results.csv has (graded before the mirror existed). One row a game window; 3835 windows on 3358 games. The repo scorecard (python watch.py --scorecard) sees only what reached the CSV; this one sees everything.
 
 ## Lead play per game window
 
@@ -30,13 +30,13 @@ The play the push led with: the first single, or the middle when it led. The end
 | Dec 15 to Dec 21 | NFL | 2 | 1 | $6 | $+1 |
 | Dec 22 to Dec 28 | CFB | 1 | 0 | $8 | $-8 |
 | Dec 22 to Dec 28 | NFL | 1 | 0 | $12 | $-12 |
-| Dec 29 to Dec 31 | CFB | 1 | 1 | $7 | $+9 |
+| Dec 29 to Jan 1 | CFB | 1 | 1 | $7 | $+9 |
 | all | all | 51 | 24 | $1,809 | $+244 |
 | all, without the misreads | all | 45 | 21 | $1,144 | $-126 |
 
 Misreads: 6 plays ($+370) from windows whose fair line sat 10+ points from the market, the quarter-break bug's signature (a quarter's score priced as a break; fixed Oct 25, claude/breaks-oct25.md): CFB WMU @ CMU Oct 17 $+106, NFL ARI @ LAR Oct 18 $+408, NBA DEN @ OKC Oct 22 (end of 3rd) $+251, NBA GS @ PHX Oct 24 (end of 3rd) $-132, NBA MIA @ CHA Oct 24 $-132, NBA LAC @ OKC Oct 25 (end of 3rd) $-132.
 
-End of 3rd (NBA): 471 windows graded, 3 with a play, $-13 on $354.
+End of 3rd (NBA): 477 windows graded, 3 with a play, $-13 on $354.
 
 ## The tiers (live Nov 12)
 
@@ -55,8 +55,8 @@ Every graded half that sat in a configured cell, live or shadow, counted on the 
 
 | sport | cell | mode | lane side | halves | on the lane side of the line | finals past the line, lane side |
 |---|---|---|---|---|---|---|
-| CBB | 15+ point favorite not up by 15 | shadow | under | 351 | 174 of 345 (50%) | +0.2 |
-| CFB | favorite leading by 1-7 | shadow | over | 129 | 62 of 123 (50%) | +1.0 |
+| CBB | 15+ point favorite not up by 15 | shadow | under | 353 | 176 of 347 (51%) | +0.3 |
+| CFB | favorite leading by 1-7 | shadow | over | 130 | 62 of 124 (50%) | +1.0 |
 | CFB | first half 10+ over the pace | shadow | over | 77 | 35 of 74 (47%) | +0.3 |
 | NFL | home favorite trailing | live | over | 21 | 13 of 21 (62%) | +1.8 |
 
@@ -66,10 +66,10 @@ Set on Nov 12, before the plays they judge (the Playbook has them in full).
 
 - Plays on price: 18 of 50 graded since Nov 12, 11 won, $+19 on $241. Half stake stays (32 more to the review).
 - Spot lane home_fav_trailing: 7 of 30 graded plays since Nov 12, 4 won, $+4 on $23. The lane stays at its stake (23 more to the review).
-- Shadow cell CBB 15+ point favorite not up by 15 (under): 174 of 345 on its side of Kalshi's line (50%). Stays in shadow.
-- Shadow cell CFB favorite leading by 1-7 (over): 62 of 123 on its side of Kalshi's line (50%). Stays in shadow (27 more to the first review).
+- Shadow cell CBB 15+ point favorite not up by 15 (under): 176 of 347 on its side of Kalshi's line (51%). Stays in shadow.
+- Shadow cell CFB favorite leading by 1-7 (over): 62 of 124 on its side of Kalshi's line (50%). Stays in shadow (26 more to the first review).
 - Shadow cell CFB first half 10+ over the pace (over): 35 of 74 on its side of Kalshi's line (47%). Stays in shadow (76 more to the first review).
-- Resting orders, filled at the break (shadow fill model): 652 of 300 since Nov 12, $-359 on $8,155 (-4.4%). The resting block stays on the push.
+- Resting orders, filled at the break (shadow fill model): 656 of 300 since Nov 12, $-334 on $8,205 (-4.1%). The resting block stays on the push.
 
 ## Model against the market
 
@@ -77,18 +77,18 @@ Miss is the distance from the final total. Finals vs a line is the final minus t
 
 | sport | games | model closer | ties | miss: model | miss: market | finals vs the market at the break | finals vs the pregame total |
 |---|---|---|---|---|---|---|---|
-| CBB | 2189 | 800 | 527 | 9.4 | 9.4 | +0.6 on 2189 (+2.4 SE), over 50% (past 2 SE, watch) | +0.4 on 2189 (+1.1 SE), over 50% |
-| CFB | 476 | 172 | 100 | 8.5 | 8.4 | +0.8 on 476 (+1.7 SE), over 47% | +0.8 on 476 (+1.2 SE), over 50% |
-| NBA | 485 | 195 | 114 | 10.5 | 10.4 | +0.1 on 485 (+0.2 SE), over 47% | -0.9 on 485 (-1.1 SE), over 48% |
+| CBB | 2201 | 807 | 528 | 9.4 | 9.4 | +0.6 on 2201 (+2.4 SE), over 50% (past 2 SE, watch) | +0.4 on 2201 (+1.1 SE), over 50% |
+| CFB | 478 | 172 | 100 | 8.5 | 8.4 | +0.9 on 478 (+1.8 SE), over 47% | +0.8 on 478 (+1.2 SE), over 50% |
+| NBA | 491 | 195 | 115 | 10.4 | 10.3 | +0.1 on 491 (+0.1 SE), over 47% | -0.8 on 491 (-1.1 SE), over 48% |
 | NFL | 148 | 59 | 32 | 7.3 | 7.4 | +0.0 on 148 (+0.1 SE), over 46% | -0.2 on 148 (-0.2 SE), over 51% |
 
 ## Drift (this season against the model)
 
-- CBB: finals vs the model -0.2 on 2193 games (-0.8 SE)
+- CBB: finals vs the model -0.2 on 2205 games (-0.8 SE)
 - CFB: finals vs the fair line +0.4 on 58 games (+0.2 SE)
-- CFB: finals vs the model +0.4 on 420 games (+0.9 SE)
+- CFB: finals vs the model +0.5 on 422 games (+0.9 SE)
 - NBA: finals vs the fair line -0.5 on 3 games (-0.0 SE)
-- NBA: finals vs the model -0.0 on 482 games (-0.0 SE)
+- NBA: finals vs the model -0.0 on 488 games (-0.1 SE)
 - NFL: finals vs the fair line +3.6 on 13 games (+1.4 SE)
 - NFL: finals vs the model -0.5 on 135 games (-0.6 SE)
 
@@ -96,11 +96,11 @@ Miss is the distance from the final total. Finals vs a line is the final minus t
 
 | sport | window | games | hits | P&L |
 |---|---|---|---|---|
-| CBB | half | 2180 | 382 | $+4,908 |
+| CBB | half | 2192 | 384 | $+4,917 |
 | CBB SHADOW | half | 7 | 3 | $+69 |
-| CFB | half | 417 | 59 | $+1,684 |
-| NBA | half | 481 | 58 | $+1,812 |
-| NBA | end of 3rd | 462 | 76 | $+1,150 |
+| CFB | half | 419 | 59 | $+1,677 |
+| NBA | half | 487 | 61 | $+1,912 |
+| NBA | end of 3rd | 468 | 77 | $+1,166 |
 | NFL | half | 134 | 20 | $+444 |
 
 ## Mismatch lane (college 28+), shadow shots
@@ -121,17 +121,17 @@ Per slate in data/desk/shadow/. A fill at the break is the market handing the mi
 
 | sport | mode | nights | games | resting orders | would fill | at the break | middles both legs | both at the break | one leg | P&L all | P&L at the break | P&L in play | P&L (both) | P&L (lone) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CBB | shadow | 50 | 1360 | 2729 | 1951 | 457 | 597 of 1370 | 15 | 757 | $-1,511 | $-185 | $-1,326 | $+1,471 | $-2,981 |
-| CFB | shadow | 27 | 153 | 308 | 243 | 127 | 90 of 154 | 9 | 63 | $-402 | $-309 | $-93 | $+116 | $-518 |
-| NBA | shadow | 55 | 318 | 1903 | 1379 | 321 | 339 of 1162 | 5 | 701 | $-1,285 | $+511 | $-1,795 | $+937 | $-2,222 |
+| CBB | shadow | 51 | 1372 | 2753 | 1969 | 459 | 603 of 1382 | 15 | 763 | $-1,569 | $-171 | $-1,399 | $+1,470 | $-3,039 |
+| CFB | shadow | 28 | 155 | 312 | 246 | 128 | 91 of 156 | 9 | 64 | $-386 | $-290 | $-96 | $+113 | $-499 |
+| NBA | shadow | 56 | 324 | 1940 | 1408 | 322 | 346 of 1186 | 5 | 716 | $-1,268 | $+503 | $-1,771 | $+965 | $-2,233 |
 | NFL | shadow | 20 | 85 | 170 | 133 | 87 | 48 of 85 | 12 | 37 | $-107 | $+59 | $-166 | $+162 | $-269 |
 
 The same fills as a return on the money behind them (the dollars above ride on the size the shadow ran that week):
 
 | sport | filled at the break | risked | P&L | return | filled in play | risked | P&L | return |
 |---|---|---|---|---|---|---|---|---|
-| CBB | 457 | $5,772 | $-185 | -3.2% | 1494 | $18,339 | $-1,326 | -7.2% |
-| CFB | 127 | $1,969 | $-309 | -15.7% | 116 | $1,687 | $-93 | -5.5% |
-| NBA | 321 | $4,305 | $+511 | +11.9% | 1058 | $12,870 | $-1,795 | -13.9% |
+| CBB | 459 | $5,794 | $-171 | -2.9% | 1510 | $18,550 | $-1,399 | -7.5% |
+| CFB | 128 | $1,988 | $-290 | -14.6% | 118 | $1,705 | $-96 | -5.6% |
+| NBA | 322 | $4,313 | $+503 | +11.7% | 1086 | $13,064 | $-1,771 | -13.6% |
 | NFL | 87 | $1,304 | $+59 | +4.5% | 46 | $680 | $-166 | -24.4% |
-| ALL | 992 | $13,350 | $+76 | +0.6% | 2714 | $33,575 | $-3,381 | -10.1% |
+| ALL | 996 | $13,399 | $+100 | +0.7% | 2760 | $33,999 | $-3,431 | -10.1% |
